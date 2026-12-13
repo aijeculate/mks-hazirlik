@@ -481,6 +481,9 @@ window.QB=[[1,"cog","A26","muz","Ferhat ile Şirin efsanesinin geçtiği ve efsa
         ${tRows.map(r => topicRow("t", r.k, TOPICS[r.k], r.g, r.g.seen >= 6 && r.g.acc != null && r.g.acc < 0.6)).join("")}
       </section>
 
+      ${/MKSApp/.test(navigator.userAgent) ? "" : `<section class="sec"><h2><span>Telefonda</span><span>Android</span></h2>
+        <a class="row" href="https://github.com/aijeculate/mks-hazirlik/releases/latest/download/mks-hazirlik.apk" style="color:inherit;text-decoration:none"><div class="t"><b>Android uygulamasını indir</b><small>APK dosyası. İlerleme her cihazda ayrı tutulur.</small></div>${ICON.arr}</a></section>`}
+
       <p class="foot">Çubuğun açık kısmı gördüğün, koyu kısmı son denemede doğru bildiğin sorulardır. Yanlış yaptığın sorular 10 dakika sonra, doğru bildiklerin 1, 3, 7, 16 ve 35 gün arayla tekrar karşına çıkar.</p>
     `, back);
 

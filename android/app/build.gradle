@@ -1,0 +1,37 @@
+plugins { id "com.android.application" }
+
+def runNo = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+
+android {
+    namespace "com.aijeculate.mks"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.aijeculate.mks"
+        minSdk 24
+        targetSdk 34
+        versionCode runNo
+        versionName "1.0.${runNo}"
+    }
+
+    signingConfigs {
+        release {
+            // Uygulama güncellemelerinin üstüne kurulabilmesi için her derlemede aynı anahtar kullanılır.
+            storeFile file("../release.keystore")
+            storePassword System.getenv("MKS_KEYSTORE_PASSWORD") ?: "mkshazirlik"
+            keyAlias "mks"
+            keyPassword System.getenv("MKS_KEYSTORE_PASSWORD") ?: "mkshazirlik"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

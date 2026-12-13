@@ -29,9 +29,13 @@ Turist Rehberliği Mesleğe Kabul Sınavı (MKS) için açıklamalı soru bankas
 
 ## Kullanım
 
-- **Telefonda uygulama olarak (APK):** `dist/mks-hazirlik.html` dosyasını indirip bir HTML→APK aracına (ör. WebToApp) ver. Bu dosya tek başına çalışır; fontlar ve sorular içindedir, internet gerekmez.
-- **Web'de:** Depo ayarlarında *Settings → Pages → Deploy from branch → main / (root)* seç. Site açılınca tarayıcıdan “Ana ekrana ekle” ile kurulabilir, çevrimdışı da çalışır.
-- **Bilgisayarda:** `index.html` dosyasını aç ya da `python3 -m http.server` ile sun.
+- **Android:** [Son sürümü indir (APK)](https://github.com/aijeculate/mks-hazirlik/releases/latest/download/mks-hazirlik.apk). Dosyayı telefonda aç; “bilinmeyen kaynaklardan yükleme” izni istenirse ver. Yeni sürümler eskisinin üstüne kurulur, ilerleme silinmez.
+- **Web:** https://aijeculate.github.io/mks-hazirlik/ — telefonda tarayıcı menüsünden “Ana ekrana ekle” ile uygulama gibi kurulur, çevrimdışı da çalışır.
+- **Tek dosya:** `dist/mks-hazirlik.html` internet olmadan her tarayıcıda açılır.
+
+İlerleme her cihazda o cihazın kendi hafızasında tutulur; hesap ya da sunucu yoktur.
+
+`main` dalına her gönderimde GitHub Actions iki iş çalıştırır: `android.yml` APK'yı derleyip **Releases** sayfasına yeni sürüm olarak koyar, `pages.yml` siteyi `gh-pages` dalına yayınlar.
 
 ## Geliştirme
 
@@ -40,9 +44,14 @@ js/questions.js   soru bankası: [id, ders, kaynak, odak, soru, şıklar, doğru
 js/app.js         uygulama
 css/app.css       tema
 tools/build_single.py   dist/mks-hazirlik.html üretir
+android/          APK için WebView kabuğu (web dosyaları derlemede assets/www içine kopyalanır)
 ```
 
 Soru ekledikten veya kodu değiştirdikten sonra `python3 tools/build_single.py` çalıştır.
+
+## İmza anahtarı
+
+APK'lar `android/release.keystore` ile imzalanır. Anahtar herkese açık depoda durduğu için başkası da aynı imzayla APK üretebilir; kişisel kullanım için sorun değildir. Uygulamayı başkalarına dağıtacaksan yeni bir anahtar üretip şifresini depo sırrı (`MKS_KEYSTORE_PASSWORD`) olarak sakla ve dosyayı depodan kaldır.
 
 ## Lisanslar
 
