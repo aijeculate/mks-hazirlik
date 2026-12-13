@@ -196,6 +196,30 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outli
 .timer{font:400 13px/1 var(--mono);color:var(--ink-2)}
 .empty{padding:40px 0;color:var(--mute)}
 
+
+/* Deneme sınavı: gezinme */
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.qcount{font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:3px}
+button.qcount:active{background:var(--hover)}
+button.qcount .ic{width:15px;height:15px;color:var(--mute)}
+.btn.ghost .ic{width:18px;height:18px}
+.btn.ghost span{margin-left:2px}
+.hint{font-size:13px;margin-top:14px}
+.sheet.tall{max-height:86dvh;display:flex;flex-direction:column}
+.sheet.tall .qgrid{overflow-y:auto;min-height:0;flex:1 1 auto}
+.legend{display:flex;gap:16px;font-size:12.5px;margin-top:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border:1px solid var(--ink);display:inline-block;position:relative}
+.sw.ans{background:var(--ink)}
+.sw.fl::after,.qn.fl::after{content:"";position:absolute;top:-1px;right:-1px;border-style:solid;border-width:0 9px 9px 0;border-color:transparent var(--ink) transparent transparent}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin-top:14px;padding:2px}
+.qn{position:relative;height:48px;border:1px solid var(--line-2);font:400 14px/1 var(--mono);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:2px;transition:transform 120ms var(--ease)}
+.qn:active{transform:scale(.95)}
+.qn small{font-size:10.5px;opacity:.75}
+.qn.ans{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qn.ans.fl::after{border-color:transparent var(--bg) transparent transparent}
+.qn.cur{outline:2px solid var(--ink);outline-offset:2px}
+
 @media (min-width:700px){
   .screen{padding-left:8px;padding-right:8px}
   .qbar{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}
@@ -334,7 +358,8 @@ window.QB=[[1,"cog","A26","muz","Ferhat ile Şirin efsanesinin geçtiği ve efsa
     flagOn: '<svg viewBox="0 0 24 24"><path d="M6 21V4h11l-2 4.5L17 13H6" fill="currentColor"/></svg>',
     ok: '<svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg>',
     no: '<svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg>',
-    left: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'
+    left: '<svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+    grid: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>'
   };
   const vib = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
   function toast(msg) {
@@ -357,9 +382,10 @@ window.QB=[[1,"cog","A26","muz","Ferhat ile Şirin efsanesinin geçtiği ve efsa
   }
 
   // ---------- Gezinme ----------
-  let cur = "home", leaving = false, sheetState = null, armedExit = false;
+  let cur = "home", leaving = false, sheetState = null, armedExit = false, tick = null;
 
   function show(html, back) {
+    clearInterval(tick); tick = null;
     app.innerHTML = `<main class="screen${back ? " back" : ""}">${html}</main>`;
     window.scrollTo(0, 0);
   }
@@ -422,6 +448,7 @@ window.QB=[[1,"cog","A26","muz","Ferhat ile Şirin efsanesinin geçtiği ve efsa
     sync();
     el.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
       const k = b.parentNode.dataset.k; S.set[k] = k === "n" ? +b.dataset.v : b.dataset.v; save(); applyTheme(); sync();
+      if (k === "n" && cur === "home") { const h = app.querySelector(".sec h2 span:last-child"); if (h) h.textContent = S.set.n + " soruluk oturum"; }
     });
     el.querySelector('[data-a="ok"]').onclick = () => dismissSheet();
     el.querySelector('[data-a="reset"]').onclick = () => {
@@ -493,7 +520,7 @@ window.QB=[[1,"cog","A26","muz","Ferhat ile Şirin efsanesinin geçtiği ve efsa
     });
 
     app.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
-      const a = b.dataset.a;
+      const a = b.dataset.a, n = S.set.n;
       if (a === "set") return settings();
       if (a === "resume") return quiz();
       if (a === "weak") return start("Eksiklerim", weakPlan(n));
@@ -505,7 +532,7 @@ window.QB=[[1,"cog","A26","muz","Ferhat ile Şirin efsanesinin geçtiği ve efsa
       if (a === "flags") return start("İşaretlediklerim", shuffle(S.flags.map(id => BY.get(id)).filter(Boolean)).slice(0, n));
     });
     app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
-      const [kind, k] = b.dataset.g.split(":");
+      const [kind, k] = b.dataset.g.split(":"), n = S.set.n;
       const list = Q.filter(q => (kind === "f" ? q.f : q.t) === k);
       start(kind === "f" ? FOCUS[k][0] : TOPICS[k], prioritized(list, n));
     });
@@ -519,26 +546,40 @@ window.QB=[[1,"cog","A26","muz","Ferhat ile Şirin efsanesinin geçtiği ve efsa
   // ---------- Oturum ----------
   function start(title, list, exam) {
     if (!list.length) { toast("Bu bölümde soru yok"); return; }
-    S.sess = { title, ids: list.map(q => q.id), i: 0, ans: {}, exam: !!exam, t0: Date.now() };
-    save(); quiz();
+    const begin = () => { S.sess = { title, ids: list.map(q => q.id), i: 0, ans: {}, exam: !!exam, t0: Date.now() }; save(); quiz(); };
+    const ss = S.sess;
+    if (ss && Object.keys(ss.ans).length && cur === "home") {
+      const el = sheet(`<h3>Yarım kalan oturum var</h3><p>“${esc(ss.title)}” oturumunda ${Object.keys(ss.ans).length} soru cevapladın. Yeni oturum başlatırsan bu oturum kapanır.</p>
+        <div class="acts"><button class="btn ghost" data-a="old">Ona devam et</button><button class="btn" data-a="new">Yeni başlat</button></div>`);
+      el.querySelector('[data-a="old"]').onclick = () => { closeSheet(); quiz(); };
+      el.querySelector('[data-a="new"]').onclick = () => { closeSheet(); begin(); };
+      return;
+    }
+    begin();
   }
 
-  let tick = null;
+  const fmtTime = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+  const answeredCount = ss => Object.keys(ss.ans).filter(k => ss.ans[k] != null).length;
+
   function quiz() {
     const ss = S.sess; if (!ss) return home();
     if (cur !== "quiz") enter("quiz");
     cur = "quiz";
-    clearInterval(tick);
     const q = BY.get(ss.ids[ss.i]);
+    if (!q) { S.sess = null; save(); return home(); }
     const chosen = ss.ans[ss.i];
     const answered = chosen != null && !ss.exam;
     const flagged = S.flags.includes(q.id);
     const last = ss.i === ss.ids.length - 1;
+    const progOf = () => ss.exam ? answeredCount(ss) / ss.ids.length : (ss.i + (ss.ans[ss.i] != null ? 1 : 0)) / ss.ids.length;
+    const nextLabel = () => ss.exam ? (last ? "Sınavı bitir" : ss.ans[ss.i] == null ? "Boş geç" : "Sonraki") : (last ? "Sonucu gör" : "Sonraki");
 
     show(`
       <div class="qbar">
         <div class="bar"><button class="icon-btn" data-a="x" aria-label="Kapat">${ICON.close}</button>
-          <div class="grow mono" style="font-size:14px;text-align:center">${ss.i + 1} <span class="mute">/ ${ss.ids.length}</span></div>
+          ${ss.exam
+            ? `<button class="grow mono qcount" data-a="list" aria-label="Soru listesi">${ss.i + 1} <span class="mute">/ ${ss.ids.length}</span>${ICON.grid}</button>`
+            : `<div class="grow mono qcount">${ss.i + 1} <span class="mute">/ ${ss.ids.length}</span></div>`}
           <button class="icon-btn" data-a="flag" aria-label="İşaretle" aria-pressed="${flagged}">${flagged ? ICON.flagOn : ICON.flag}</button></div>
         <div class="prog"><i style="width:${(ss.i / ss.ids.length * 100).toFixed(2)}%"></i></div>
       </div>
@@ -547,22 +588,25 @@ window.QB=[[1,"cog","A26","muz","Ferhat ile Şirin efsanesinin geçtiği ve efsa
       <div class="opts" role="list">
         ${q.o.map((o, i) => `<button class="opt" data-i="${i}"><span class="l">${L[i]}</span><span class="x">${esc(o)}</span><span class="mk"></span></button>`).join("")}
       </div>
+      ${ss.exam ? `<p class="hint mute">Cevabını değiştirmek için başka şıkka dokun, silmek için aynı şıkka tekrar dokun.</p>` : ""}
       <div id="fb"></div>
       <div class="dock"><div class="in">
-        ${ss.exam ? `<button class="btn ghost" data-a="prev" ${ss.i ? "" : "disabled"} aria-label="Önceki">${ICON.left}</button>` : ""}
-        <button class="btn" data-a="next" ${(ss.exam || answered) ? "" : "disabled"}>${last ? "Sonucu gör" : (ss.exam && chosen == null ? "Boş geç" : "Sonraki")} <kbd>↵</kbd></button>
+        ${ss.exam ? `<button class="btn ghost" data-a="prev" ${ss.i ? "" : "disabled"}>${ICON.left}<span>Önceki</span></button>` : ""}
+        <button class="btn" data-a="next" ${(ss.exam || answered) ? "" : "disabled"}>${nextLabel()} <kbd>↵</kbd></button>
       </div></div>
     `);
-    requestAnimationFrame(() => { const p = app.querySelector(".prog i"); if (p) p.style.width = ((ss.i + (answered ? 1 : 0)) / ss.ids.length * 100).toFixed(2) + "%"; });
+    requestAnimationFrame(() => { const p = app.querySelector(".prog i"); if (p) p.style.width = (progOf() * 100).toFixed(2) + "%"; });
+
+    const opts = app.querySelectorAll(".opt");
+    const markPicked = i => opts.forEach(o => o.classList.toggle("picked", +o.dataset.i === i));
 
     if (ss.exam) {
       const tm = document.getElementById("tm");
-      const upd = () => { const s = Math.floor((Date.now() - ss.t0) / 1000); tm.textContent = `${String(Math.floor(s / 3600)).padStart(1, "0")}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+      const upd = () => { tm.textContent = fmtTime(Date.now() - ss.t0); };
       upd(); tick = setInterval(upd, 1000);
       if (chosen != null) markPicked(chosen);
     } else if (answered) paint(q, chosen, false);
 
-    const opts = app.querySelectorAll(".opt");
     opts.forEach(b => b.onclick = () => pick(+b.dataset.i));
     app.querySelector('[data-a="x"]').onclick = () => history.back();
     app.querySelector('[data-a="flag"]').onclick = e => {
@@ -571,21 +615,60 @@ window.QB=[[1,"cog","A26","muz","Ferhat ile Şirin efsanesinin geçtiği ve efsa
       toast(on ? "İşaretlendi" : "İşaret kaldırıldı");
     };
     app.querySelector('[data-a="next"]').onclick = next;
-    const pv = app.querySelector('[data-a="prev"]'); if (pv) pv.onclick = () => { ss.i--; save(); quiz(); };
+    const pv = app.querySelector('[data-a="prev"]'); if (pv) pv.onclick = () => go(ss.i - 1);
+    const ls = app.querySelector('[data-a="list"]'); if (ls) ls.onclick = examList;
 
-    function markPicked(i) { opts.forEach(o => o.classList.toggle("picked", +o.dataset.i === i)); }
     function pick(i) {
       if (ss.exam) {
-        ss.ans[ss.i] = i; save(); markPicked(i); vib(8);
-        const nb = app.querySelector('[data-a="next"]'); nb.innerHTML = `${last ? "Sonucu gör" : "Sonraki"} <kbd>↵</kbd>`;
+        if (ss.ans[ss.i] === i) { delete ss.ans[ss.i]; markPicked(-1); }
+        else { ss.ans[ss.i] = i; markPicked(i); vib(8); }
+        save();
+        app.querySelector('[data-a="next"]').innerHTML = `${nextLabel()} <kbd>↵</kbd>`;
+        app.querySelector(".prog i").style.width = (progOf() * 100).toFixed(2) + "%";
         return;
       }
       if (ss.ans[ss.i] != null) return;
       ss.ans[ss.i] = i; record(q.id, i === q.a); save();
       paint(q, i, true);
-      const p = app.querySelector(".prog i"); p.style.width = ((ss.i + 1) / ss.ids.length * 100).toFixed(2) + "%";
+      app.querySelector(".prog i").style.width = (progOf() * 100).toFixed(2) + "%";
       app.querySelector('[data-a="next"]').disabled = false;
     }
+  }
+
+  function go(i) {
+    const ss = S.sess; if (!ss || i < 0 || i >= ss.ids.length) return;
+    ss.i = i; save(); quiz();
+  }
+
+  // Deneme sınavında tüm sorular: cevaplananlar dolu, boşlar çizgili, işaretliler köşe işaretli
+  function examList() {
+    const ss = S.sess; if (!ss) return;
+    const n = answeredCount(ss), blank = ss.ids.length - n;
+    const el = sheet(`<h3>Sorular</h3>
+      <p>${n} cevaplandı · ${blank} boş · <span class="mono">${fmtTime(Date.now() - ss.t0)}</span></p>
+      <div class="legend mute"><span><i class="sw ans"></i>Cevaplandı</span><span><i class="sw"></i>Boş</span><span><i class="sw fl"></i>İşaretli</span></div>
+      <div class="qgrid">${ss.ids.map((id, i) => {
+        const c = ["qn"]; if (ss.ans[i] != null) c.push("ans"); if (i === ss.i) c.push("cur"); if (S.flags.includes(id)) c.push("fl");
+        return `<button class="${c.join(" ")}" data-j="${i}" aria-label="${i + 1}. soru${ss.ans[i] != null ? ", cevap " + L[ss.ans[i]] : ", boş"}">${i + 1}${ss.ans[i] != null ? `<small>${L[ss.ans[i]]}</small>` : ""}</button>`;
+      }).join("")}</div>
+      <div class="acts"><button class="btn ghost" data-a="close">Kapat</button><button class="btn" data-a="end">Sınavı bitir</button></div>`);
+    el.classList.add("tall");
+    el.querySelectorAll("[data-j]").forEach(b => b.onclick = () => { closeSheet(); go(+b.dataset.j); });
+    el.querySelector('[data-a="close"]').onclick = () => closeSheet();
+    el.querySelector('[data-a="end"]').onclick = () => { closeSheet(); confirmFinish(); };
+    const curBtn = el.querySelector(".qn.cur"); if (curBtn) curBtn.scrollIntoView({ block: "center" });
+  }
+
+  function confirmFinish() {
+    const ss = S.sess; if (!ss) return;
+    const blank = ss.ids.length - answeredCount(ss);
+    const el = sheet(`<h3>Sınav bitirilsin mi?</h3>
+      <p>${blank ? `${blank} soru boş kaldı. Boş sorular yanlış sayılmaz ama puana da eklenmez.` : "Bütün soruları cevapladın."} Bitirince cevaplar ve açıklamalar gösterilir.</p>
+      <div class="acts">${blank ? `<button class="btn ghost" data-a="first">İlk boş soruya git</button>` : `<button class="btn ghost" data-a="back">Geri dön</button>`}<button class="btn" data-a="end">Bitir</button></div>`);
+    const fb = el.querySelector('[data-a="first"]');
+    if (fb) fb.onclick = () => { closeSheet(); go(ss.ids.findIndex((_, i) => ss.ans[i] == null)); };
+    const bk = el.querySelector('[data-a="back"]'); if (bk) bk.onclick = () => closeSheet();
+    el.querySelector('[data-a="end"]').onclick = () => { closeSheet(); finish(); };
   }
 
   function paint(q, i, live) {
@@ -608,12 +691,13 @@ window.QB=[[1,"cog","A26","muz","Ferhat ile Şirin efsanesinin geçtiği ve efsa
   function next() {
     const ss = S.sess; if (!ss) return;
     if (!ss.exam && ss.ans[ss.i] == null) return;
-    if (ss.i < ss.ids.length - 1) { ss.i++; save(); quiz(); }
+    if (ss.i < ss.ids.length - 1) go(ss.i + 1);
+    else if (ss.exam) confirmFinish();
     else finish();
   }
 
   function finish() {
-    const ss = S.sess; clearInterval(tick);
+    const ss = S.sess; if (!ss) return; clearInterval(tick);
     if (ss.exam) ss.ids.forEach((id, i) => { if (ss.ans[i] != null) record(id, ss.ans[i] === BY.get(id).a); });
     const items = ss.ids.map((id, i) => ({ q: BY.get(id), a: ss.ans[i] }));
     S.sess = null; save();

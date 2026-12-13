@@ -186,6 +186,30 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outli
 .timer{font:400 13px/1 var(--mono);color:var(--ink-2)}
 .empty{padding:40px 0;color:var(--mute)}
 
+
+/* Deneme sınavı: gezinme */
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.qcount{font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:3px}
+button.qcount:active{background:var(--hover)}
+button.qcount .ic{width:15px;height:15px;color:var(--mute)}
+.btn.ghost .ic{width:18px;height:18px}
+.btn.ghost span{margin-left:2px}
+.hint{font-size:13px;margin-top:14px}
+.sheet.tall{max-height:86dvh;display:flex;flex-direction:column}
+.sheet.tall .qgrid{overflow-y:auto;min-height:0;flex:1 1 auto}
+.legend{display:flex;gap:16px;font-size:12.5px;margin-top:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border:1px solid var(--ink);display:inline-block;position:relative}
+.sw.ans{background:var(--ink)}
+.sw.fl::after,.qn.fl::after{content:"";position:absolute;top:-1px;right:-1px;border-style:solid;border-width:0 9px 9px 0;border-color:transparent var(--ink) transparent transparent}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin-top:14px;padding:2px}
+.qn{position:relative;height:48px;border:1px solid var(--line-2);font:400 14px/1 var(--mono);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:2px;transition:transform 120ms var(--ease)}
+.qn:active{transform:scale(.95)}
+.qn small{font-size:10.5px;opacity:.75}
+.qn.ans{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qn.ans.fl::after{border-color:transparent var(--bg) transparent transparent}
+.qn.cur{outline:2px solid var(--ink);outline-offset:2px}
+
 @media (min-width:700px){
   .screen{padding-left:8px;padding-right:8px}
   .qbar{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}
