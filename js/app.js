@@ -142,14 +142,16 @@
   // ---------- Gezinme ----------
   let cur = "home", leaving = false, sheetState = null, armedExit = false, tick = null;
 
-  function show(html, back) {
+  function show(html, back, still) {
     clearInterval(tick); tick = null;
-    app.innerHTML = `<main class="screen${back ? " back" : ""}">${html}</main>`;
-    window.scrollTo(0, 0);
+    const y = window.scrollY;
+    app.innerHTML = `<main class="screen${back ? " back" : ""}${still ? " still" : ""}">${html}</main>`;
+    window.scrollTo(0, still ? y : 0);
   }
 
   window.addEventListener("popstate", e => {
     const st = e.state && e.state.s;
+    if (!sheetState) leaveHook();
     if (sheetState) { const s = sheetState; closeSheet(true); if (!s.pushed) history.pushState({ s: cur }, ""); return; }
     if (cur === "quiz" && !leaving && st !== "quiz") { history.pushState({ s: "quiz" }, ""); askExit(); return; }
     leaving = false;
@@ -161,6 +163,8 @@
       return;
     }
     if (st === "decks") return decks(true);
+    if (st === "sum") return sumList(true);
+    if (st === "sumsec" && e.state.i != null) return sumSection(e.state.i);
     if (st === "cards" && ks) return card();
     if (st === "home" || !st) home(true);
   });
@@ -250,13 +254,21 @@
         <h2><span>Çalış</span><span>${n} soruluk oturum</span></h2>
         ${ss ? `<button class="row primary" data-a="resume"><div class="t"><b>Kaldığın yerden devam et</b><small>${esc(ss.title)} · ${ss.i + 1}. soru / ${ss.ids.length}</small></div>${ICON.arr}</button>` : ""}
         <button class="row${ss ? "" : " primary"}" data-a="weak"><div class="t"><b>Eksiklerim</b><small>Zayıf olduğun konulardan ve yanlışlarından karışık</small></div>${ICON.arr}</button>
-        <button class="row" data-a="cards"><div class="t"><b>Ezber kartları</b><small>${kStat(K).due ? kStat(K).due + " kart tekrar bekliyor" : "Başkentler, yıllar, eserler, terimler"}</small></div><span class="n">${K.length}</span>${ICON.arr}</button>
         <button class="row" data-a="due" ${T.due ? "" : "disabled"}><div class="t"><b>Günün tekrarı</b><small>Tekrar zamanı gelen sorular</small></div><span class="n">${T.due}</span>${ICON.arr}</button>
         <button class="row" data-a="wrong" ${T.wrong ? "" : "disabled"}><div class="t"><b>Yanlışlarım</b><small>Son cevabı yanlış olan sorular</small></div><span class="n">${T.wrong}</span>${ICON.arr}</button>
         <button class="row" data-a="past"><div class="t"><b>Çıkmış sorular</b><small>Ağustos 2026 sınavından uyarlanan sorular</small></div><span class="n">${past}</span>${ICON.arr}</button>
         <button class="row" data-a="exam"><div class="t"><b>Deneme sınavı</b><small>100 soru, cevaplar sonda açıklanır</small></div><span class="n">100</span>${ICON.arr}</button>
         <button class="row" data-a="mix"><div class="t"><b>Karışık test</b><small>Tüm derslerden, önce görmediklerin</small></div>${ICON.arr}</button>
         <button class="row" data-a="flags" ${S.flags.length ? "" : "disabled"}><div class="t"><b>İşaretlediklerim</b><small>Soru ekranında bayrakla işaretlediklerin</small></div><span class="n">${S.flags.length}</span>${ICON.arr}</button>
+      </section>
+
+      <section class="sec">
+        <h2><span>Ezberle</span><span>kart, oyun, özet</span></h2>
+        <button class="row" data-a="cards"><div class="t"><b>Ezber kartları</b><small>${kStat(K).due ? kStat(K).due + " kart tekrar bekliyor" : "Başkentler, yıllar, eserler, terimler"}</small></div><span class="n">${K.length}</span>${ICON.arr}</button>
+        <button class="row" data-a="listen"><div class="t"><b>Sesli dinle</b><small>Kartları telefon okusun, sen yürürken dinle</small></div>${ICON.arr}</button>
+        <button class="row" data-a="order"><div class="t"><b>Zaman sıralaması</b><small>Olayları eskiden yeniye diz</small></div><span class="n">${EV.length}</span>${ICON.arr}</button>
+        <button class="row" data-a="match"><div class="t"><b>Eşleştirme</b><small>Başkent, müze, yapı, yıl eşleştir</small></div><span class="n">${PAIRS.length}</span>${ICON.arr}</button>
+        <button class="row" data-a="sum"><div class="t"><b>Konu özetleri</b><small>Tablolar, aranabilir, internetsiz</small></div><span class="n">${SUMS.length}</span>${ICON.arr}</button>
       </section>
 
       <section class="sec">
@@ -286,6 +298,10 @@
       if (a === "resume") return quiz();
       if (a === "weak") return start("Eksiklerim", weakPlan(n));
       if (a === "cards") return decks();
+      if (a === "listen") return listenMenu();
+      if (a === "order") return orderMenu();
+      if (a === "match") return matchMenu();
+      if (a === "sum") return sumList();
       if (a === "due") return start("Günün tekrarı", shuffle(Q.filter(isDue)).slice(0, n));
       if (a === "wrong") return start("Yanlışlarım", shuffle(Q.filter(isWrong)).slice(0, n));
       if (a === "past") return start("Çıkmış sorular", prioritized(Q.filter(q => q.s === "A26"), n));
@@ -658,6 +674,280 @@
     requestAnimationFrame(() => app.querySelectorAll("[data-count]").forEach(el => countUp(el, +el.dataset.count, v => v)));
     app.querySelectorAll('[data-a="back"]').forEach(b => b.onclick = () => history.back());
     app.querySelector('[data-a="again"]').onclick = () => cardRun("Bugünün kartları", kPlan(K, S.set.n), true);
+  }
+
+  // ---------- Ortak: seçim listesi (alt sayfa) ----------
+  function pickSheet(title, items, onPick) {
+    const el = sheet(`<h3>${esc(title)}</h3><div class="picklist">${items.map((it, i) =>
+      `<button class="row" data-i="${i}"><div class="t"><b>${esc(it.t)}</b>${it.s ? `<small>${esc(it.s)}</small>` : ""}</div>${ICON.arr}</button>`).join("")}</div>
+      <div class="acts"><button class="btn ghost" data-a="c">Vazgeç</button></div>`);
+    el.classList.add("tall");
+    el.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { closeSheet(); onPick(items[+b.dataset.i]); });
+    el.querySelector('[data-a="c"]').onclick = () => closeSheet();
+  }
+  function goScreen(name) {
+    if (history.state && history.state.s === name) history.replaceState({ s: name }, "");
+    else history.pushState({ s: name }, "");
+    cur = name;
+  }
+  let onLeave = null;
+  function leaveHook() { if (onLeave) { const f = onLeave; onLeave = null; f(); } }
+
+  // ---------- Zaman sıralaması ----------
+  const EV = (window.EV || []).map(r => ({ g: r[0], t: r[1], y: r[2], d: r[3] }));
+  const EVG = window.EVG || {};
+  let og = null; // { title, rounds:[[ev..]], r, placed:[], checked, score }
+  function orderMenu() {
+    const items = [{ t: "Karışık", s: "Bütün dönemlerden", g: null }].concat(Object.keys(EVG).map(g => ({ t: EVG[g], s: EV.filter(e => e.g === g).length + " olay", g })));
+    pickSheet("Hangi dönem?", items, it => orderStart(it.t, it.g));
+  }
+  function orderRound(pool) {
+    for (let tries = 0; tries < 50; tries++) {
+      const pick = []; const years = new Set();
+      for (const e of shuffle(pool)) { if (!years.has(e.y)) { pick.push(e); years.add(e.y); } if (pick.length === 5) break; }
+      if (pick.length === 5) return pick;
+    }
+    return shuffle(pool).slice(0, 5);
+  }
+  function orderStart(title, g) {
+    const pool = g ? EV.filter(e => e.g === g) : EV;
+    og = { title, g, rounds: Array.from({ length: 8 }, () => orderRound(pool)), r: 0, placed: [], checked: false, score: 0, mx: 0 };
+    goScreen("order"); orderView();
+  }
+  function orderView() {
+    const still = cur === "order";
+    cur = "order";
+    if (og.r >= og.rounds.length) return gameDone("Zaman sıralaması", `${og.score} / ${og.mx}`, "olay doğru yerde", () => orderStart(og.title, og.g));
+    const set = og.rounds[og.r], placed = og.placed.map(i => set[i]);
+    const correct = set.slice().sort((a, b) => a.y - b.y);
+    const slots = [0, 1, 2, 3, 4].map(k => {
+      const e = placed[k];
+      if (!e) return `<div class="slot empty"><span class="sn mono">${k + 1}</span><span class="mute">${k === placed.length ? "buraya" : ""}</span></div>`;
+      const ok = og.checked ? correct[k] === e : null;
+      return `<button class="slot${ok === true ? " ok" : ok === false ? " bad" : ""}" data-s="${k}" ${og.checked ? "disabled" : ""}><span class="sn mono">${k + 1}</span><span class="st">${esc(e.t)}</span>${og.checked ? `<span class="sd mono">${esc(e.d)}</span>` : ""}</button>`;
+    }).join("");
+    const pool = set.map((e, i) => og.placed.includes(i) ? "" : `<button class="chip" data-p="${i}">${esc(e.t)}</button>`).join("");
+    const okCount = og.checked ? placed.filter((e, k) => correct[k] === e).length : 0;
+    show(`
+      <div class="qbar"><div class="bar"><button class="icon-btn" data-a="x" aria-label="Kapat">${ICON.close}</button>
+        <div class="grow mono qcount">${og.r + 1} <span class="mute">/ ${og.rounds.length}</span></div><span class="mono" style="width:40px;text-align:right">${og.score}</span></div>
+        <div class="prog"><i style="width:${(og.r / og.rounds.length * 100).toFixed(1)}%"></i></div></div>
+      <div class="qmeta"><span>Zaman sıralaması</span><span>·</span><span>${esc(og.title)}</span></div>
+      <h1 class="qtext" style="font-size:19px">En eskiden en yeniye sırala.<span class="mute" style="display:block;font-size:14.5px;font-family:var(--sans);margin-top:4px">Olaylara sırayla dokun. Yanlış koyduğuna dokunursan geri alır.</span></h1>
+      <div class="slots">${slots}</div>
+      ${og.checked ? `<section class="fb"><div class="verdict">${okCount === 5 ? "Hepsi doğru." : okCount + " / 5 doğru yerde."}</div>
+        ${okCount < 5 ? `<div class="why"><h4>Doğru sıra</h4><p>${correct.map(e => `<span class="mono">${esc(e.d)}</span> ${esc(e.t)}`).join("<br>")}</p></div>` : ""}</section>`
+        : `<div class="pool">${pool}</div>`}
+      <div class="dock"><div class="in">
+        ${og.checked ? `<button class="btn" data-a="next">${og.r === og.rounds.length - 1 ? "Sonucu gör" : "Sonraki tur"}</button>`
+          : `<button class="btn ghost" data-a="clear" ${og.placed.length ? "" : "disabled"}>Temizle</button><button class="btn" data-a="check" ${og.placed.length === 5 ? "" : "disabled"}>Kontrol et</button>`}
+      </div></div>`, false, still);
+    app.querySelector('[data-a="x"]').onclick = () => history.back();
+    app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { og.placed.push(+b.dataset.p); vib(6); orderView(); });
+    app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { og.placed.splice(+b.dataset.s, 1); orderView(); });
+    const ck = app.querySelector('[data-a="check"]'); if (ck) ck.onclick = () => {
+      og.checked = true; const n = og.placed.map(i => set[i]).filter((e, k) => correct[k] === e).length;
+      og.score += n; og.mx += 5; vib(n === 5 ? 12 : [15, 30, 15]); orderView();
+    };
+    const cl = app.querySelector('[data-a="clear"]'); if (cl) cl.onclick = () => { og.placed = []; orderView(); };
+    const nx = app.querySelector('[data-a="next"]'); if (nx) nx.onclick = () => { og.r++; og.placed = []; og.checked = false; orderView(); };
+  }
+
+  function gameDone(title, big, sub, again) {
+    cur = "gamedone";
+    show(`
+      <div class="bar"><button class="icon-btn" data-a="x" aria-label="Kapat">${ICON.close}</button><div class="grow"></div></div>
+      <section class="res-head"><div class="k mono mute" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em">${esc(title)}</div>
+        <div class="num mono" style="margin-top:14px">${esc(big)}</div><p>${esc(sub)}</p></section>
+      <div class="dock"><div class="in"><button class="btn ghost" data-a="x">Ana sayfa</button><button class="btn" data-a="again">Yeniden oyna</button></div></div>`);
+    app.querySelectorAll('[data-a="x"]').forEach(b => b.onclick = () => history.back());
+    app.querySelector('[data-a="again"]').onclick = again;
+  }
+
+  // ---------- Eşleştirme ----------
+  const PAIRS = window.PAIRS || [];
+  let mg = null;
+  function matchMenu() {
+    const items = [{ t: "Karışık", s: "Bütün setlerden", id: null }].concat(PAIRS.map(p => ({ t: p.title, s: p.pairs.length + " eşleşme", id: p.id })));
+    pickSheet("Ne eşleştirelim?", items, it => matchStart(it.id));
+  }
+  function matchRound(set) {
+    const used = new Set(), out = [];
+    for (const pr of shuffle(set.pairs)) { if (used.has(pr[1])) continue; used.add(pr[1]); out.push(pr); if (out.length === 5) break; }
+    return { set, pairs: out };
+  }
+  function matchStart(id) {
+    const sets = id ? PAIRS.filter(p => p.id === id) : PAIRS;
+    mg = { id, rounds: Array.from({ length: 6 }, () => matchRound(sets[Math.random() * sets.length | 0])), r: 0, t0: Date.now(), miss: 0, sel: null, done: new Set(), L: null, R: null };
+    goScreen("match"); matchView();
+  }
+  function matchView() {
+    const still = cur === "match";
+    cur = "match";
+    if (mg.r >= mg.rounds.length) {
+      const sec = Math.round((Date.now() - mg.t0) / 1000);
+      return gameDone("Eşleştirme", `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`, `${mg.rounds.length * 5} eşleşme, ${mg.miss} hata`, () => matchStart(mg.id));
+    }
+    const rd = mg.rounds[mg.r];
+    if (!mg.L) { mg.L = shuffle(rd.pairs.map((p, i) => i)); mg.R = shuffle(rd.pairs.map((p, i) => i)); }
+    const cell = (side, i) => {
+      const on = mg.done.has(i), sel = mg.sel && mg.sel.side === side && mg.sel.i === i;
+      return `<button class="mt${on ? " done" : ""}${sel ? " sel" : ""}" data-side="${side}" data-i="${i}" ${on ? "disabled" : ""}>${esc(rd.pairs[i][side === "l" ? 0 : 1])}</button>`;
+    };
+    show(`
+      <div class="qbar"><div class="bar"><button class="icon-btn" data-a="x" aria-label="Kapat">${ICON.close}</button>
+        <div class="grow mono qcount">${mg.r + 1} <span class="mute">/ ${mg.rounds.length}</span></div><span class="mono mute" style="width:40px;text-align:right" id="mtime"></span></div>
+        <div class="prog"><i style="width:${((mg.r * 5 + mg.done.size) / (mg.rounds.length * 5) * 100).toFixed(1)}%"></i></div></div>
+      <div class="qmeta"><span>Eşleştirme</span><span>·</span><span>${esc(rd.set.title)}</span>${mg.miss ? `<span>·</span><span>${mg.miss} hata</span>` : ""}</div>
+      <div class="mgrid"><div class="mcol"><h4>${esc(rd.set.l)}</h4>${mg.L.map(i => cell("l", i)).join("")}</div>
+        <div class="mcol"><h4>${esc(rd.set.r)}</h4>${mg.R.map(i => cell("r", i)).join("")}</div></div>`, false, still);
+    const tm = document.getElementById("mtime");
+    const upd = () => { const s = Math.round((Date.now() - mg.t0) / 1000); tm.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+    upd(); tick = setInterval(upd, 1000);
+    app.querySelector('[data-a="x"]').onclick = () => history.back();
+    app.querySelectorAll(".mt:not([disabled])").forEach(b => b.onclick = () => {
+      const side = b.dataset.side, i = +b.dataset.i;
+      if (!mg.sel || mg.sel.side === side) { mg.sel = { side, i }; return matchView(); }
+      if (mg.sel.i === i) {
+        mg.done.add(i); mg.sel = null; vib(8);
+        if (mg.done.size === rd.pairs.length) { setTimeout(() => { mg.r++; mg.done = new Set(); mg.L = mg.R = null; matchView(); }, 450); }
+        return matchView();
+      }
+      mg.miss++; vib([15, 30, 15]);
+      const other = app.querySelector(`.mt[data-side="${mg.sel.side}"][data-i="${mg.sel.i}"]`);
+      [b, other].forEach(x => x && x.classList.add("shake", "miss"));
+      mg.sel = null;
+      setTimeout(() => { if (cur === "match") matchView(); }, 380);
+    });
+  }
+
+  // ---------- Konu özetleri ----------
+  const SUMS = (window.SUM || []).concat([
+    { id: "kro", title: "Kronolojiler", note: "Dönemlere göre önemli olaylar ve tarihleri.", cols: ["Tarih", "Dönem"],
+      rows: EV.slice().sort((a, b) => a.y - b.y).map(e => [e.t, e.d, EVG[e.g] || ""]) },
+    { id: "sav", title: "Savaşlar ve antlaşmalar", note: "Taraflar, tarihler ve sonuçlar.", cols: ["Kim / ne", "Ayrıntı"],
+      rows: K.filter(c => c.d === "sav" && c.id[0] === "f").map(c => [c.f, c.b, c.x]) },
+    { id: "snt", title: "Sanat ve mimari terimleri", note: "Yunan, Roma, Bizans, Selçuklu ve Osmanlı terimleri.", cols: ["Anlamı", "Not"],
+      rows: K.filter(c => c.d === "snt" && c.id[0] === "f").map(c => [c.f, c.b, c.x]) },
+    { id: "ese", title: "Kaçırılan ve iade edilen eserler", note: "Nerede, ne zaman geri geldi.", cols: ["Nerede / ne zaman", "Not"],
+      rows: K.filter(c => c.d === "ese" && c.id[0] === "f").map(c => [c.f, c.b, c.x]) }
+  ]);
+  function sumList(back) {
+    if (!back) goScreen("sum"); cur = "sum";
+    show(`
+      <div class="bar"><button class="icon-btn" data-a="x" aria-label="Geri">${ICON.left}</button><div class="grow brand" style="text-align:center">Konu özetleri</div><span style="width:40px"></span></div>
+      <section class="sec" style="margin-top:12px">${SUMS.map((s, i) => `<button class="row" data-i="${i}"><div class="t"><b>${esc(s.title)}</b><small>${esc(s.note)}</small></div><span class="n">${s.rows.length}</span>${ICON.arr}</button>`).join("")}</section>`, back);
+    app.querySelector('[data-a="x"]').onclick = () => history.back();
+    app.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { history.pushState({ s: "sumsec", i: +b.dataset.i }, ""); sumSection(+b.dataset.i); });
+  }
+  function sumSection(i, q0) {
+    cur = "sumsec";
+    const s = SUMS[i], q = q0 || "";
+    const norm = x => String(x).toLocaleLowerCase("tr");
+    const rows = s.rows.filter(r => !q || norm(r.join(" ")).includes(norm(q)));
+    show(`
+      <div class="bar"><button class="icon-btn" data-a="x" aria-label="Geri">${ICON.left}</button><div class="grow brand" style="text-align:center">${esc(s.title)}</div><span style="width:40px"></span></div>
+      <p class="mute" style="font-size:14px;margin:6px 0 12px">${esc(s.note)}</p>
+      <label class="search"><span class="sr">Ara</span><input type="search" id="sq" placeholder="Bu bölümde ara" value="${esc(q)}" autocomplete="off"></label>
+      <div class="sumrows">${rows.map(r => `<article class="sumrow"><h3>${esc(r[0])}</h3><dl>${s.cols.map((c, k) => r[k + 1] ? `<dt>${esc(c)}</dt><dd>${esc(r[k + 1])}</dd>` : "").join("")}</dl></article>`).join("") || `<p class="empty">Eşleşen satır yok.</p>`}</div>`, true, q0 !== undefined);
+    app.querySelector('[data-a="x"]').onclick = () => history.back();
+    const inp = document.getElementById("sq");
+    let t = null;
+    inp.oninput = () => { clearTimeout(t); t = setTimeout(() => { const v = inp.value, pos = inp.selectionStart; sumSection(i, v); const n = document.getElementById("sq"); n.focus(); n.setSelectionRange(pos, pos); }, 180); };
+  }
+
+  // ---------- Sesli dinleme ----------
+  const TTS = {
+    native: () => window.MKSNative && typeof window.MKSNative.speak === "function",
+    ok() {
+      if (this.native()) { try { return window.MKSNative.ttsAvailable(); } catch (e) { return false; } }
+      return "speechSynthesis" in window;
+    },
+    speak(text, rate) {
+      return new Promise(res => {
+        const id = "u" + Date.now() + Math.random().toString(36).slice(2, 6);
+        if (this.native()) {
+          window.__ttsWait = window.__ttsWait || {};
+          window.__ttsWait[id] = res;
+          window.__ttsDone = window.__ttsDone || (k => { const f = window.__ttsWait[k]; if (f) { delete window.__ttsWait[k]; f(); } });
+          window.MKSNative.speak(id, text, rate);
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "tr-TR"; u.rate = rate;
+        const v = speechSynthesis.getVoices().find(v => /^tr/i.test(v.lang)); if (v) u.voice = v;
+        u.onend = u.onerror = () => res();
+        speechSynthesis.cancel(); speechSynthesis.speak(u);
+      });
+    },
+    stop() {
+      if (this.native()) { try { window.MKSNative.stop(); } catch (e) {} const w = window.__ttsWait || {}; Object.keys(w).forEach(k => { const f = w[k]; delete w[k]; f(); }); }
+      else if ("speechSynthesis" in window) speechSynthesis.cancel();
+    },
+    awake(on) {
+      try { if (this.native() && window.MKSNative.keepAwake) window.MKSNative.keepAwake(on); } catch (e) {}
+      try { if (on && navigator.wakeLock) navigator.wakeLock.request("screen").then(l => { TTS.lock = l; }).catch(() => {}); else if (TTS.lock) { TTS.lock.release(); TTS.lock = null; } } catch (e) {}
+    }
+  };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let lp = null; // { title, ids, i, playing, rate, run }
+  function listenMenu() {
+    const items = [{ t: "Bugünün kartları", s: "Tekrarı gelenler ve yeni kartlar", d: null }].concat(Object.keys(DECKS).map(k => ({ t: DECKS[k], s: K.filter(c => c.d === k).length + " kart", d: k })));
+    pickSheet("Hangi desteyi dinleyelim?", items, it => listenStart(it.t, it.d));
+  }
+  function listenStart(title, d) {
+    const list = d ? K.filter(c => c.d === d) : K;
+    const plan = kPlan(list, 60); const rest = shuffle(list.filter(c => !plan.includes(c)));
+    const ids = plan.concat(rest).slice(0, 60).map(c => c.id);
+    lp = { title, ids, i: 0, playing: false, rate: S.set.rate || 1, run: 0 };
+    goScreen("listen");
+    onLeave = () => { if (lp) { lp.playing = false; lp.run++; } TTS.stop(); TTS.awake(false); };
+    listenView();
+    setTimeout(() => listenPlay(), 300);
+  }
+  function listenView() {
+    const still = cur === "listen";
+    cur = "listen";
+    const c = KBY.get(lp.ids[lp.i]);
+    show(`
+      <div class="qbar"><div class="bar"><button class="icon-btn" data-a="x" aria-label="Kapat">${ICON.close}</button>
+        <div class="grow mono qcount">${lp.i + 1} <span class="mute">/ ${lp.ids.length}</span></div><span style="width:40px"></span></div>
+        <div class="prog"><i style="width:${(lp.i / lp.ids.length * 100).toFixed(1)}%"></i></div></div>
+      <div class="qmeta"><span>Sesli dinle</span><span>·</span><span>${esc(lp.title)}</span></div>
+      <div class="lcard"><p class="lf" id="lf">${esc(c.f)}</p><div class="lb" id="lb"><p class="fb-ans">${esc(c.b)}</p>${c.x ? `<p class="fb-x">${esc(c.x)}</p>` : ""}</div></div>
+      <div class="field"><label>Hız</label><div class="seg" data-k="rate"><button data-v="0.8">Yavaş</button><button data-v="1">Normal</button><button data-v="1.25">Hızlı</button></div></div>
+      <p class="foot">Önce kartın ön yüzü okunur, kısa bir duraklamadan sonra cevap. Bu sırada kendi cevabını içinden söyle. Dinlerken ekran açık kalır.</p>
+      <div class="dock"><div class="in lctl">
+        <button class="btn ghost" data-a="prev" aria-label="Önceki" ${lp.i ? "" : "disabled"}>${ICON.left}</button>
+        <button class="btn" data-a="play">${lp.playing ? "Duraklat" : "Oynat"}</button>
+        <button class="btn ghost" data-a="nextc" aria-label="Sonraki"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div></div>`, false, still);
+    app.querySelectorAll('.seg button').forEach(b => { b.setAttribute("aria-pressed", String(lp.rate) === b.dataset.v); b.onclick = () => { lp.rate = +b.dataset.v; S.set.rate = lp.rate; save(); app.querySelectorAll('.seg button').forEach(x => x.setAttribute("aria-pressed", x === b)); }; });
+    app.querySelector('[data-a="x"]').onclick = () => history.back();
+    app.querySelector('[data-a="play"]').onclick = () => lp.playing ? listenPause() : listenPlay();
+    app.querySelector('[data-a="prev"]').onclick = () => listenJump(lp.i - 1);
+    app.querySelector('[data-a="nextc"]').onclick = () => listenJump(lp.i + 1);
+  }
+  function listenPause() { lp.playing = false; lp.run++; TTS.stop(); TTS.awake(false); listenView(); }
+  function listenJump(i) {
+    if (i < 0 || i >= lp.ids.length) return;
+    const was = lp.playing; lp.run++; TTS.stop(); lp.i = i; lp.playing = false; listenView(); if (was) listenPlay();
+  }
+  async function listenPlay() {
+    if (!lp || cur !== "listen") return;
+    for (let w = 0; w < 15 && !TTS.ok(); w++) await sleep(100);
+    if (!TTS.ok()) { toast("Bu cihazda sesli okuma bulunamadı"); return; }
+    lp.playing = true; const run = ++lp.run; TTS.awake(true); listenView();
+    while (lp && lp.run === run && lp.i < lp.ids.length) {
+      const c = KBY.get(lp.ids[lp.i]);
+      const lb = document.getElementById("lb"); if (lb) lb.classList.remove("show");
+      await TTS.speak(c.f, lp.rate); if (lp.run !== run) return;
+      await sleep(2600 / lp.rate); if (lp.run !== run) return;
+      const lb2 = document.getElementById("lb"); if (lb2) lb2.classList.add("show");
+      await TTS.speak(c.b + (c.x ? ". " + c.x : ""), lp.rate); if (lp.run !== run) return;
+      await sleep(1400); if (lp.run !== run) return;
+      if (lp.i < lp.ids.length - 1) { lp.i++; listenView(); } else { lp.playing = false; TTS.awake(false); listenView(); toast("Deste bitti"); return; }
+    }
   }
 
   // ---------- Klavye ----------

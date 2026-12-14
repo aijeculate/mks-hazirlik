@@ -1,0 +1,874 @@
+[
+{
+"id": "baskent",
+"title": "Uygarlık → başkent",
+"l": "Uygarlık",
+"r": "Başkent",
+"pairs": [
+[
+"Hitit",
+"Hattuşa"
+],
+[
+"Urartu",
+"Tuşpa"
+],
+[
+"Frig",
+"Gordion"
+],
+[
+"Lidya",
+"Sardes"
+],
+[
+"Likya",
+"Ksanthos"
+],
+[
+"Karya (Mausolos)",
+"Halikarnas"
+],
+[
+"Kommagene",
+"Samosata"
+],
+[
+"Pontus (ilk)",
+"Amaseia"
+],
+[
+"Kapadokya Krallığı",
+"Mazaka"
+],
+[
+"Bitinya",
+"Nikomedia"
+],
+[
+"Bergama Krallığı",
+"Pergamon"
+],
+[
+"Galatlar",
+"Ankyra"
+],
+[
+"Asur kolonileri",
+"Kaniş-Karum"
+],
+[
+"Bizans",
+"Konstantinopolis"
+],
+[
+"Anadolu Selçuklu",
+"Konya"
+],
+[
+"Saltuklular",
+"Erzurum"
+],
+[
+"Mengücekliler",
+"Erzincan"
+],
+[
+"Danişmendliler",
+"Sivas"
+],
+[
+"Karamanoğulları",
+"Karaman"
+],
+[
+"Akkoyunlular (ilk)",
+"Diyarbakır"
+]
+]
+},
+{
+"id": "bugun",
+"title": "Antik kent → bugünkü yer",
+"l": "Antik ad",
+"r": "Bugün",
+"pairs": [
+[
+"Hattuşa",
+"Boğazkale (Çorum)"
+],
+[
+"Tuşpa",
+"Van"
+],
+[
+"Gordion",
+"Polatlı (Ankara)"
+],
+[
+"Sardes",
+"Salihli (Manisa)"
+],
+[
+"Halikarnas",
+"Bodrum"
+],
+[
+"Mylasa",
+"Milas"
+],
+[
+"Samosata",
+"Samsat (Adıyaman)"
+],
+[
+"Kaniş-Karum",
+"Kültepe (Kayseri)"
+],
+[
+"Nikomedia",
+"İzmit"
+],
+[
+"Nikaia",
+"İznik"
+],
+[
+"Ankyra",
+"Ankara"
+],
+[
+"Mazaka",
+"Kayseri"
+],
+[
+"Telmessos",
+"Fethiye"
+],
+[
+"Myra",
+"Demre"
+],
+[
+"Zela",
+"Zile (Tokat)"
+],
+[
+"Didyma",
+"Didim"
+],
+[
+"Aizanoi",
+"Çavdarhisar (Kütahya)"
+],
+[
+"Byzantion",
+"İstanbul"
+],
+[
+"Khalkedon",
+"Kadıköy"
+],
+[
+"Ikonion",
+"Konya"
+]
+]
+},
+{
+"id": "muze",
+"title": "Eser → müze",
+"l": "Eser",
+"r": "Müze",
+"pairs": [
+[
+"İskender Lahdi",
+"İstanbul Arkeoloji"
+],
+[
+"Çingene Kızı",
+"Zeugma Mozaik"
+],
+[
+"Neşeli İskelet",
+"Hatay Arkeoloji"
+],
+[
+"Urfa Adamı",
+"Şanlıurfa Arkeoloji"
+],
+[
+"Uluburun Batığı",
+"Bodrum Sualtı"
+],
+[
+"Karun Hazinesi",
+"Uşak Müzesi"
+],
+[
+"Yorgun Herakles",
+"Antalya Müzesi"
+],
+[
+"Polyksena Lahdi",
+"Troya Müzesi"
+],
+[
+"Sebasteion kabartmaları",
+"Afrodisias Müzesi"
+],
+[
+"Kubadabad çinileri",
+"Karatay Medresesi"
+],
+[
+"Nisan Tası",
+"Mevlana Müzesi"
+],
+[
+"Kaşıkçı Elması",
+"Topkapı Sarayı"
+],
+[
+"Kaplumbağa Terbiyecisi",
+"Pera Müzesi"
+],
+[
+"Letoon üç dilli yazıtı",
+"Fethiye Müzesi"
+],
+[
+"Boğazköy sfenksi",
+"Boğazköy Müzesi"
+],
+[
+"Selçuklu halıları",
+"Türk ve İslam Eserleri"
+],
+[
+"Saltanat kayıkları",
+"Deniz Müzesi"
+],
+[
+"Amazon kraliçeleri mozaiği",
+"Haleplibahçe Mozaik"
+],
+[
+"Zeus Sunağı",
+"Berlin"
+],
+[
+"Nereidler Anıtı",
+"British Museum"
+],
+[
+"Priamos Hazinesi",
+"Puşkin Müzesi"
+],
+[
+"Parth Anıtı",
+"Viyana Efes Müzesi"
+]
+]
+},
+{
+"id": "yaptiran",
+"title": "Yapı → yaptıran",
+"l": "Yapı",
+"r": "Yaptıran",
+"pairs": [
+[
+"Bursa Ulu Camii",
+"Yıldırım Bayezid"
+],
+[
+"Yeşil Cami",
+"Çelebi Mehmed"
+],
+[
+"Üç Şerefeli Cami",
+"II. Murad"
+],
+[
+"Topkapı Sarayı",
+"Fatih"
+],
+[
+"Şehzade Camii",
+"Kanuni"
+],
+[
+"Selimiye",
+"II. Selim"
+],
+[
+"Sultanahmet Camii",
+"I. Ahmed"
+],
+[
+"Revan Köşkü",
+"IV. Murad"
+],
+[
+"Dolmabahçe Sarayı",
+"Abdülmecid"
+],
+[
+"Yıldız Sarayı (Şale Köşkü)",
+"II. Abdülhamid"
+],
+[
+"Koza Han",
+"II. Bayezid"
+],
+[
+"Sultanhanı",
+"I. Alaeddin Keykubad"
+],
+[
+"Kızılkule",
+"I. Alaeddin Keykubad"
+],
+[
+"Sivas Darüşşifası",
+"I. İzzeddin Keykavus"
+],
+[
+"Gevher Nesibe Darüşşifası",
+"I. Gıyaseddin Keyhüsrev"
+],
+[
+"Karatay Medresesi",
+"Celaleddin Karatay"
+],
+[
+"İnce Minareli Medrese",
+"Sahib Ata"
+],
+[
+"Divriği Ulu Camii",
+"Ahmed Şah ve Turan Melek"
+],
+[
+"Hunat Hatun Külliyesi",
+"Mahperi Hunat Hatun"
+],
+[
+"Ayasofya",
+"Iustinianus"
+],
+[
+"Yerebatan Sarnıcı",
+"Iustinianus"
+],
+[
+"Akdamar Kilisesi",
+"I. Gagik"
+],
+[
+"Nemrut Dağı",
+"I. Antiokhos"
+],
+[
+"Diyarbakır Ulu Camii",
+"Melikşah dönemi"
+],
+[
+"Mısır Çarşısı",
+"Turhan Hatice Sultan"
+]
+]
+},
+{
+"id": "mimar",
+"title": "Yapı → mimar",
+"l": "Yapı",
+"r": "Mimar",
+"pairs": [
+[
+"Sultanahmet Camii",
+"Sedefkâr Mehmed Ağa"
+],
+[
+"Ayasofya",
+"Anthemios ve İsidoros"
+],
+[
+"Dolmabahçe Sarayı",
+"Balyanlar"
+],
+[
+"Divriği Ulu Camii",
+"Ahlatlı Hürrem Şah"
+],
+[
+"İnce Minareli Medrese",
+"Kölük bin Abdullah"
+],
+[
+"Selimiye",
+"Mimar Sinan"
+],
+[
+"Anıtkabir",
+"Emin Onat ve Orhan Arda"
+],
+[
+"Kızılkule",
+"Halepli Ebu Ali"
+],
+[
+"Bursa Ulu Camii",
+"Ali Neccar"
+],
+[
+"Magnesia Artemis Tapınağı",
+"Hermogenes"
+],
+[
+"Priene Athena Tapınağı",
+"Pytheos"
+],
+[
+"Aspendos Tiyatrosu",
+"Zenon"
+],
+[
+"İstanbul Arkeoloji Müzesi",
+"Vallaury"
+],
+[
+"Ankara Etnografya Müzesi",
+"Arif Hikmet Koyunoğlu"
+],
+[
+"Kubadabad Sarayı",
+"Sadeddin Köpek"
+],
+[
+"II. TBMM binası",
+"Vedat Tek"
+]
+]
+},
+{
+"id": "unesco",
+"title": "UNESCO alanı → yıl",
+"l": "Alan",
+"r": "Yıl",
+"pairs": [
+[
+"Hattuşa",
+"1986"
+],
+[
+"Nemrut Dağı",
+"1987"
+],
+[
+"Safranbolu",
+"1994"
+],
+[
+"Troya",
+"1998"
+],
+[
+"Selimiye",
+"2011"
+],
+[
+"Çatalhöyük",
+"2012"
+],
+[
+"Bergama",
+"2014"
+],
+[
+"Efes",
+"2015"
+],
+[
+"Ani",
+"2016"
+],
+[
+"Afrodisias",
+"2017"
+],
+[
+"Göbeklitepe",
+"2018"
+],
+[
+"Arslantepe",
+"2021"
+],
+[
+"Gordion",
+"2023"
+],
+[
+"Sardes ve Bin Tepe",
+"2025"
+],
+[
+"Divriği",
+"1985"
+],
+[
+"Pamukkale",
+"1988"
+]
+]
+},
+{
+"id": "sokum",
+"title": "Somut olmayan miras → yıl",
+"l": "Unsur",
+"r": "Yıl",
+"pairs": [
+[
+"Karagöz",
+"2009"
+],
+[
+"Kırkpınar",
+"2010"
+],
+[
+"Keşkek",
+"2011"
+],
+[
+"Mesir Macunu",
+"2012"
+],
+[
+"Türk kahvesi",
+"2013"
+],
+[
+"Ebru",
+"2014"
+],
+[
+"Çini",
+"2016"
+],
+[
+"Islık Dili",
+"2017"
+],
+[
+"Dede Korkut",
+"2018"
+],
+[
+"Türk okçuluğu",
+"2019"
+],
+[
+"Ahlat taş işçiliği",
+"2022"
+],
+[
+"Zeytincilik",
+"2023"
+],
+[
+"Antep İşi",
+"2025"
+],
+[
+"Meddahlık ve Sema",
+"2008"
+]
+]
+},
+{
+"id": "savas",
+"title": "Savaş → kazanan",
+"l": "Savaş",
+"r": "Kazanan",
+"pairs": [
+[
+"Malazgirt",
+"Alp Arslan"
+],
+[
+"Miryokefalon",
+"II. Kılıç Arslan"
+],
+[
+"Yassıçemen",
+"I. Alaeddin Keykubad"
+],
+[
+"Dandanakan",
+"Tuğrul ve Çağrı Bey"
+],
+[
+"Koyunhisar",
+"Osman Bey"
+],
+[
+"Maltepe",
+"Orhan Bey"
+],
+[
+"Niğbolu",
+"Yıldırım Bayezid"
+],
+[
+"Varna",
+"II. Murad"
+],
+[
+"Otlukbeli",
+"Fatih"
+],
+[
+"Çaldıran",
+"Yavuz"
+],
+[
+"Mohaç",
+"Kanuni"
+],
+[
+"Preveze",
+"Barbaros"
+],
+[
+"Ankara (1402)",
+"Timur"
+],
+[
+"Zela",
+"Julius Caesar"
+],
+[
+"Granikos",
+"Büyük İskender"
+],
+[
+"Magnesia",
+"Roma"
+],
+[
+"Kösedağ",
+"Moğollar"
+],
+[
+"Edirne (378)",
+"Gotlar"
+],
+[
+"Talas",
+"Abbasiler ve Karluklar"
+]
+]
+},
+{
+"id": "antlasma",
+"title": "Antlaşma → sonuç",
+"l": "Antlaşma",
+"r": "Sonuç",
+"pairs": [
+[
+"Kadeş",
+"İlk yazılı barış antlaşması"
+],
+[
+"Zitvatorok",
+"Avusturya ile eşitlik"
+],
+[
+"Karlofça",
+"İlk büyük toprak kaybı"
+],
+[
+"Pasarofça",
+"Lale Devri başladı"
+],
+[
+"Küçük Kaynarca",
+"Kırım bağımsız oldu"
+],
+[
+"Edirne (1829)",
+"Yunanistan bağımsız oldu"
+],
+[
+"Kasr-ı Şirin",
+"Bugünkü İran sınırı"
+],
+[
+"Amasya",
+"İlk Osmanlı-Safevi antlaşması"
+],
+[
+"Bucaş",
+"Batıda en geniş sınır"
+],
+[
+"Prut",
+"Azak geri alındı"
+],
+[
+"Gümrü",
+"TBMM'nin ilk antlaşması"
+],
+[
+"Mudanya",
+"Silahlı mücadele bitti"
+],
+[
+"Mondros",
+"Osmanlı savaştan çekildi"
+],
+[
+"Lozan",
+"Bağımsızlık tanındı"
+]
+]
+},
+{
+"id": "tanri",
+"title": "Tanrı → uygarlık",
+"l": "Tanrı",
+"r": "Uygarlık",
+"pairs": [
+[
+"Haldi",
+"Urartu"
+],
+[
+"Kybele (Matar)",
+"Frig"
+],
+[
+"Teşup",
+"Hitit"
+],
+[
+"Arinna",
+"Hatti"
+],
+[
+"Leto",
+"Likya"
+],
+[
+"Aşur",
+"Asur"
+],
+[
+"Ahura Mazda",
+"Pers"
+],
+[
+"Zeus-Oromasdes",
+"Kommagene"
+],
+[
+"Tarhunta",
+"Luvi / Geç Hitit"
+],
+[
+"Umay Ana",
+"Eski Türk"
+]
+]
+},
+{
+"id": "terim",
+"title": "Terim → anlam",
+"l": "Terim",
+"r": "Anlamı",
+"pairs": [
+[
+"Naos",
+"Kült heykelli ana oda"
+],
+[
+"Entablatür",
+"Arşitrav, friz, korniş"
+],
+[
+"Bouleuterion",
+"Meclis binası"
+],
+[
+"Nymphaion",
+"Anıtsal çeşme"
+],
+[
+"Koilon",
+"Tiyatroda oturma yeri"
+],
+[
+"Krater",
+"Şarap-su karıştırma kabı"
+],
+[
+"Lekythos",
+"Mezar hediyesi yağ kabı"
+],
+[
+"Kontrapost",
+"Ağırlık tek bacakta"
+],
+[
+"Caldarium",
+"Hamamın sıcak bölümü"
+],
+[
+"Hypocaust",
+"Alttan ısıtma"
+],
+[
+"Pandantif",
+"Kubbeye geçiş üçgeni"
+],
+[
+"İkonostasis",
+"İkonlu sunak bölmesi"
+],
+[
+"Pantokrator",
+"Her şeye hükmeden İsa"
+],
+[
+"Mukarnas",
+"Sarkıt süsleme"
+],
+[
+"Kündekâri",
+"Çivisiz geçme ahşap"
+],
+[
+"Tezhip",
+"Altınla kitap süsleme"
+],
+[
+"Hazire",
+"Cami mezarlığı"
+],
+[
+"İmaret",
+"Aşevi"
+],
+[
+"Telkari",
+"Gümüş tel işçiliği"
+],
+[
+"Kümbet",
+"Selçuklu mezar yapısı"
+]
+]
+}
+]

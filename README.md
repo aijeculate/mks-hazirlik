@@ -20,6 +20,11 @@ Turist Rehberliği Mesleğe Kabul Sınavı (MKS) için açıklamalı soru bankas
 
 ## Çalışma modları
 
+- **Zaman sıralaması** — 161 tarihli olay, 6 dönem. Her turda 5 olayı eskiden yeniye diz; yanlışta doğru sıra tarihleriyle gösterilir.
+- **Eşleştirme** — 11 set (uygarlık-başkent, antik ad-bugünkü yer, eser-müze, yapı-yaptıran, yapı-mimar, UNESCO yılları, savaş-kazanan, antlaşma-sonuç, tanrılar, terimler).
+- **Konu özetleri** — 9 bölüm tablo, aranabilir: uygarlık kartları, UNESCO, somut olmayan miras, müzeler, yapılar (5N1K), kronoloji, savaşlar, terimler, kaçırılan eserler.
+- **Sesli dinle** — Kartları telefon Türkçe okur: önce ön yüz, kısa ara, sonra cevap. Android uygulamasında telefonun kendi metin okuma motoru kullanılır.
+
 - **Ezber kartları** — 803 kart, 9 deste. 288'i elle yazılmış bilgi kartı (başkent, yıl, eser, yapı, terim), 515'i soru bankasından türetilmiş. Kartı çevir, “Bilmiyordum / Zorlandım / Bildim” seç ya da sağa-sola kaydır; aralıklı tekrarla geri gelir.
 
 - **Eksiklerim** — Doğruluğu düşük konulardan ve yanlışlarından karma oturum.
@@ -47,6 +52,7 @@ js/app.js         uygulama
 css/app.css       tema
 js/cards.js       ezber kartları (tools/build_cards.py data/bilgi-kartlari.json ile üretilir)
 tools/build_single.py   dist/mks-hazirlik.html üretir
+js/study.js       sıralama, eşleştirme, özet verisi (tools/build_study.py, data/*.json)
 android/          APK için WebView kabuğu (web dosyaları derlemede assets/www içine kopyalanır)
 ```
 
