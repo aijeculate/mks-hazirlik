@@ -32,16 +32,19 @@
   try { S = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { S = null; }
   if (!S || typeof S !== "object") S = {};
   S.p = S.p || {}; S.flags = S.flags || []; S.set = Object.assign({ theme: "auto", n: 20 }, S.set || {});
-  S.days = S.days || {};
+  S.days = S.days || {}; S.dl = S.dl || {}; S.mix = S.mix || []; S.exams = S.exams || [];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
-  function record(id, ok) {
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  function record(id, ok, chosen) {
     const r = S.p[id] || { s: 0, c: 0, b: 0, d: 0, l: 0 };
     r.s++; if (ok) { r.c++; r.b = Math.min(r.b + 1, INT.length - 1); } else r.b = 0;
     r.l = ok ? 1 : 0; r.d = Date.now() + INT[r.b];
     S.p[id] = r;
-    const day = new Date().toISOString().slice(0, 10);
+    const day = today();
     S.days[day] = (S.days[day] || 0) + 1;
+    const dl = S.dl[day] = S.dl[day] || { n: 0, c: 0 }; dl.n++; if (ok) dl.c++;
+    if (!ok && chosen != null) { S.mix.push([id, chosen, Date.now()]); if (S.mix.length > 600) S.mix.splice(0, S.mix.length - 600); }
   }
 
   // ---------- Hesaplar ----------
@@ -62,8 +65,9 @@
   }
   function streak() {
     let n = 0; const d = new Date();
-    for (;;) { const k = d.toISOString().slice(0, 10); if (S.days[k]) { n++; d.setDate(d.getDate() - 1); } else break; }
-    if (!n) { d.setDate(d.getDate() - 1); /* dün çalıştıysa seri sürer */ let m = 0; for (;;) { const k = d.toISOString().slice(0, 10); if (S.days[k]) { m++; d.setDate(d.getDate() - 1); } else break; } return m; }
+    const key = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+    for (;;) { const k = key(d); if (S.days[k]) { n++; d.setDate(d.getDate() - 1); } else break; }
+    if (!n) { d.setDate(d.getDate() - 1); /* dün çalıştıysa seri sürer */ let m = 0; for (;;) { const k = key(d); if (S.days[k]) { m++; d.setDate(d.getDate() - 1); } else break; } return m; }
     return n;
   }
 
@@ -95,14 +99,32 @@
     return shuffle([...picked].map(id => BY.get(id))).slice(0, n);
   }
 
+  // Ders dağılımı Ağustos 2026 sınavından uyarlanan sorulara göre; her dersten önce görülmemiş ve yanlış yapılan sorular
   function examPlan() {
-    const keys = Object.keys(TOPICS), out = [];
-    keys.forEach(k => {
-      const list = Q.filter(q => q.t === k);
-      const take = Math.max(2, Math.round(100 * list.length / Q.length));
-      out.push(...shuffle(list).slice(0, take));
-    });
+    const past = Q.filter(q => q.s === "A26"), cnt = {};
+    past.forEach(q => cnt[q.t] = (cnt[q.t] || 0) + 1);
+    const keys = Object.keys(TOPICS), quota = {};
+    let total = 0;
+    keys.forEach(k => { quota[k] = Math.max(1, Math.round(100 * (cnt[k] || 0) / past.length)); total += quota[k]; });
+    while (total > 100) { const k = keys.reduce((a, b) => quota[a] >= quota[b] ? a : b); quota[k]--; total--; }
+    while (total < 100) { const k = keys.reduce((a, b) => quota[a] >= quota[b] ? a : b); quota[k]++; total++; }
+    const out = [];
+    keys.forEach(k => out.push(...prioritized(Q.filter(q => q.t === k), quota[k])));
     return shuffle(out).slice(0, 100);
+  }
+  function examSetup() {
+    const el = sheet(`<h3>Sınav provası</h3>
+      <p>100 soru, ders dağılımı Ağustos 2026 sınavı gibi. Her doğru 1 puan; resmi yönetmeliğe göre 70 puan alan başarılı sayılır. Süre bitince sınav kendiliğinden kapanır.</p>
+      <div class="field"><label>Süre</label><div class="seg" data-k="dur">
+        <button data-v="90">90 dk</button><button data-v="120">120 dk</button><button data-v="150">150 dk</button><button data-v="0">Süresiz</button></div></div>
+      <p class="mute" style="font-size:13px;margin-top:10px">Gerçek sınavın süresini sınav duyurusundan kontrol et.</p>
+      <div class="acts"><button class="btn ghost" data-a="c">Vazgeç</button><button class="btn" data-a="go">Başla</button></div>`);
+    let dur = S.set.dur != null ? S.set.dur : 120;
+    const sync = () => el.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(dur) === b.dataset.v));
+    sync();
+    el.querySelectorAll(".seg button").forEach(b => b.onclick = () => { dur = +b.dataset.v; S.set.dur = dur; save(); sync(); });
+    el.querySelector('[data-a="c"]').onclick = () => closeSheet();
+    el.querySelector('[data-a="go"]').onclick = () => { closeSheet(); start("Sınav provası", examPlan(), true, dur * MIN); };
   }
 
   // ---------- Görünüm yardımcıları ----------
@@ -164,6 +186,8 @@
     }
     if (st === "decks") return decks(true);
     if (st === "sum") return sumList(true);
+    if (st === "conf") return confView(true);
+    if (st === "stats") return statsView(true);
     if (st === "sumsec" && e.state.i != null) return sumSection(e.state.i);
     if (st === "cards" && ks) return card();
     if (st === "home" || !st) home(true);
@@ -207,7 +231,10 @@
         <button data-v="auto">Sistem</button><button data-v="light">Açık</button><button data-v="dark">Koyu</button></div></div>
       <div class="field"><label>Bir oturumda soru sayısı</label><div class="seg" data-k="n">
         <button data-v="10">10</button><button data-v="20">20</button><button data-v="40">40</button></div></div>
+      <div class="field"><label>Yedek</label><div class="acts" style="margin-top:10px"><button class="btn ghost" data-a="exp">Yedeği indir</button><button class="btn ghost" data-a="imp">Yedeği yükle</button></div></div>
       <div class="acts"><button class="btn ghost" data-a="reset">İlerlemeyi sıfırla</button><button class="btn" data-a="ok">Tamam</button></div>`, true);
+    el.querySelector('[data-a="exp"]').onclick = () => backupExport();
+    el.querySelector('[data-a="imp"]').onclick = () => backupImport();
     const sync = () => el.querySelectorAll(".seg").forEach(g => g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(S.set[g.dataset.k]) === b.dataset.v)));
     sync();
     el.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
@@ -219,7 +246,7 @@
       el.innerHTML = `<h3>Tüm ilerleme silinsin mi?</h3><p>Çözdüğün soruların kaydı, yanlışların ve işaretlediklerin silinir. Bu geri alınamaz.</p>
         <div class="acts"><button class="btn ghost" data-a="no">Vazgeç</button><button class="btn" data-a="yes">Sil</button></div>`;
       el.querySelector('[data-a="no"]').onclick = () => dismissSheet();
-      el.querySelector('[data-a="yes"]').onclick = () => { S.p = {}; S.k = {}; S.flags = []; S.sess = null; S.days = {}; save(); dismissSheet(); home(); toast("İlerleme sıfırlandı"); };
+      el.querySelector('[data-a="yes"]').onclick = () => { S.p = {}; S.k = {}; S.flags = []; S.sess = null; S.days = {}; S.dl = {}; S.mix = []; S.exams = []; save(); dismissSheet(); home(); toast("İlerleme sıfırlandı"); };
     };
   }
 
@@ -257,7 +284,7 @@
         <button class="row" data-a="due" ${T.due ? "" : "disabled"}><div class="t"><b>Günün tekrarı</b><small>Tekrar zamanı gelen sorular</small></div><span class="n">${T.due}</span>${ICON.arr}</button>
         <button class="row" data-a="wrong" ${T.wrong ? "" : "disabled"}><div class="t"><b>Yanlışlarım</b><small>Son cevabı yanlış olan sorular</small></div><span class="n">${T.wrong}</span>${ICON.arr}</button>
         <button class="row" data-a="past"><div class="t"><b>Çıkmış sorular</b><small>Ağustos 2026 sınavından uyarlanan sorular</small></div><span class="n">${past}</span>${ICON.arr}</button>
-        <button class="row" data-a="exam"><div class="t"><b>Deneme sınavı</b><small>100 soru, cevaplar sonda açıklanır</small></div><span class="n">100</span>${ICON.arr}</button>
+        <button class="row" data-a="exam"><div class="t"><b>Sınav provası</b><small>100 soru, gerçek dağılım, süreli, 70 puan barajı</small></div><span class="n">100</span>${ICON.arr}</button>
         <button class="row" data-a="mix"><div class="t"><b>Karışık test</b><small>Tüm derslerden, önce görmediklerin</small></div>${ICON.arr}</button>
         <button class="row" data-a="flags" ${S.flags.length ? "" : "disabled"}><div class="t"><b>İşaretlediklerim</b><small>Soru ekranında bayrakla işaretlediklerin</small></div><span class="n">${S.flags.length}</span>${ICON.arr}</button>
       </section>
@@ -269,6 +296,14 @@
         <button class="row" data-a="order"><div class="t"><b>Zaman sıralaması</b><small>Olayları eskiden yeniye diz</small></div><span class="n">${EV.length}</span>${ICON.arr}</button>
         <button class="row" data-a="match"><div class="t"><b>Eşleştirme</b><small>Başkent, müze, yapı, yıl eşleştir</small></div><span class="n">${PAIRS.length}</span>${ICON.arr}</button>
         <button class="row" data-a="sum"><div class="t"><b>Konu özetleri</b><small>Tablolar, aranabilir, internetsiz</small></div><span class="n">${SUMS.length}</span>${ICON.arr}</button>
+        <button class="row" data-a="map"><div class="t"><b>Harita</b><small>Antik kent, müze, UNESCO alanı hangi ilde</small></div><span class="n">${PLACES.length}</span>${ICON.arr}</button>
+        <button class="row" data-a="conf"><div class="t"><b>Karıştırdıkların</b><small>En çok karıştırdığın ikililer ve farkları</small></div><span class="n">${myMixes().length || CONF.length}</span>${ICON.arr}</button>
+      </section>
+
+      <section class="sec">
+        <h2><span>İlerleme</span><span></span></h2>
+        <button class="row" data-a="stats"><div class="t"><b>İstatistikler</b><small>Günlük çalışma, derslere göre doğruluk, provalar</small></div>${ICON.arr}</button>
+        <button class="row" data-a="backup"><div class="t"><b>Yedekle ve geri yükle</b><small>İlerlemeni dosyaya kaydet, başka cihaza taşı</small></div>${ICON.arr}</button>
       </section>
 
       <section class="sec">
@@ -302,10 +337,14 @@
       if (a === "order") return orderMenu();
       if (a === "match") return matchMenu();
       if (a === "sum") return sumList();
+      if (a === "map") return mapMenu();
+      if (a === "conf") return confView();
+      if (a === "stats") return statsView();
+      if (a === "backup") return backupSheet();
       if (a === "due") return start("Günün tekrarı", shuffle(Q.filter(isDue)).slice(0, n));
       if (a === "wrong") return start("Yanlışlarım", shuffle(Q.filter(isWrong)).slice(0, n));
       if (a === "past") return start("Çıkmış sorular", prioritized(Q.filter(q => q.s === "A26"), n));
-      if (a === "exam") return start("Deneme sınavı", examPlan(), true);
+      if (a === "exam") return examSetup();
       if (a === "mix") return start("Karışık test", prioritized(Q, n));
       if (a === "flags") return start("İşaretlediklerim", shuffle(S.flags.map(id => BY.get(id)).filter(Boolean)).slice(0, n));
     });
@@ -322,9 +361,9 @@
   }
 
   // ---------- Oturum ----------
-  function start(title, list, exam) {
+  function start(title, list, exam, limit) {
     if (!list.length) { toast("Bu bölümde soru yok"); return; }
-    const begin = () => { S.sess = { title, ids: list.map(q => q.id), i: 0, ans: {}, exam: !!exam, t0: Date.now() }; save(); quiz(); };
+    const begin = () => { S.sess = { title, ids: list.map(q => q.id), i: 0, ans: {}, exam: !!exam, t0: Date.now(), limit: limit || 0 }; save(); quiz(); };
     const ss = S.sess;
     if (ss && Object.keys(ss.ans).length && cur === "home") {
       const el = sheet(`<h3>Yarım kalan oturum var</h3><p>“${esc(ss.title)}” oturumunda ${Object.keys(ss.ans).length} soru cevapladın. Yeni oturum başlatırsan bu oturum kapanır.</p>
@@ -380,7 +419,13 @@
 
     if (ss.exam) {
       const tm = document.getElementById("tm");
-      const upd = () => { tm.textContent = fmtTime(Date.now() - ss.t0); };
+      const upd = () => {
+        if (ss.limit) {
+          const left = ss.t0 + ss.limit - Date.now();
+          if (left <= 0) { clearInterval(tick); toast("Süre doldu"); return finish(); }
+          tm.textContent = fmtTime(left); tm.classList.toggle("low", left < 10 * MIN);
+        } else tm.textContent = fmtTime(Date.now() - ss.t0);
+      };
       upd(); tick = setInterval(upd, 1000);
       if (chosen != null) markPicked(chosen);
     } else if (answered) paint(q, chosen, false);
@@ -406,7 +451,7 @@
         return;
       }
       if (ss.ans[ss.i] != null) return;
-      ss.ans[ss.i] = i; record(q.id, i === q.a); save();
+      ss.ans[ss.i] = i; record(q.id, i === q.a, i); save();
       paint(q, i, true);
       app.querySelector(".prog i").style.width = (progOf() * 100).toFixed(2) + "%";
       app.querySelector('[data-a="next"]').disabled = false;
@@ -423,7 +468,7 @@
     const ss = S.sess; if (!ss) return;
     const n = answeredCount(ss), blank = ss.ids.length - n;
     const el = sheet(`<h3>Sorular</h3>
-      <p>${n} cevaplandı · ${blank} boş · <span class="mono">${fmtTime(Date.now() - ss.t0)}</span></p>
+      <p>${n} cevaplandı · ${blank} boş · <span class="mono">${ss.limit ? fmtTime(Math.max(0, ss.t0 + ss.limit - Date.now())) + " kaldı" : fmtTime(Date.now() - ss.t0)}</span></p>
       <div class="legend mute"><span><i class="sw ans"></i>Cevaplandı</span><span><i class="sw"></i>Boş</span><span><i class="sw fl"></i>İşaretli</span></div>
       <div class="qgrid">${ss.ids.map((id, i) => {
         const c = ["qn"]; if (ss.ans[i] != null) c.push("ans"); if (i === ss.i) c.push("cur"); if (S.flags.includes(id)) c.push("fl");
@@ -476,7 +521,7 @@
 
   function finish() {
     const ss = S.sess; if (!ss) return; clearInterval(tick);
-    if (ss.exam) ss.ids.forEach((id, i) => { if (ss.ans[i] != null) record(id, ss.ans[i] === BY.get(id).a); });
+    if (ss.exam) ss.ids.forEach((id, i) => { if (ss.ans[i] != null) record(id, ss.ans[i] === BY.get(id).a, ss.ans[i]); });
     const items = ss.ids.map((id, i) => ({ q: BY.get(id), a: ss.ans[i] }));
     S.sess = null; save();
     result(ss, items);
@@ -493,14 +538,17 @@
     items.forEach(x => { const t = byT[x.q.t] = byT[x.q.t] || { r: 0, n: 0 }; t.n++; if (x.a === x.q.a) t.r++; });
     const tRows = Object.entries(byT).sort((a, b) => a[1].r / a[1].n - b[1].r / b[1].n);
     const bad = items.filter(x => x.a !== x.q.a);
+    const score = Math.round(right / items.length * 100);
+    if (ss.exam && !ss.saved) { S.exams.push([Date.now(), score, items.length, mins, ss.limit ? Math.round(ss.limit / MIN) : 0]); ss.saved = 1; save(); }
+    const verdict = ss.exam ? `<p class="verdict-big">${score >= 70 ? "Geçtin." : "Baraj 70, " + (70 - score) + " puan eksik."}</p>` : "";
     const line = right === items.length ? "Hepsi doğru." : wrong + blank === 1 ? "Tek bir hata var." : `${wrong} yanlış${blank ? `, ${blank} boş` : ""}. Yanlışlar aşağıda, açıklamalarıyla.`;
 
     show(`
       <div class="bar"><button class="icon-btn" data-a="home" aria-label="Ana sayfa">${ICON.close}</button><div class="grow"></div></div>
       <section class="res-head">
         <div class="k mono mute" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em">${esc(ss.title)} · ${mins || 1} dk</div>
-        <div class="num mono" style="margin-top:14px"><span data-count="${right}">0</span><small> / ${items.length}</small></div>
-        <p>${line}</p>
+        <div class="num mono" style="margin-top:14px"><span data-count="${ss.exam ? score : right}">0</span><small> ${ss.exam ? "puan" : "/ " + items.length}</small></div>
+        ${verdict}<p>${line}</p>
       </section>
       ${tRows.length > 1 ? `<section class="sec"><h2><span>Derslere göre</span><span>doğru</span></h2>
         ${tRows.map(([k, v]) => `<div class="topic" style="cursor:default"><b>${esc(TOPICS[k])}</b><span class="n">${v.r} / ${v.n}</span><span class="m"><i data-w="${(v.r / v.n * 100).toFixed(1)}"></i></span></div>`).join("")}</section>` : ""}
@@ -542,7 +590,7 @@
     if (g === 0) r.b = 0; else if (g === 1) r.b = Math.max(1, Math.min(r.b, 2)); else r.b = Math.min(r.b + 1, KINT.length - 1);
     r.d = Date.now() + (g === 1 ? DAY : KINT[r.b]);
     S.k[id] = r;
-    const day = new Date().toISOString().slice(0, 10); S.days[day] = (S.days[day] || 0) + 1;
+    const day = today(); S.days[day] = (S.days[day] || 0) + 1;
   }
   // Önce zamanı gelenler, sonra yeni kartlar (bilgi kartları soru kartlarından önce)
   function kPlan(list, n) {
@@ -948,6 +996,217 @@
       await sleep(1400); if (lp.run !== run) return;
       if (lp.i < lp.ids.length - 1) { lp.i++; listenView(); } else { lp.playing = false; TTS.awake(false); listenView(); toast("Deste bitti"); return; }
     }
+  }
+
+  // ---------- Harita ----------
+  const TRMAP = window.TRMAP || { w: 900, h: 400, p: [] };
+  const PLACES = (window.PLACES || []).map(r => ({ n: r[0].replace(/ \(UNESCO\)$/, ""), il: r[1], t: r[2], x: r[3], dup: / \(UNESCO\)$/.test(r[0]) }));
+  const PTYPE = { antik: "Antik kentler ve yerleşimler", unesco: "UNESCO", muze: "Müzeler", yapi: "Yapılar" };
+  let mp = null;
+  function mapMenu() {
+    const items = [{ t: "Nerede? Karışık", s: "Yeri haritada bul, 10 tur", m: "quiz", ty: null }]
+      .concat(Object.keys(PTYPE).map(k => ({ t: "Nerede? " + PTYPE[k], s: PLACES.filter(p => p.t === k).length + " yer", m: "quiz", ty: k })))
+      .concat([{ t: "Haritayı gez", s: "Bir ile dokun, oradakileri gör", m: "explore" }]);
+    pickSheet("Harita", items, it => mapStart(it.m, it.ty));
+  }
+  function mapStart(mode, ty) {
+    const pool = shuffle(ty ? PLACES.filter(p => p.t === ty) : PLACES.filter(p => !p.dup));
+    mp = { mode, ty, rounds: pool.slice(0, 10), r: 0, score: 0, pick: null, zoom: S.set.zoom || 2, sel: null };
+    goScreen("map"); mapView();
+  }
+  function mapSvg() {
+    const cls = name => {
+      if (mp.mode === "explore") return name === mp.sel ? "pv on" : PLACES.some(p => p.il === name) ? "pv has" : "pv";
+      if (mp.pick == null) return "pv";
+      const target = mp.rounds[mp.r].il;
+      if (name === target) return "pv on";
+      if (name === mp.pick) return "pv bad";
+      return "pv";
+    };
+    return `<svg class="trmap" viewBox="0 0 ${TRMAP.w} ${TRMAP.h}" style="width:${mp.zoom * 100}%" role="img" aria-label="Türkiye il haritası">
+      ${TRMAP.p.map(p => `<path class="${cls(p[0])}" data-il="${esc(p[0])}" d="${p[1]}"><title>${esc(p[0])}</title></path>`).join("")}
+      ${mp.zoom >= 2 ? TRMAP.p.map(p => `<text x="${p[2]}" y="${p[3]}" class="pl${(mp.pick && (p[0] === mp.rounds[mp.r].il || p[0] === mp.pick)) || p[0] === mp.sel ? " show" : ""}">${esc(p[0])}</text>`).join("") : ""}
+    </svg>`;
+  }
+  function mapView() {
+    const still = cur === "map"; cur = "map";
+    const wrap0 = app.querySelector(".mapwrap"); const sx = wrap0 ? wrap0.scrollLeft : null, sy = wrap0 ? wrap0.scrollTop : null;
+    if (mp.mode === "quiz" && mp.r >= mp.rounds.length) return gameDone("Harita", `${mp.score} / ${mp.rounds.length}`, "yeri doğru buldun", () => mapStart("quiz", mp.ty));
+    const P0 = mp.mode === "quiz" ? mp.rounds[mp.r] : null;
+    let panel = "";
+    if (mp.mode === "quiz") {
+      panel = mp.pick == null
+        ? `<h1 class="qtext" style="margin:10px 0 4px">${esc(P0.n)} hangi ilde?</h1><p class="mute" style="font-size:14px">Haritada ile dokun. Küçük iller için yakınlaştır.</p>`
+        : `<h1 class="qtext" style="margin:10px 0 4px">${esc(P0.n)}</h1><section class="fb" style="margin-top:8px"><div class="verdict">${mp.pick === P0.il ? "Doğru." : "Yanlış."} <small>${esc(P0.il)}${mp.pick !== P0.il ? " · sen " + esc(mp.pick) + " dedin" : ""}</small></div><div class="why"><p>${esc(P0.x)}</p></div></section>`;
+    } else {
+      const here = PLACES.filter(p => p.il === mp.sel);
+      panel = mp.sel ? `<h1 class="qtext" style="margin:10px 0 6px">${esc(mp.sel)}</h1>${here.length ? Object.keys(PTYPE).map(k => {
+        const l = here.filter(p => p.t === k); return l.length ? `<div class="ilgrp"><h4>${PTYPE[k]}</h4>${l.map(p => `<p><b>${esc(p.n)}</b> <span class="mute">${esc(p.x)}</span></p>`).join("")}</div>` : "";
+      }).join("") : `<p class="mute">Bu il için listede kayıt yok.</p>`}` : `<p class="mute" style="margin-top:10px">Bir ile dokun. Çizgili iller listede yeri olan illerdir.</p>`;
+    }
+    show(`
+      <div class="qbar"><div class="bar"><button class="icon-btn" data-a="x" aria-label="Kapat">${ICON.close}</button>
+        <div class="grow mono qcount">${mp.mode === "quiz" ? `${mp.r + 1} <span class="mute">/ ${mp.rounds.length}</span>` : "Haritayı gez"}</div><span class="mono" style="width:40px;text-align:right">${mp.mode === "quiz" ? mp.score : ""}</span></div></div>
+      <div class="mapbox"><div class="mapwrap">${mapSvg()}</div>
+        <div class="zoom"><button class="icon-btn" data-z="-1" aria-label="Uzaklaştır"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="icon-btn" data-z="1" aria-label="Yakınlaştır"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+      ${panel}
+      ${mp.mode === "quiz" ? `<div class="dock"><div class="in"><button class="btn" data-a="next" ${mp.pick == null ? "disabled" : ""}>${mp.r === mp.rounds.length - 1 ? "Sonucu gör" : "Sonraki yer"}</button></div></div>` : ""}`, false, still);
+    const wrap = app.querySelector(".mapwrap");
+    if (sx != null) { wrap.scrollLeft = sx; wrap.scrollTop = sy; }
+    else wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) * 0.35;
+    if (mp.pick != null && mp.pick !== P0.il) {
+      const el = wrap.querySelector(`path[data-il="${CSS.escape(P0.il)}"]`);
+      if (el) { const b = el.getBBox(), k = wrap.scrollWidth / TRMAP.w; wrap.scrollTo({ left: b.x * k - wrap.clientWidth / 2, top: b.y * k - wrap.clientHeight / 2, behavior: "smooth" }); }
+    }
+    app.querySelector('[data-a="x"]').onclick = () => history.back();
+    app.querySelectorAll("[data-z]").forEach(b => b.onclick = () => {
+      const z = Math.max(1, Math.min(4, mp.zoom + +b.dataset.z)); if (z === mp.zoom) return;
+      const cx = (wrap.scrollLeft + wrap.clientWidth / 2) / wrap.scrollWidth, cy = (wrap.scrollTop + wrap.clientHeight / 2) / wrap.scrollHeight;
+      mp.zoom = z; S.set.zoom = z; save(); mapView();
+      const w2 = app.querySelector(".mapwrap"); w2.scrollLeft = cx * w2.scrollWidth - w2.clientWidth / 2; w2.scrollTop = cy * w2.scrollHeight - w2.clientHeight / 2;
+    });
+    wrap.querySelectorAll("path").forEach(pth => pth.onclick = () => {
+      const il = pth.dataset.il;
+      if (mp.mode === "explore") { mp.sel = il; vib(6); return mapView(); }
+      if (mp.pick != null) return;
+      mp.pick = il; if (il === P0.il) { mp.score++; vib(10); } else vib([15, 30, 15]);
+      mapView();
+    });
+    const nx = app.querySelector('[data-a="next"]'); if (nx) nx.onclick = () => { mp.r++; mp.pick = null; mapView(); };
+  }
+
+  // ---------- Karıştırdıkların ----------
+  const CONF = window.CONF || [];
+  const normT = x => String(x).toLocaleLowerCase("tr").replace(/[^a-zçğıöşü0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  function myMixes() {
+    const m = new Map();
+    for (const [id, ch, t] of S.mix) {
+      const q = BY.get(id); if (!q || ch == null || !q.o[ch]) continue;
+      const a = q.o[q.a], b = q.o[ch], key = id + "|" + ch;
+      const e = m.get(key) || { q, a, b, ch, n: 0, t: 0 }; e.n++; e.t = Math.max(e.t, t); m.set(key, e);
+    }
+    return [...m.values()].sort((x, y) => y.n - x.n || y.t - x.t);
+  }
+  function confQuestions(a, b) {
+    const words = [a, b].map(x => normT(x).split(" ").filter(w => w.length >= 4).slice(0, 2).join(" ")).filter(Boolean);
+    return Q.filter(q => { const t = normT(q.q + " " + q.o.join(" ")); return words.some(w => t.includes(w)); });
+  }
+  function confView(back) {
+    if (!back) goScreen("conf"); cur = "conf";
+    const mine = myMixes().slice(0, 25);
+    show(`
+      <div class="bar"><button class="icon-btn" data-a="x" aria-label="Geri">${ICON.left}</button><div class="grow brand" style="text-align:center">Karıştırdıkların</div><span style="width:40px"></span></div>
+      <section class="sec" style="margin-top:12px"><h2><span>Senin karıştırdıkların</span><span>${mine.length}</span></h2>
+        ${mine.length ? mine.map((e, k) => `<div class="rev bad cf"><button data-m="${k}"><span class="s mono">${e.n}×</span><span class="q"><b>${esc(e.b)}</b> <span class="mute">yerine</span> <b>${esc(e.a)}</b></span></button>
+          <div class="body"><p class="mute">${esc(e.q.q)}</p>${e.q.n[e.ch] ? `<p style="margin-top:8px"><b>${esc(e.b)} neden değil:</b> ${esc(e.q.n[e.ch])}</p>` : ""}<p style="margin-top:8px">${esc(e.q.e)}</p></div></div>`).join("")
+          : `<p class="empty">Henüz yok. Soru çözdükçe, hangi yanlış şıkkı seçtiğin buraya birikir ve en çok karıştırdıkların üstte görünür.</p>`}
+        ${mine.length ? `<button class="row" data-a="redo"><div class="t"><b>Bu soruları yeniden çöz</b><small>Karıştırdığın soruların hepsi</small></div>${ICON.arr}</button>` : ""}
+      </section>
+      <section class="sec"><h2><span>Sık karıştırılanlar</span><span>${CONF.length}</span></h2>
+        ${CONF.map((c, k) => `<div class="rev cf"><button data-c="${k}"><span class="s">≠</span><span class="q"><b>${esc(c[0])}</b> <span class="mute">/</span> <b>${esc(c[1])}</b></span></button>
+          <div class="body"><p>${esc(c[2])}</p><p style="margin-top:10px"><button class="btn ghost small" data-cs="${k}">Bu ikiliyle ilgili soruları çöz</button></p></div></div>`).join("")}
+      </section>`, back);
+    app.querySelector('[data-a="x"]').onclick = () => history.back();
+    app.querySelectorAll("[data-m],[data-c]").forEach(b => b.onclick = () => b.parentNode.classList.toggle("open"));
+    const rd = app.querySelector('[data-a="redo"]'); if (rd) rd.onclick = () => start("Karıştırdıkların", shuffle([...new Set(mine.map(e => e.q))]).slice(0, S.set.n));
+    app.querySelectorAll("[data-cs]").forEach(b => b.onclick = e => {
+      e.stopPropagation(); const c = CONF[+b.dataset.cs]; const list = confQuestions(c[0], c[1]);
+      if (!list.length) return toast("Bu ikiliyle ilgili soru bulunamadı");
+      start(c[0] + " / " + c[1], prioritized(list, S.set.n));
+    });
+  }
+
+  // ---------- İstatistik ----------
+  function statsView(back) {
+    if (!back) goScreen("stats"); cur = "stats";
+    const T = totals(), ks = kStat(K);
+    const key = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+    const days = []; const d = new Date(); d.setDate(d.getDate() - 29);
+    for (let i = 0; i < 30; i++) { const k = key(d); const dl = S.dl[k]; days.push({ k, n: dl ? dl.n : (S.days[k] || 0), c: dl ? dl.c : null, wd: d.getDay() }); d.setDate(d.getDate() + 1); }
+    const mx = Math.max(10, ...days.map(x => x.n)), total30 = days.reduce((a, b) => a + b.n, 0), active = days.filter(x => x.n).length;
+    let best = 0, run = 0; Object.keys(S.days).sort().forEach((k, i, arr) => { const prev = arr[i - 1]; const dd = prev ? (new Date(k) - new Date(prev)) / DAY : 1; run = dd === 1 ? run + 1 : 1; best = Math.max(best, run); });
+    const W = 340, H = 120, bw = W / 30;
+    const bars = days.map((x, i) => {
+      const h = x.n / mx * (H - 14), hc = x.c != null ? x.c / mx * (H - 14) : null;
+      return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${h.toFixed(1)}" class="b0"><title>${x.k}: ${x.n} soru${x.c != null ? ", " + x.c + " doğru" : ""}</title></rect>${hc != null ? `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - hc).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${hc.toFixed(1)}" class="b1"></rect>` : ""}`;
+    }).join("");
+    const tRows = Object.keys(TOPICS).map(k => ({ k, g: groupStat(Q.filter(q => q.t === k)) })).filter(r => r.g.seen).sort((a, b) => a.g.acc - b.g.acc);
+    const worst = Q.filter(q => pr(q.id) && pr(q.id).s - pr(q.id).c > 0).sort((a, b) => (pr(b.id).s - pr(b.id).c) - (pr(a.id).s - pr(a.id).c) || pr(a.id).c / pr(a.id).s - pr(b.id).c / pr(b.id).s).slice(0, 20);
+    const ex = S.exams.slice(-8).reverse();
+    show(`
+      <div class="bar"><button class="icon-btn" data-a="x" aria-label="Geri">${ICON.left}</button><div class="grow brand" style="text-align:center">İstatistikler</div><span style="width:40px"></span></div>
+      <section class="hero" style="padding-top:12px">
+        <div class="stats" style="margin-top:0;grid-template-columns:repeat(3,1fr);row-gap:16px">
+          <div><b class="mono">${Object.values(S.p).reduce((a, r) => a + r.s, 0)}</b><small>toplam cevap</small></div>
+          <div><b class="mono">${pct(T.acc)}</b><small>doğruluk</small></div>
+          <div><b class="mono">${T.seen}</b><small>farklı soru</small></div>
+          <div><b class="mono">${ks.learned}</b><small>öğrenilen kart</small></div>
+          <div><b class="mono">${streak()}</b><small>gün seri</small></div>
+          <div><b class="mono">${best}</b><small>en uzun seri</small></div>
+        </div>
+      </section>
+      <section class="sec"><h2><span>Son 30 gün</span><span>${total30} soru · ${active} gün</span></h2>
+        <svg class="chart" viewBox="0 0 ${W} ${H + 16}" role="img" aria-label="Son 30 günde çözülen soru sayısı">${bars}
+          <line x1="0" y1="${H}" x2="${W}" y2="${H}" class="ax"></line>
+          <text x="0" y="${H + 13}" class="tl">${days[0].k.slice(5).split("-").reverse().join(".")}</text><text x="${W}" y="${H + 13}" class="tl" text-anchor="end">bugün</text></svg>
+        <p class="legend mute"><span><i class="sw"></i>çözülen</span><span><i class="sw ans"></i>doğru</span></p>
+      </section>
+      ${ex.length ? `<section class="sec"><h2><span>Sınav provaları</span><span>baraj 70</span></h2>
+        ${ex.map(e => `<div class="topic" style="cursor:default"><b>${new Date(e[0]).toLocaleDateString("tr-TR", { day: "numeric", month: "long" })}${e[4] ? ` · ${e[4]} dk` : ""}</b><span class="n">${e[1]} puan ${e[1] >= 70 ? "✓" : ""}</span><span class="m"><em style="left:70%;width:1px;background:var(--ink)"></em><i data-w="${e[1]}"></i></span></div>`).join("")}</section>` : ""}
+      <section class="sec"><h2><span>Derslere göre doğruluk</span><span>en zayıf üstte</span></h2>
+        ${tRows.length ? tRows.map(r => `<div class="topic" style="cursor:default"><b>${esc(TOPICS[r.k])}</b><span class="n">${pct(r.g.acc)} · ${r.g.seen} soru</span><span class="m"><i data-w="${(r.g.acc * 100).toFixed(1)}"></i></span></div>`).join("") : `<p class="empty">Henüz soru çözmedin.</p>`}</section>
+      <section class="sec"><h2><span>En çok yanlış yaptıkların</span><span>${worst.length}</span></h2>
+        ${worst.length ? worst.map((q, k) => `<div class="rev bad"><button data-r="${k}"><span class="s mono">${pr(q.id).s - pr(q.id).c}</span><span class="q">${esc(q.q)}</span></button><div class="body"><p>Doğru cevap: <b>${esc(q.o[q.a])}</b></p><p style="margin-top:8px">${esc(q.e)}</p></div></div>`).join("")
+          + `<button class="row" data-a="worst"><div class="t"><b>Bunları yeniden çöz</b></div>${ICON.arr}</button>` : `<p class="empty">Henüz yok.</p>`}</section>`, back);
+    requestAnimationFrame(() => app.querySelectorAll("[data-w]").forEach(i => i.style.width = i.dataset.w + "%"));
+    app.querySelector('[data-a="x"]').onclick = () => history.back();
+    app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => b.parentNode.classList.toggle("open"));
+    const wb = app.querySelector('[data-a="worst"]'); if (wb) wb.onclick = () => start("En çok yanlış yaptıkların", shuffle(worst));
+  }
+
+  // ---------- Yedekleme ----------
+  function backupSheet() {
+    const el = sheet(`<h3>Yedekle ve geri yükle</h3><p>İlerlemen yalnızca bu cihazda tutulur. Yedek dosyasını indirip başka telefona ya da siteye yükleyebilirsin. Telefonu değiştirmeden ya da uygulamayı silmeden önce yedek al.</p>
+      <div class="acts"><button class="btn ghost" data-a="imp">Yedeği yükle</button><button class="btn" data-a="exp">Yedeği indir</button></div>`);
+    el.querySelector('[data-a="exp"]').onclick = () => { closeSheet(); backupExport(); };
+    el.querySelector('[data-a="imp"]').onclick = () => backupImport();
+  }
+  function backupExport() {
+    const data = JSON.stringify({ app: "mks-hazirlik", v: 2, at: new Date().toISOString(), data: S });
+    const name = `mks-yedek-${today()}.json`;
+    if (window.MKSNative && window.MKSNative.saveBackup) {
+      let where = ""; try { where = window.MKSNative.saveBackup(name, data); } catch (e) { where = ""; }
+      if (where) { toast("Kaydedildi: " + where); return; }
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([data], { type: "application/json" })); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    toast("Yedek indirildi: " + name);
+  }
+  function backupImport() {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json,text/plain";
+    inp.onchange = () => {
+      const f = inp.files && inp.files[0]; if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        let obj; try { obj = JSON.parse(rd.result); } catch (e) { return toast("Bu dosya okunamadı"); }
+        const D = obj && obj.app === "mks-hazirlik" ? obj.data : null;
+        if (!D || typeof D !== "object" || typeof D.p !== "object") return toast("Bu bir MKS Hazırlık yedeği değil");
+        const nq = Object.keys(D.p || {}).length, nk = Object.keys(D.k || {}).length;
+        closeSheet();
+        const el = sheet(`<h3>Yedek yüklensin mi?</h3><p>${new Date(obj.at).toLocaleString("tr-TR")} tarihli yedek: ${nq} soru ve ${nk} kart kaydı. Bu cihazdaki şimdiki ilerlemenin yerine geçer.</p>
+          <div class="acts"><button class="btn ghost" data-a="no">Vazgeç</button><button class="btn" data-a="yes">Yükle</button></div>`);
+        el.querySelector('[data-a="no"]').onclick = () => closeSheet();
+        el.querySelector('[data-a="yes"]').onclick = () => {
+          Object.keys(S).forEach(k => delete S[k]); Object.assign(S, D);
+          S.p = S.p || {}; S.k = S.k || {}; S.flags = S.flags || []; S.days = S.days || {}; S.dl = S.dl || {}; S.mix = S.mix || []; S.exams = S.exams || [];
+          S.set = Object.assign({ theme: "auto", n: 20 }, S.set || {});
+          save(); applyTheme(); closeSheet(); if (history.state && history.state.s === "sheet") history.back(); home(); toast("Yedek yüklendi");
+        };
+      };
+      rd.readAsText(f);
+    };
+    inp.click();
   }
 
   // ---------- Klavye ----------

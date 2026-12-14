@@ -273,6 +273,35 @@ button.qcount .ic{width:15px;height:15px;color:var(--mute)}
 .lb.show{opacity:1}
 .lctl .btn.ghost{flex:0 0 64px;padding:0}
 
+
+/* Harita */
+.mapbox{position:relative;margin:12px -20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.mapwrap{overflow:auto;height:min(46vh,380px);-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.trmap{display:block;height:auto;min-width:100%}
+.pv{fill:var(--bg);stroke:var(--line-2);stroke-width:.6;cursor:pointer;transition:fill 200ms}
+.pv.has{fill:var(--hover)}
+.pv:active{fill:var(--line)}
+.pv.on{fill:var(--ink);stroke:var(--bg)}
+.pv.bad{fill:var(--line-2)}
+.pl{font:400 6px var(--sans);fill:var(--mute);text-anchor:middle;pointer-events:none;dominant-baseline:middle}
+.pl.show{font-weight:700;font-size:8px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:2px}
+.zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.zoom .icon-btn{margin:0;background:var(--paper);border:1px solid var(--ink);width:40px;height:40px}
+.ilgrp{margin-top:12px}
+.ilgrp h4{font:400 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:6px}
+.ilgrp p{font-size:15px;line-height:1.45;padding:4px 0;border-bottom:1px solid var(--line)}
+/* Prova, istatistik, karıştırılanlar */
+.verdict-big{font:700 22px/1.2 var(--sans);margin-top:12px}
+.timer.low{color:var(--ink);font-weight:700;text-decoration:underline}
+.chart{width:100%;height:auto;margin-top:12px;display:block}
+.chart .b0{fill:var(--line-2)}
+.chart .b1{fill:var(--ink)}
+.chart .ax{stroke:var(--ink);stroke-width:1}
+.chart .tl{font:400 9px var(--mono);fill:var(--mute)}
+.btn.small{height:40px;font-size:14px;padding:0 14px;display:inline-flex}
+.rev.cf .s{width:auto;min-width:22px;padding:0 4px}
+.rev.cf .q b{font-family:var(--sans);font-weight:700}
+
 @media (min-width:700px){
   .screen{padding-left:8px;padding-right:8px}
   .qbar{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}

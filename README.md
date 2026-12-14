@@ -20,6 +20,11 @@ Turist Rehberliği Mesleğe Kabul Sınavı (MKS) için açıklamalı soru bankas
 
 ## Çalışma modları
 
+- **Harita** — 81 il, 153 yer (antik kent, UNESCO, müze, yapı). "Nerede?" oyunu ve haritayı gezme. İl sınırları: [cihadturhan/tr-geojson](https://github.com/cihadturhan/tr-geojson).
+- **Karıştırdıkların** — Yanlış cevaplarda seçtiğin şık kaydedilir; en çok karıştırdığın ikililer ve 36 sık karıştırılan ikilinin farkları.
+- **İstatistikler** — Son 30 gün, derslere göre doğruluk, sınav provası geçmişi, en çok yanlış yapılan sorular.
+- **Yedekleme** — İlerlemeyi JSON dosyasına indir, başka cihazda ya da sitede geri yükle.
+
 - **Zaman sıralaması** — 161 tarihli olay, 6 dönem. Her turda 5 olayı eskiden yeniye diz; yanlışta doğru sıra tarihleriyle gösterilir.
 - **Eşleştirme** — 11 set (uygarlık-başkent, antik ad-bugünkü yer, eser-müze, yapı-yaptıran, yapı-mimar, UNESCO yılları, savaş-kazanan, antlaşma-sonuç, tanrılar, terimler).
 - **Konu özetleri** — 9 bölüm tablo, aranabilir: uygarlık kartları, UNESCO, somut olmayan miras, müzeler, yapılar (5N1K), kronoloji, savaşlar, terimler, kaçırılan eserler.
@@ -30,7 +35,7 @@ Turist Rehberliği Mesleğe Kabul Sınavı (MKS) için açıklamalı soru bankas
 - **Eksiklerim** — Doğruluğu düşük konulardan ve yanlışlarından karma oturum.
 - **Günün tekrarı** — Aralıklı tekrar: yanlışlar 10 dk sonra, doğrular 1, 3, 7, 16, 35 gün arayla geri gelir.
 - **Yanlışlarım**, **İşaretlediklerim**, **Çıkmış sorular**, **Karışık test**
-- **Deneme sınavı** — 100 soru, derslere oranlı dağılım, cevaplar sonda.
+- **Sınav provası** — 100 soru, ders dağılımı Ağustos 2026 sınavından; 90/120/150 dk ya da süresiz; süre bitince kapanır; 70 puan barajı (6326 sayılı Kanun yönetmeliği, md. 22/7).
 
 İlerleme cihazda (`localStorage`) tutulur. Android geri tuşu desteklenir: testten çıkarken onay ister, kaldığın yerden devam edersin.
 
@@ -52,6 +57,7 @@ js/app.js         uygulama
 css/app.css       tema
 js/cards.js       ezber kartları (tools/build_cards.py data/bilgi-kartlari.json ile üretilir)
 tools/build_single.py   dist/mks-hazirlik.html üretir
+js/map.js         il haritası ve yerler (tools/build_map.py)
 js/study.js       sıralama, eşleştirme, özet verisi (tools/build_study.py, data/*.json)
 android/          APK için WebView kabuğu (web dosyaları derlemede assets/www içine kopyalanır)
 ```

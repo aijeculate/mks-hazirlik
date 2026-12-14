@@ -14,7 +14,7 @@ html = re.sub(r'\s*<link rel="preload"[^>]*>', "", html)
 html = html.replace('href="icons/icon.svg"', f'href="data:image/svg+xml;base64,{b64("icons/icon.svg")}"')
 html = re.sub(r'\s*<link rel="apple-touch-icon"[^>]*>', "", html)
 html = html.replace('<link rel="stylesheet" href="css/app.css">', f"<style>\n{css}\n</style>")
-for js in ["js/questions.js", "js/cards.js", "js/study.js", "js/app.js"]:
+for js in ["js/questions.js", "js/cards.js", "js/study.js", "js/map.js", "js/app.js"]:
     code = (R / js).read_text(encoding="utf-8").replace("</script", "<\\/script")
     html = html.replace(f'<script src="{js}"></script>', f"<script>\n{code}\n</script>")
 out = R / "dist/mks-hazirlik.html"
