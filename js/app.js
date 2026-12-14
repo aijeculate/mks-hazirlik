@@ -160,6 +160,8 @@
       setTimeout(() => { if (armedExit && history.state && history.state.s === "root") history.pushState({ s: "home" }, ""); armedExit = false; }, 2000);
       return;
     }
+    if (st === "decks") return decks(true);
+    if (st === "cards" && ks) return card();
     if (st === "home" || !st) home(true);
   });
 
@@ -213,7 +215,7 @@
       el.innerHTML = `<h3>Tüm ilerleme silinsin mi?</h3><p>Çözdüğün soruların kaydı, yanlışların ve işaretlediklerin silinir. Bu geri alınamaz.</p>
         <div class="acts"><button class="btn ghost" data-a="no">Vazgeç</button><button class="btn" data-a="yes">Sil</button></div>`;
       el.querySelector('[data-a="no"]').onclick = () => dismissSheet();
-      el.querySelector('[data-a="yes"]').onclick = () => { S.p = {}; S.flags = []; S.sess = null; S.days = {}; save(); dismissSheet(); home(); toast("İlerleme sıfırlandı"); };
+      el.querySelector('[data-a="yes"]').onclick = () => { S.p = {}; S.k = {}; S.flags = []; S.sess = null; S.days = {}; save(); dismissSheet(); home(); toast("İlerleme sıfırlandı"); };
     };
   }
 
@@ -248,6 +250,7 @@
         <h2><span>Çalış</span><span>${n} soruluk oturum</span></h2>
         ${ss ? `<button class="row primary" data-a="resume"><div class="t"><b>Kaldığın yerden devam et</b><small>${esc(ss.title)} · ${ss.i + 1}. soru / ${ss.ids.length}</small></div>${ICON.arr}</button>` : ""}
         <button class="row${ss ? "" : " primary"}" data-a="weak"><div class="t"><b>Eksiklerim</b><small>Zayıf olduğun konulardan ve yanlışlarından karışık</small></div>${ICON.arr}</button>
+        <button class="row" data-a="cards"><div class="t"><b>Ezber kartları</b><small>${kStat(K).due ? kStat(K).due + " kart tekrar bekliyor" : "Başkentler, yıllar, eserler, terimler"}</small></div><span class="n">${K.length}</span>${ICON.arr}</button>
         <button class="row" data-a="due" ${T.due ? "" : "disabled"}><div class="t"><b>Günün tekrarı</b><small>Tekrar zamanı gelen sorular</small></div><span class="n">${T.due}</span>${ICON.arr}</button>
         <button class="row" data-a="wrong" ${T.wrong ? "" : "disabled"}><div class="t"><b>Yanlışlarım</b><small>Son cevabı yanlış olan sorular</small></div><span class="n">${T.wrong}</span>${ICON.arr}</button>
         <button class="row" data-a="past"><div class="t"><b>Çıkmış sorular</b><small>Ağustos 2026 sınavından uyarlanan sorular</small></div><span class="n">${past}</span>${ICON.arr}</button>
@@ -282,6 +285,7 @@
       if (a === "set") return settings();
       if (a === "resume") return quiz();
       if (a === "weak") return start("Eksiklerim", weakPlan(n));
+      if (a === "cards") return decks();
       if (a === "due") return start("Günün tekrarı", shuffle(Q.filter(isDue)).slice(0, n));
       if (a === "wrong") return start("Yanlışlarım", shuffle(Q.filter(isWrong)).slice(0, n));
       if (a === "past") return start("Çıkmış sorular", prioritized(Q.filter(q => q.s === "A26"), n));
@@ -504,9 +508,167 @@
     const mo = app.querySelector('[data-a="more"]'); if (mo) mo.onclick = () => start("Eksiklerim", weakPlan(S.set.n));
   }
 
+  // ---------- Ezber kartları ----------
+  const K = (window.KB || []).map(r => ({ id: r[0], d: r[1], f: r[2], b: r[3], x: r[4] }));
+  const DECKS = Object.assign({}, Object.fromEntries(Object.entries(FOCUS).map(([k, v]) => [k, v[0]])), { diger: "Diğer dersler" });
+  const KINT = [MIN, DAY, 3 * DAY, 7 * DAY, 16 * DAY, 35 * DAY, 90 * DAY];
+  S.k = S.k || {};
+  const kr = id => S.k[id];
+  const kDue = c => kr(c.id) && kr(c.id).d <= Date.now();
+  function kStat(list) {
+    let due = 0, fresh = 0, learned = 0;
+    for (const c of list) { const r = kr(c.id); if (!r) fresh++; else { if (r.d <= Date.now()) due++; if (r.b >= 2) learned++; } }
+    return { due, fresh, learned, total: list.length };
+  }
+  function kRate(id, g) {        // g: 0 bilmiyordum, 1 zorlandım, 2 bildim
+    const r = S.k[id] || { b: 0, d: 0, s: 0 };
+    r.s++;
+    if (g === 0) r.b = 0; else if (g === 1) r.b = Math.max(1, Math.min(r.b, 2)); else r.b = Math.min(r.b + 1, KINT.length - 1);
+    r.d = Date.now() + (g === 1 ? DAY : KINT[r.b]);
+    S.k[id] = r;
+    const day = new Date().toISOString().slice(0, 10); S.days[day] = (S.days[day] || 0) + 1;
+  }
+  // Önce zamanı gelenler, sonra yeni kartlar (bilgi kartları soru kartlarından önce)
+  function kPlan(list, n) {
+    const due = shuffle(list.filter(kDue)).sort((a, b) => kr(a.id).d - kr(b.id).d);
+    const fresh = list.filter(c => !kr(c.id));
+    const fr = [...shuffle(fresh.filter(c => c.id[0] === "f")), ...shuffle(fresh.filter(c => c.id[0] !== "f"))];
+    return [...due.slice(0, n), ...fr].slice(0, n);
+  }
+
+  function decks(back) {
+    if (cur !== "decks") { if (history.state && history.state.s === "cards") history.replaceState({ s: "decks" }, ""); else if (!back) history.pushState({ s: "decks" }, ""); }
+    cur = "decks";
+    const all = kStat(K);
+    const rows = Object.keys(DECKS).map(k => {
+      const list = K.filter(c => c.d === k), st = kStat(list);
+      return `<button class="topic" data-k="${k}"><b>${esc(DECKS[k])}</b>
+        <span class="n">${st.due ? `<span class="kdue">${st.due} tekrar</span> · ` : ""}${st.learned} / ${st.total}</span>
+        <span class="m"><em data-w="${((st.total - st.fresh) / st.total * 100).toFixed(1)}"></em><i data-w="${(st.learned / st.total * 100).toFixed(1)}"></i></span></button>`;
+    }).join("");
+    show(`
+      <div class="bar"><button class="icon-btn" data-a="back" aria-label="Geri">${ICON.left}</button><div class="grow brand" style="text-align:center">Ezber kartları</div><span style="width:40px"></span></div>
+      <section class="hero">
+        <div class="k">Öğrenilen kart</div>
+        <div class="big"><div class="num mono" data-count="${all.learned}">0</div><div class="of">/ ${all.total}<br>kart</div></div>
+        <div class="meter"><i data-w="${(all.learned / all.total * 100).toFixed(1)}"></i></div>
+      </section>
+      <section class="sec">
+        <button class="row primary" data-a="mixk"><div class="t"><b>Bugünün kartları</b><small>${all.due ? `${all.due} tekrar, ardından yeni kartlar` : "Yeni kartlar, önce senin çalışma listendeki bilgiler"}</small></div><span class="n">${Math.min(S.set.n, all.due + all.fresh)}</span>${ICON.arr}</button>
+      </section>
+      <section class="sec"><h2><span>Desteler</span><span>öğrenilen / toplam</span></h2>${rows}</section>
+      <p class="foot">Kartı çevir, sonra ne kadar bildiğini seç. "Bilmiyordum" dediğin kart bu oturumda tekrar gelir; "Bildim" dediklerin 1, 3, 7, 16, 35 ve 90 gün arayla döner. Kartta sağa kaydırmak "Bildim", sola kaydırmak "Bilmiyordum" demektir.</p>
+    `, back);
+    requestAnimationFrame(() => {
+      app.querySelectorAll("[data-w]").forEach(i => i.style.width = i.dataset.w + "%");
+      app.querySelectorAll("[data-count]").forEach(el => countUp(el, +el.dataset.count, v => v.toLocaleString("tr-TR")));
+    });
+    app.querySelector('[data-a="back"]').onclick = () => history.back();
+    app.querySelector('[data-a="mixk"]').onclick = () => cardRun("Bugünün kartları", kPlan(K, S.set.n));
+    app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => cardRun(DECKS[b.dataset.k], kPlan(K.filter(c => c.d === b.dataset.k), S.set.n)));
+  }
+
+  let ks = null; // { title, q:[ids], i, flipped, tally:[0,0,0], seen:{} }
+  function cardRun(title, list, replace) {
+    if (!list.length) { toast("Bu destede şimdilik kart yok"); return; }
+    ks = { title, q: list.map(c => c.id), i: 0, flipped: false, tally: [0, 0, 0], done: 0 };
+    if (replace) history.replaceState({ s: "cards" }, ""); else history.pushState({ s: "cards" }, "");
+    card();
+  }
+  const KBY = new Map(K.map(c => [c.id, c]));
+
+  function card() {
+    cur = "cards";
+    if (!ks || ks.i >= ks.q.length) return cardsDone();
+    const c = KBY.get(ks.q[ks.i]);
+    const left = ks.q.length - ks.i;
+    const isQ = c.id[0] === "q";
+    show(`
+      <div class="qbar">
+        <div class="bar"><button class="icon-btn" data-a="x" aria-label="Kapat">${ICON.close}</button>
+          <div class="grow mono qcount">${left} <span class="mute">kart kaldı</span></div><span style="width:40px"></span></div>
+        <div class="prog"><i style="width:${(ks.done / (ks.done + left) * 100).toFixed(2)}%"></i></div>
+      </div>
+      <div class="qmeta"><span>${esc(ks.title)}</span>${ks.title !== DECKS[c.d] ? `<span>·</span><span>${esc(DECKS[c.d] || "")}</span>` : ""}${kr(c.id) ? "" : '<span class="tag">yeni</span>'}</div>
+      <div class="fc${ks.flipped ? " flipped" : ""}" role="button" tabindex="0" aria-label="Kartı çevir">
+        <div class="fc-in">
+          <div class="fc-face fc-front"><p class="${isQ ? "fq" : "ff"}">${esc(c.f)}</p><span class="fc-hint mono">çevirmek için dokun</span></div>
+          <div class="fc-face fc-back"><p class="fq-small">${esc(c.f)}</p><p class="fb-ans">${esc(c.b)}</p>${c.x ? `<p class="fb-x">${esc(c.x)}</p>` : ""}</div>
+        </div>
+      </div>
+      <div class="dock"><div class="in kbtns">
+        ${ks.flipped
+          ? `<button class="btn ghost" data-g="0">Bilmiyordum</button><button class="btn ghost" data-g="1">Zorlandım</button><button class="btn" data-g="2">Bildim</button>`
+          : `<button class="btn" data-a="flip">Cevabı göster <kbd>␣</kbd></button>`}
+      </div></div>
+    `);
+    const fc = app.querySelector(".fc");
+    const flip = () => { if (ks.flipped) return; ks.flipped = true; fc.classList.add("flipped"); vib(6); renderDock(); };
+    const renderDock = () => {
+      app.querySelector(".kbtns").innerHTML = `<button class="btn ghost" data-g="0">Bilmiyordum</button><button class="btn ghost" data-g="1">Zorlandım</button><button class="btn" data-g="2">Bildim</button>`;
+      app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => grade(+b.dataset.g));
+    };
+    fc.onclick = () => flip();
+    fc.onkeydown = e => { if (e.key === "Enter") flip(); };
+    const fb = app.querySelector('[data-a="flip"]'); if (fb) fb.onclick = flip;
+    app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => grade(+b.dataset.g));
+    app.querySelector('[data-a="x"]').onclick = () => history.back();
+
+    // Kaydırma: çevrildikten sonra sağa = bildim, sola = bilmiyordum
+    let x0 = null, dx = 0;
+    fc.addEventListener("pointerdown", e => { if (!ks.flipped) return; x0 = e.clientX; dx = 0; fc.style.transition = "none"; });
+    fc.addEventListener("pointermove", e => { if (x0 == null) return; dx = e.clientX - x0; fc.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`; fc.dataset.sw = dx > 60 ? "r" : dx < -60 ? "l" : ""; });
+    const end = () => {
+      if (x0 == null) return; x0 = null; fc.style.transition = "";
+      if (Math.abs(dx) > 90) { fc.style.transform = `translateX(${dx > 0 ? 500 : -500}px) rotate(${dx / 15}deg)`; fc.style.opacity = "0"; setTimeout(() => grade(dx > 0 ? 2 : 0), 160); }
+      else { fc.style.transform = ""; fc.dataset.sw = ""; }
+    };
+    fc.addEventListener("pointerup", end); fc.addEventListener("pointercancel", end);
+  }
+
+  function grade(g) {
+    if (!ks || !ks.flipped) return;
+    const id = ks.q[ks.i];
+    kRate(id, g); save();
+    ks.tally[g]++;
+    if (g === 0) { const pos = Math.min(ks.q.length, ks.i + 4); ks.q.splice(pos, 0, id); }
+    else ks.done++;
+    vib(g === 2 ? 10 : g === 0 ? [15, 30, 15] : 8);
+    ks.i++; ks.flipped = false;
+    card();
+  }
+
+  function cardsDone() {
+    cur = "cardsdone";
+    history.replaceState({ s: "cardsdone" }, "");
+    const t = ks ? ks.tally : [0, 0, 0];
+    const all = kStat(K);
+    show(`
+      <div class="bar"><button class="icon-btn" data-a="back" aria-label="Kapat">${ICON.close}</button><div class="grow"></div></div>
+      <section class="res-head">
+        <div class="k mono mute" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em">${esc(ks ? ks.title : "")}</div>
+        <div class="num mono" style="margin-top:14px"><span data-count="${t[2]}">0</span><small> bildim</small></div>
+        <p>${t[1]} zorlandım · ${t[0]} kez bilmiyordum. Bugün tekrarı gelen ${all.due} kart daha var.</p>
+      </section>
+      <div class="dock"><div class="in">
+        <button class="btn ghost" data-a="back">Desteler</button>
+        <button class="btn" data-a="again" ${all.due + all.fresh ? "" : "disabled"}>${S.set.n} kart daha</button>
+      </div></div>
+    `);
+    requestAnimationFrame(() => app.querySelectorAll("[data-count]").forEach(el => countUp(el, +el.dataset.count, v => v)));
+    app.querySelectorAll('[data-a="back"]').forEach(b => b.onclick = () => history.back());
+    app.querySelector('[data-a="again"]').onclick = () => cardRun("Bugünün kartları", kPlan(K, S.set.n), true);
+  }
+
   // ---------- Klavye ----------
   document.addEventListener("keydown", e => {
     if (sheetState) { if (e.key === "Escape") dismissSheet(); return; }
+    if (cur === "cards") {
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); const f = app.querySelector('[data-a="flip"]'); if (f) f.click(); }
+      else if ("123".includes(e.key)) { const b = app.querySelector(`[data-g="${+e.key - 1}"]`); if (b) b.click(); }
+      else if (e.key === "Escape") history.back();
+      return;
+    }
     if (cur !== "quiz") return;
     const k = e.key.toLowerCase(), m = "12345".indexOf(k) >= 0 ? +k - 1 : "abcde".indexOf(k);
     if (m >= 0) { const b = app.querySelectorAll(".opt")[m]; if (b && !b.disabled) b.click(); }

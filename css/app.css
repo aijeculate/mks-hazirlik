@@ -41,7 +41,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outli
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 #app{max-width:680px;margin:0 auto;min-height:100dvh;position:relative}
-.screen{padding:calc(14px + var(--safe-t)) 20px calc(110px + var(--safe-b));animation:in var(--dur) var(--ease) both}
+.screen{padding:calc(14px + var(--safe-t)) 20px calc(110px + var(--safe-b));animation:in var(--dur) var(--ease) backwards}
 .screen.back{animation-name:inback}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes inback{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -209,6 +209,26 @@ button.qcount .ic{width:15px;height:15px;color:var(--mute)}
 .qn.ans{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .qn.ans.fl::after{border-color:transparent var(--bg) transparent transparent}
 .qn.cur{outline:2px solid var(--ink);outline-offset:2px}
+
+
+/* Ezber kartları */
+.kdue{color:var(--ink);border-bottom:1px solid var(--ink)}
+.fc{margin-top:22px;perspective:1400px;cursor:pointer;touch-action:pan-y;transition:transform 220ms var(--ease),opacity 160ms;outline:none}
+.fc-in{display:grid;transition:transform 520ms var(--ease);transform-style:preserve-3d}
+.fc.flipped .fc-in{transform:rotateY(180deg)}
+.fc-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);border:1px solid var(--ink);
+  min-height:340px;padding:26px 22px 22px;display:flex;flex-direction:column;gap:14px;border-radius:3px;box-shadow:6px 6px 0 var(--line)}
+.fc-front{justify-content:center}
+.fc-back{transform:rotateY(180deg);justify-content:flex-start}
+.ff{font:400 34px/1.15 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.fq{font:400 22px/1.4 var(--serif);text-wrap:pretty}
+.fc-hint{font-size:12px;color:var(--mute);margin-top:auto;text-transform:uppercase;letter-spacing:.06em}
+.fq-small{font:400 14px/1.45 var(--serif);color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.fb-ans{font:700 26px/1.2 var(--sans)}
+.fb-x{font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+.fc[data-sw="r"] .fc-back{box-shadow:6px 6px 0 var(--ink)}
+.fc[data-sw="l"] .fc-back{background-image:var(--hatch)}
+.kbtns .btn.ghost{flex:1;padding:0 6px;font-size:15px}
 
 @media (min-width:700px){
   .screen{padding-left:8px;padding-right:8px}

@@ -20,6 +20,8 @@ Turist Rehberliği Mesleğe Kabul Sınavı (MKS) için açıklamalı soru bankas
 
 ## Çalışma modları
 
+- **Ezber kartları** — 803 kart, 9 deste. 288'i elle yazılmış bilgi kartı (başkent, yıl, eser, yapı, terim), 515'i soru bankasından türetilmiş. Kartı çevir, “Bilmiyordum / Zorlandım / Bildim” seç ya da sağa-sola kaydır; aralıklı tekrarla geri gelir.
+
 - **Eksiklerim** — Doğruluğu düşük konulardan ve yanlışlarından karma oturum.
 - **Günün tekrarı** — Aralıklı tekrar: yanlışlar 10 dk sonra, doğrular 1, 3, 7, 16, 35 gün arayla geri gelir.
 - **Yanlışlarım**, **İşaretlediklerim**, **Çıkmış sorular**, **Karışık test**
@@ -43,6 +45,7 @@ Turist Rehberliği Mesleğe Kabul Sınavı (MKS) için açıklamalı soru bankas
 js/questions.js   soru bankası: [id, ders, kaynak, odak, soru, şıklar, doğru, şık notları, açıklama]
 js/app.js         uygulama
 css/app.css       tema
+js/cards.js       ezber kartları (tools/build_cards.py data/bilgi-kartlari.json ile üretilir)
 tools/build_single.py   dist/mks-hazirlik.html üretir
 android/          APK için WebView kabuğu (web dosyaları derlemede assets/www içine kopyalanır)
 ```
