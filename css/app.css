@@ -310,3 +310,19 @@ button.qcount .ic{width:15px;height:15px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}
 }
+
+/* Okuyan ses */
+.vscroll{overflow-y:auto;min-height:0;flex:1 1 auto;margin:0 -2px;padding:0 2px}
+.vlist{max-height:none;flex:none}
+.vlist .row[aria-pressed="true"] b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.vlist .tick{font:400 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.vrow{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:6px 0 6px 14px;position:relative}
+.vrow:first-of-type{margin-top:10px;border-top:1px solid var(--line)}
+.vrow::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-4px;border:1px solid var(--ink);border-radius:50%}
+.vrow.on::before{background:var(--ink)}
+.vrow .t{flex:1;text-align:left;padding:8px 0;min-width:0}
+.vrow .t b{display:block;font-weight:600}
+.vrow .t small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.sheet .acts.wrap{flex-wrap:wrap}
+.sheet .acts.wrap .btn{flex:1 1 140px}
+.qbar .btn.small{height:36px;padding:0 12px}

@@ -905,25 +905,54 @@
   }
 
   // ---------- Sesli dinleme ----------
+  const SAY = t => (window.MKSSpeech ? window.MKSSpeech.prepare(t) : t);
+  const SAMPLE = "II. Mehmet 1453'te İstanbul'u fethetti. MÖ 7. yy'da Lidyalılar ilk parayı bastı.";
   const TTS = {
     native: () => window.MKSNative && typeof window.MKSNative.speak === "function",
+    rich: () => window.MKSNative && typeof window.MKSNative.ttsInfo === "function",
     ok() {
       if (this.native()) { try { return window.MKSNative.ttsAvailable(); } catch (e) { return false; } }
       return "speechSynthesis" in window;
     },
-    speak(text, rate) {
+    webVoices() {
+      if (!("speechSynthesis" in window)) return Promise.resolve([]);
+      const get = () => speechSynthesis.getVoices().filter(v => /^tr/i.test(v.lang));
+      if (speechSynthesis.getVoices().length) return Promise.resolve(get());
+      return new Promise(res => { const t = setTimeout(() => res(get()), 1200); speechSynthesis.onvoiceschanged = () => { clearTimeout(t); res(get()); }; });
+    },
+    // Tarayıcıda en doğal sesi öne al: Edge'in "Natural/Online" sesleri, Google ve Apple'ın gelişmiş sesleri
+    webRank: v => (/natural|neural|online/i.test(v.name) ? 0 : /google|premium|enhanced|yelda|emel|ahmet/i.test(v.name) ? 1 : v.localService === false ? 2 : 3),
+    // Ayar ekranı için: { engine, engines, google, voices:[{id,label,sub,missing}] }
+    async info() {
+      if (this.rich()) {
+        let o = {}; try { o = JSON.parse(window.MKSNative.ttsInfo()); } catch (e) {}
+        const vs = (o.voices || []).sort((a, b) => (a.missing - b.missing) || (b.q - a.q) || (a.net - b.net) || a.name.localeCompare(b.name));
+        let n = 0;
+        return { native: true, ready: o.ready, engine: o.engine, engines: o.engines || [], google: o.google, voices: vs.map(v => ({ id: v.name, label: "Ses " + (++n), sub: [v.q >= 500 ? "çok yüksek kalite" : v.q >= 400 ? "yüksek kalite" : "normal kalite", v.net ? "internetle" : "cihazda", v.missing ? "indirilmemiş" : ""].filter(Boolean).join(" · "), missing: v.missing, code: v.name })) };
+      }
+      if (this.native()) return { native: true, ready: this.ok(), engines: [], voices: [], old: true };
+      const vs = (await this.webVoices()).sort((a, b) => this.webRank(a) - this.webRank(b));
+      return { native: false, ready: vs.length > 0, voices: vs.map(v => ({ id: v.voiceURI || v.name, label: v.name.replace(/^Microsoft |^Google /, "").replace(/ - Turkish.*| \(Turkey\)|Turkish|Türkçe/gi, "").trim() || v.name, sub: [this.webRank(v) < 2 ? "doğal ses" : "", v.localService === false ? "internetle" : "cihazda"].filter(Boolean).join(" · ") })) };
+    },
+    speak(text, rate, opt) {
+      opt = opt || {};
+      const voice = opt.voice != null ? opt.voice : (S.set.voice || ""), pitch = opt.pitch || S.set.pitch || 1;
+      text = SAY(text);
       return new Promise(res => {
         const id = "u" + Date.now() + Math.random().toString(36).slice(2, 6);
         if (this.native()) {
           window.__ttsWait = window.__ttsWait || {};
           window.__ttsWait[id] = res;
           window.__ttsDone = window.__ttsDone || (k => { const f = window.__ttsWait[k]; if (f) { delete window.__ttsWait[k]; f(); } });
-          window.MKSNative.speak(id, text, rate);
+          if (typeof window.MKSNative.speak2 === "function") window.MKSNative.speak2(id, text, rate, pitch, voice);
+          else window.MKSNative.speak(id, text, rate);
           return;
         }
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = "tr-TR"; u.rate = rate;
-        const v = speechSynthesis.getVoices().find(v => /^tr/i.test(v.lang)); if (v) u.voice = v;
+        u.lang = "tr-TR"; u.rate = rate; u.pitch = pitch;
+        const all = speechSynthesis.getVoices().filter(v => /^tr/i.test(v.lang));
+        const v = all.find(v => (v.voiceURI || v.name) === voice) || all.sort((a, b) => this.webRank(a) - this.webRank(b))[0];
+        if (v) u.voice = v;
         u.onend = u.onerror = () => res();
         speechSynthesis.cancel(); speechSynthesis.speak(u);
       });
@@ -938,6 +967,54 @@
     }
   };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  async function voiceSheet() {
+    if (lp && lp.playing) listenPause();
+    const el = sheet(`<h3>Okuyan ses</h3><p class="mute">Sesler yükleniyor…</p>`, true);
+    el.classList.add("tall");
+    let inf = await TTS.info();
+    if (!sheetState || sheetState.el !== el) return;
+    const draw = () => {
+      const isGoogle = inf.engine === "com.google.android.tts";
+      const engRows = inf.native && inf.engines.length ? `<div class="field"><label>Ses motoru</label><div class="picklist vlist">${inf.engines.map(e => `
+          <button class="row" data-eng="${esc(e.name)}" aria-pressed="${e.name === inf.engine}"><div class="t"><b>${esc(e.label)}</b><small>${e.name === "com.google.android.tts" ? "Önerilen. Türkçe sinir ağı sesleri" : esc(e.name)}</small></div><span class="tick">${e.name === inf.engine ? "Seçili" : ""}</span></button>`).join("")}
+          ${!inf.google ? `<button class="row" data-a="gtts"><div class="t"><b>Google ses motorunu yükle</b><small>Play Store'da "Speech Services by Google". Türkçe için en doğal sesler bunda.</small></div>${ICON.arr}</button>` : ""}</div></div>` : "";
+      const vRows = inf.voices.length ? inf.voices.map(v => `
+          <div class="vrow${(S.set.voice || "") === v.id ? " on" : ""}"><button class="t" data-v="${esc(v.id)}"><b>${esc(v.label)}</b><small>${esc(v.sub)}</small></button><button class="btn ghost small" data-p="${esc(v.id)}">Dinle</button></div>`).join("")
+        : `<p class="mute">${inf.old ? "Ses listesi için uygulamanın yeni sürümünü kur." : inf.native ? "Bu motorda Türkçe ses bulunamadı. Aşağıdan ses verisini indir ya da Google motorunu seç." : "Bu tarayıcıda Türkçe ses bulunamadı. Microsoft Edge ya da Chrome'da daha doğal sesler var."}</p>`;
+      el.innerHTML = `<h3>Okuyan ses</h3>
+        <div class="vscroll">
+        ${engRows}
+        <div class="field"><label>Türkçe sesler</label>
+          <div class="vrow${!S.set.voice ? " on" : ""}"><button class="t" data-v=""><b>Otomatik</b><small>${inf.native ? "Motorun varsayılan Türkçe sesi" : "En doğal görünen ses seçilir"}</small></button><button class="btn ghost small" data-p="">Dinle</button></div>
+          ${vRows}</div>
+        <div class="field"><label>Ses tonu</label><div class="seg" data-k="pitch"><button data-v="0.85">Kalın</button><button data-v="1">Normal</button><button data-v="1.15">İnce</button></div></div>
+        ${inf.native && !inf.old ? `<div class="acts wrap"><button class="btn ghost" data-a="dl">Ses verisi indir</button><button class="btn ghost" data-a="os">Telefon ayarları</button></div>` : ""}
+        <p class="foot">Kısaltmalar, Roma rakamları, yıllar ve yabancı adlar okunmadan önce düzeltilir: "II. Mehmet" İkinci Mehmet, "MÖ 7. yy" milattan önce yedinci yüzyıl diye okunur.${inf.native && !isGoogle && inf.google ? " Daha doğal bir ses için yukarıdan Google motorunu seç." : ""}</p>
+        </div>
+        <div class="acts"><button class="btn" data-a="ok">Tamam</button></div>`;
+      el.querySelectorAll("[data-eng]").forEach(b => b.onclick = async () => {
+        if (b.dataset.eng === inf.engine) return;
+        S.set.voice = ""; save();
+        window.MKSNative.setEngine(b.dataset.eng);
+        el.querySelector(".vscroll").style.opacity = ".4";
+        for (let w = 0; w < 40; w++) { await sleep(150); if (TTS.ok()) break; }
+        inf = await TTS.info(); inf.engine = b.dataset.eng; draw();
+      });
+      el.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { S.set.voice = b.dataset.v; save(); draw(); });
+      el.querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
+        const v = inf.voices.find(x => x.id === b.dataset.p);
+        if (v && v.missing) toast("Bu ses ilk kullanımda indirilir, biraz bekle");
+        TTS.stop(); TTS.speak(SAMPLE, (lp && lp.rate) || S.set.rate || 1, { voice: b.dataset.p });
+      });
+      el.querySelectorAll('.seg[data-k="pitch"] button').forEach(b => { b.setAttribute("aria-pressed", String(S.set.pitch || 1) === b.dataset.v); b.onclick = () => { S.set.pitch = +b.dataset.v; save(); draw(); TTS.stop(); TTS.speak(SAMPLE, S.set.rate || 1); }; });
+      const g = el.querySelector('[data-a="gtts"]'); if (g) g.onclick = () => window.MKSNative.getGoogleTts();
+      const d = el.querySelector('[data-a="dl"]'); if (d) d.onclick = () => window.MKSNative.installVoices();
+      const o = el.querySelector('[data-a="os"]'); if (o) o.onclick = () => window.MKSNative.openTtsSettings();
+      el.querySelector('[data-a="ok"]').onclick = () => { TTS.stop(); dismissSheet(); };
+    };
+    draw();
+  }
   let lp = null; // { title, ids, i, playing, rate, run }
   function listenMenu() {
     const items = [{ t: "Bugünün kartları", s: "Tekrarı gelenler ve yeni kartlar", d: null }].concat(Object.keys(DECKS).map(k => ({ t: DECKS[k], s: K.filter(c => c.d === k).length + " kart", d: k })));
@@ -959,7 +1036,7 @@
     const c = KBY.get(lp.ids[lp.i]);
     show(`
       <div class="qbar"><div class="bar"><button class="icon-btn" data-a="x" aria-label="Kapat">${ICON.close}</button>
-        <div class="grow mono qcount">${lp.i + 1} <span class="mute">/ ${lp.ids.length}</span></div><span style="width:40px"></span></div>
+        <div class="grow mono qcount">${lp.i + 1} <span class="mute">/ ${lp.ids.length}</span></div><button class="btn ghost small" data-a="voice">Ses</button></div>
         <div class="prog"><i style="width:${(lp.i / lp.ids.length * 100).toFixed(1)}%"></i></div></div>
       <div class="qmeta"><span>Sesli dinle</span><span>·</span><span>${esc(lp.title)}</span></div>
       <div class="lcard"><p class="lf" id="lf">${esc(c.f)}</p><div class="lb" id="lb"><p class="fb-ans">${esc(c.b)}</p>${c.x ? `<p class="fb-x">${esc(c.x)}</p>` : ""}</div></div>
@@ -973,6 +1050,7 @@
     app.querySelectorAll('.seg button').forEach(b => { b.setAttribute("aria-pressed", String(lp.rate) === b.dataset.v); b.onclick = () => { lp.rate = +b.dataset.v; S.set.rate = lp.rate; save(); app.querySelectorAll('.seg button').forEach(x => x.setAttribute("aria-pressed", x === b)); }; });
     app.querySelector('[data-a="x"]').onclick = () => history.back();
     app.querySelector('[data-a="play"]').onclick = () => lp.playing ? listenPause() : listenPlay();
+    app.querySelector('[data-a="voice"]').onclick = () => voiceSheet();
     app.querySelector('[data-a="prev"]').onclick = () => listenJump(lp.i - 1);
     app.querySelector('[data-a="nextc"]').onclick = () => listenJump(lp.i + 1);
   }
@@ -1104,7 +1182,7 @@
       </section>
       <section class="sec"><h2><span>Sık karıştırılanlar</span><span>${CONF.length}</span></h2>
         ${CONF.map((c, k) => `<div class="rev cf"><button data-c="${k}"><span class="s">≠</span><span class="q"><b>${esc(c[0])}</b> <span class="mute">/</span> <b>${esc(c[1])}</b></span></button>
-          <div class="body"><p>${esc(c[2])}</p><p style="margin-top:10px"><button class="btn ghost small" data-cs="${k}">Bu ikiliyle ilgili soruları çöz</button></p></div></div>`).join("")}
+          <div class="body"><p>${esc(c[2])}</p><p style="margin-top:10px"><button class="btn ghost smallall" data-cs="${k}">Bu ikiliyle ilgili soruları çöz</button></p></div></div>`).join("")}
       </section>`, back);
     app.querySelector('[data-a="x"]').onclick = () => history.back();
     app.querySelectorAll("[data-m],[data-c]").forEach(b => b.onclick = () => b.parentNode.classList.toggle("open"));

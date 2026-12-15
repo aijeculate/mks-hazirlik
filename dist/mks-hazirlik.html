@@ -321,6 +321,22 @@ button.qcount .ic{width:15px;height:15px;color:var(--mute)}
   *,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}
 }
 
+/* Okuyan ses */
+.vscroll{overflow-y:auto;min-height:0;flex:1 1 auto;margin:0 -2px;padding:0 2px}
+.vlist{max-height:none;flex:none}
+.vlist .row[aria-pressed="true"] b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.vlist .tick{font:400 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.vrow{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:6px 0 6px 14px;position:relative}
+.vrow:first-of-type{margin-top:10px;border-top:1px solid var(--line)}
+.vrow::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-4px;border:1px solid var(--ink);border-radius:50%}
+.vrow.on::before{background:var(--ink)}
+.vrow .t{flex:1;text-align:left;padding:8px 0;min-width:0}
+.vrow .t b{display:block;font-weight:600}
+.vrow .t small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.sheet .acts.wrap{flex-wrap:wrap}
+.sheet .acts.wrap .btn{flex:1 1 140px}
+.qbar .btn.small{height:36px;padding:0 12px}
+
 </style>
 </head>
 <body>
@@ -343,6 +359,181 @@ window.EV=[["ana","Göbeklitepe'nin yapımı",-9600,"MÖ 9600"],["ana","Aşıkl�
 window.PAIRS=[{"id":"baskent","title":"Uygarlık → başkent","l":"Uygarlık","r":"Başkent","pairs":[["Hitit","Hattuşa"],["Urartu","Tuşpa"],["Frig","Gordion"],["Lidya","Sardes"],["Likya","Ksanthos"],["Karya (Mausolos)","Halikarnas"],["Kommagene","Samosata"],["Pontus (ilk)","Amaseia"],["Kapadokya Krallığı","Mazaka"],["Bitinya","Nikomedia"],["Bergama Krallığı","Pergamon"],["Galatlar","Ankyra"],["Asur kolonileri","Kaniş-Karum"],["Bizans","Konstantinopolis"],["Anadolu Selçuklu","Konya"],["Saltuklular","Erzurum"],["Mengücekliler","Erzincan"],["Danişmendliler","Sivas"],["Karamanoğulları","Karaman"],["Akkoyunlular (ilk)","Diyarbakır"]]},{"id":"bugun","title":"Antik kent → bugünkü yer","l":"Antik ad","r":"Bugün","pairs":[["Hattuşa","Boğazkale (Çorum)"],["Tuşpa","Van"],["Gordion","Polatlı (Ankara)"],["Sardes","Salihli (Manisa)"],["Halikarnas","Bodrum"],["Mylasa","Milas"],["Samosata","Samsat (Adıyaman)"],["Kaniş-Karum","Kültepe (Kayseri)"],["Nikomedia","İzmit"],["Nikaia","İznik"],["Ankyra","Ankara"],["Mazaka","Kayseri"],["Telmessos","Fethiye"],["Myra","Demre"],["Zela","Zile (Tokat)"],["Didyma","Didim"],["Aizanoi","Çavdarhisar (Kütahya)"],["Byzantion","İstanbul"],["Khalkedon","Kadıköy"],["Ikonion","Konya"]]},{"id":"muze","title":"Eser → müze","l":"Eser","r":"Müze","pairs":[["İskender Lahdi","İstanbul Arkeoloji"],["Çingene Kızı","Zeugma Mozaik"],["Neşeli İskelet","Hatay Arkeoloji"],["Urfa Adamı","Şanlıurfa Arkeoloji"],["Uluburun Batığı","Bodrum Sualtı"],["Karun Hazinesi","Uşak Müzesi"],["Yorgun Herakles","Antalya Müzesi"],["Polyksena Lahdi","Troya Müzesi"],["Sebasteion kabartmaları","Afrodisias Müzesi"],["Kubadabad çinileri","Karatay Medresesi"],["Nisan Tası","Mevlana Müzesi"],["Kaşıkçı Elması","Topkapı Sarayı"],["Kaplumbağa Terbiyecisi","Pera Müzesi"],["Letoon üç dilli yazıtı","Fethiye Müzesi"],["Boğazköy sfenksi","Boğazköy Müzesi"],["Selçuklu halıları","Türk ve İslam Eserleri"],["Saltanat kayıkları","Deniz Müzesi"],["Amazon kraliçeleri mozaiği","Haleplibahçe Mozaik"],["Zeus Sunağı","Berlin"],["Nereidler Anıtı","British Museum"],["Priamos Hazinesi","Puşkin Müzesi"],["Parth Anıtı","Viyana Efes Müzesi"]]},{"id":"yaptiran","title":"Yapı → yaptıran","l":"Yapı","r":"Yaptıran","pairs":[["Bursa Ulu Camii","Yıldırım Bayezid"],["Yeşil Cami","Çelebi Mehmed"],["Üç Şerefeli Cami","II. Murad"],["Topkapı Sarayı","Fatih"],["Şehzade Camii","Kanuni"],["Selimiye","II. Selim"],["Sultanahmet Camii","I. Ahmed"],["Revan Köşkü","IV. Murad"],["Dolmabahçe Sarayı","Abdülmecid"],["Yıldız Sarayı (Şale Köşkü)","II. Abdülhamid"],["Koza Han","II. Bayezid"],["Sultanhanı","I. Alaeddin Keykubad"],["Kızılkule","I. Alaeddin Keykubad"],["Sivas Darüşşifası","I. İzzeddin Keykavus"],["Gevher Nesibe Darüşşifası","I. Gıyaseddin Keyhüsrev"],["Karatay Medresesi","Celaleddin Karatay"],["İnce Minareli Medrese","Sahib Ata"],["Divriği Ulu Camii","Ahmed Şah ve Turan Melek"],["Hunat Hatun Külliyesi","Mahperi Hunat Hatun"],["Ayasofya","Iustinianus"],["Yerebatan Sarnıcı","Iustinianus"],["Akdamar Kilisesi","I. Gagik"],["Nemrut Dağı","I. Antiokhos"],["Diyarbakır Ulu Camii","Melikşah dönemi"],["Mısır Çarşısı","Turhan Hatice Sultan"]]},{"id":"mimar","title":"Yapı → mimar","l":"Yapı","r":"Mimar","pairs":[["Sultanahmet Camii","Sedefkâr Mehmed Ağa"],["Ayasofya","Anthemios ve İsidoros"],["Dolmabahçe Sarayı","Balyanlar"],["Divriği Ulu Camii","Ahlatlı Hürrem Şah"],["İnce Minareli Medrese","Kölük bin Abdullah"],["Selimiye","Mimar Sinan"],["Anıtkabir","Emin Onat ve Orhan Arda"],["Kızılkule","Halepli Ebu Ali"],["Bursa Ulu Camii","Ali Neccar"],["Magnesia Artemis Tapınağı","Hermogenes"],["Priene Athena Tapınağı","Pytheos"],["Aspendos Tiyatrosu","Zenon"],["İstanbul Arkeoloji Müzesi","Vallaury"],["Ankara Etnografya Müzesi","Arif Hikmet Koyunoğlu"],["Kubadabad Sarayı","Sadeddin Köpek"],["II. TBMM binası","Vedat Tek"]]},{"id":"unesco","title":"UNESCO alanı → yıl","l":"Alan","r":"Yıl","pairs":[["Hattuşa","1986"],["Nemrut Dağı","1987"],["Safranbolu","1994"],["Troya","1998"],["Selimiye","2011"],["Çatalhöyük","2012"],["Bergama","2014"],["Efes","2015"],["Ani","2016"],["Afrodisias","2017"],["Göbeklitepe","2018"],["Arslantepe","2021"],["Gordion","2023"],["Sardes ve Bin Tepe","2025"],["Divriği","1985"],["Pamukkale","1988"]]},{"id":"sokum","title":"Somut olmayan miras → yıl","l":"Unsur","r":"Yıl","pairs":[["Karagöz","2009"],["Kırkpınar","2010"],["Keşkek","2011"],["Mesir Macunu","2012"],["Türk kahvesi","2013"],["Ebru","2014"],["Çini","2016"],["Islık Dili","2017"],["Dede Korkut","2018"],["Türk okçuluğu","2019"],["Ahlat taş işçiliği","2022"],["Zeytincilik","2023"],["Antep İşi","2025"],["Meddahlık ve Sema","2008"]]},{"id":"savas","title":"Savaş → kazanan","l":"Savaş","r":"Kazanan","pairs":[["Malazgirt","Alp Arslan"],["Miryokefalon","II. Kılıç Arslan"],["Yassıçemen","I. Alaeddin Keykubad"],["Dandanakan","Tuğrul ve Çağrı Bey"],["Koyunhisar","Osman Bey"],["Maltepe","Orhan Bey"],["Niğbolu","Yıldırım Bayezid"],["Varna","II. Murad"],["Otlukbeli","Fatih"],["Çaldıran","Yavuz"],["Mohaç","Kanuni"],["Preveze","Barbaros"],["Ankara (1402)","Timur"],["Zela","Julius Caesar"],["Granikos","Büyük İskender"],["Magnesia","Roma"],["Kösedağ","Moğollar"],["Edirne (378)","Gotlar"],["Talas","Abbasiler ve Karluklar"]]},{"id":"antlasma","title":"Antlaşma → sonuç","l":"Antlaşma","r":"Sonuç","pairs":[["Kadeş","İlk yazılı barış antlaşması"],["Zitvatorok","Avusturya ile eşitlik"],["Karlofça","İlk büyük toprak kaybı"],["Pasarofça","Lale Devri başladı"],["Küçük Kaynarca","Kırım bağımsız oldu"],["Edirne (1829)","Yunanistan bağımsız oldu"],["Kasr-ı Şirin","Bugünkü İran sınırı"],["Amasya","İlk Osmanlı-Safevi antlaşması"],["Bucaş","Batıda en geniş sınır"],["Prut","Azak geri alındı"],["Gümrü","TBMM'nin ilk antlaşması"],["Mudanya","Silahlı mücadele bitti"],["Mondros","Osmanlı savaştan çekildi"],["Lozan","Bağımsızlık tanındı"]]},{"id":"tanri","title":"Tanrı → uygarlık","l":"Tanrı","r":"Uygarlık","pairs":[["Haldi","Urartu"],["Kybele (Matar)","Frig"],["Teşup","Hitit"],["Arinna","Hatti"],["Leto","Likya"],["Aşur","Asur"],["Ahura Mazda","Pers"],["Zeus-Oromasdes","Kommagene"],["Tarhunta","Luvi / Geç Hitit"],["Umay Ana","Eski Türk"]]},{"id":"terim","title":"Terim → anlam","l":"Terim","r":"Anlamı","pairs":[["Naos","Kült heykelli ana oda"],["Entablatür","Arşitrav, friz, korniş"],["Bouleuterion","Meclis binası"],["Nymphaion","Anıtsal çeşme"],["Koilon","Tiyatroda oturma yeri"],["Krater","Şarap-su karıştırma kabı"],["Lekythos","Mezar hediyesi yağ kabı"],["Kontrapost","Ağırlık tek bacakta"],["Caldarium","Hamamın sıcak bölümü"],["Hypocaust","Alttan ısıtma"],["Pandantif","Kubbeye geçiş üçgeni"],["İkonostasis","İkonlu sunak bölmesi"],["Pantokrator","Her şeye hükmeden İsa"],["Mukarnas","Sarkıt süsleme"],["Kündekâri","Çivisiz geçme ahşap"],["Tezhip","Altınla kitap süsleme"],["Hazire","Cami mezarlığı"],["İmaret","Aşevi"],["Telkari","Gümüş tel işçiliği"],["Kümbet","Selçuklu mezar yapısı"]]}];
 window.SUM=[{"id":"uyg","title":"Uygarlık kartları","note":"Her uygarlık için başkent, önemli kişiler, inanış, öne çıkan özellik ve yıkılış.","cols":["Başkent / bugün","Önemli kişiler","İnanış","Öne çıkan","Yıkılış"],"rows":[["Hatti","Hattuş (Çorum, Kızılırmak yayı)","Yerli Anadolu halkı","Güneş tanrıçası Arinna, fırtına tanrısı Taru","Alacahöyük kral mezarları, güneş kursları; yazıları yok","Hititlerle kaynaştılar"],["Asur kolonileri","Kaniş-Karum (Kültepe, Kayseri)","Asurlu tüccarlar, MÖ 1950-1750","Aşur","Çivi yazısını getirdiler; Anadolu'da tarih çağları başlar","Ticaretin çökmesi"],["Hitit","Hattuşa (Boğazkale, Çorum)","Anitta, I. Hattuşili, I. Şuppiluliuma, II. Muvatalli, III. Hattuşili","Bin tanrılı halk; Teşup, Hepat; Yazılıkaya","Kadeş Antlaşması; çivi yazısı ve Luvi hiyeroglifi; Pankuş, Tavananna","MÖ 1200, Deniz Kavimleri"],["Geç Hitit","Karkamış, Arslantepe, Karatepe, Zincirli","Yerel krallıklar","Tarhunta","Ortostat kabartmalar, aslanlı kapılar, Luvi hiyeroglifi","Asur fethi"],["Urartu","Tuşpa (Van Kalesi)","I. Sarduri, Menua, I. Argişti, II. Rusa","Haldi","Kale, baraj, kanal (Menua/Şamram), maden işçiliği","MÖ 6. yy, İskit ve Med baskısı"],["Frig","Gordion (Polatlı); dini merkez Midas Kenti (Eskişehir)","Gordias, Midas","Kybele (Matar)","Kaya anıtları, ahşap işçiliği, tümülüsler; alfabe","MÖ 7. yy başı, Kimmerler"],["Lidya","Sardes (Salihli, Manisa)","Gyges, Alyattes, Kroisos (Karun)","Artemis, Kybele","İlk madeni para; altın işçiliği; Bin Tepe tümülüsleri","MÖ 546, Persler"],["Likya","Ksanthos; dini merkez Letoon","Likya Birliği (meclis Patara'da)","Leto, Apollon, Artemis","İlk demokratik federasyon; kaya mezarları, lahitler","Pers, sonra Roma"],["Karya","Mylasa, sonra Halikarnas (Bodrum)","Mausolos, Artemisia","Zeus (Labraunda), Hekate","Halikarnas Mozolesi (Yedi Harika)","Pers ve İskender"],["İyonya","12 kent: Efes, Milet, Priene, Foça...","Thales, Herakleitos, Hippodamos","Artemis, Apollon","İon düzeni; Milet doğa felsefesi; Panionion (Mykale)","Pers egemenliği"],["Pers","Pasargad, Persepolis; Anadolu'da Sardes satraplığı","II. Kyros, I. Dareios","Zerdüştlük, Ahura Mazda","Kral Yolu (Sardes-Susa), satraplık düzeni","MÖ 333, İskender"],["Bergama Krallığı","Pergamon (Bergama, İzmir)","Philetairos, I. Attalos, II. Eumenes, III. Attalos","Zeus, Athena, Asklepios","Zeus Sunağı, kütüphane, parşömen, dik tiyatro","MÖ 133, Roma'ya vasiyet"],["Kommagene","Samosata (Samsat, Adıyaman)","I. Mithradates, I. Antiokhos","Yunan ve Pers tanrıları birlikte","Nemrut Dağı heykelleri, Arsameia tokalaşma kabartması","MS 72, Roma"],["Pontus","Amaseia (Amasya), sonra Sinop","VI. Mithradates Eupator","","Kral kaya mezarları (Harşena)","MÖ 63, Roma (Pompeius)"],["Galatlar","Ankyra (Ankara)","Tolistobogi, Tektosag, Trokmi boyları","Kelt","MÖ 278'de Anadolu'ya geçtiler","Roma'ya bağlandılar"],["Roma","Roma; Anadolu'da Efes (Asya eyaleti)","Augustus, Traianus, Hadrianus, Diocletianus","Çok tanrılı; 380'de Hristiyanlık resmi din","Kemer, kubbe, beton; hamam, su kemeri, tiyatro","395'te ikiye bölündü; Batı 476"],["Bizans","Konstantinopolis (İstanbul)","I. Constantinus, Iustinianus","Ortodoks Hristiyanlık","Ayasofya, mozaik, ikon, fresk","1453, Fatih"],["Anadolu Selçuklu","İznik, sonra Konya","Süleyman Şah, II. Kılıç Arslan, I. Alaeddin Keykubad","İslam","Taç kapı, kervansaray, medrese, çini, kümbet","1243 Kösedağ, 1308 yıkılış"],["Osmanlı","Söğüt, Bursa, Edirne, İstanbul","Osman Gazi, Fatih, Yavuz, Kanuni","İslam; halifelik 1517'den","Külliye, Mimar Sinan, İznik çinisi, hat, minyatür","1922, saltanatın kaldırılması"]]},{"id":"une","title":"UNESCO Dünya Mirası alanları","note":"22 alan. Karma alanlar Göreme ve Pamukkale. Son eklenen Sardes ve Bin Tepe (2025).","cols":["İl","Yıl"],"rows":[["İstanbul'un Tarihi Alanları","İstanbul","1985"],["Göreme Milli Parkı ve Kapadokya (karma)","Nevşehir","1985"],["Divriği Ulu Camii ve Darüşşifası","Sivas","1985"],["Hattuşa","Çorum","1986"],["Nemrut Dağı","Adıyaman","1987"],["Hierapolis-Pamukkale (karma)","Denizli","1988"],["Ksanthos-Letoon","Antalya-Muğla","1988"],["Safranbolu Şehri","Karabük","1994"],["Troya","Çanakkale","1998"],["Selimiye Camii ve Külliyesi","Edirne","2011"],["Çatalhöyük","Konya","2012"],["Bursa ve Cumalıkızık","Bursa","2014"],["Bergama","İzmir","2014"],["Diyarbakır Kalesi ve Hevsel Bahçeleri","Diyarbakır","2015"],["Efes","İzmir","2015"],["Ani","Kars","2016"],["Afrodisias","Aydın","2017"],["Göbeklitepe","Şanlıurfa","2018"],["Arslantepe Höyüğü","Malatya","2021"],["Gordion","Ankara","2023"],["Anadolu'nun ahşap hipostil camileri","Afyon, Eskişehir, Ankara, Konya, Kastamonu","2023"],["Sardes ve Bin Tepe Lidya Tümülüsleri","Manisa","2025"]]},{"id":"sokum","title":"Somut Olmayan Kültürel Miras","note":"Acil Koruma: Islık Dili, Ahlat taş işçiliği, zeytincilik. Diğerleri Temsili Liste.","cols":["Yıl","Not"],"rows":[["Meddahlık","2008","2003'te Başyapıt ilan edildi"],["Mevlevi Sema Töreni","2008","2005'te Başyapıt ilan edildi"],["Âşıklık","2009",""],["Karagöz","2009",""],["Nevruz","2009","Çok uluslu"],["Kırkpınar Yağlı Güreşleri","2010","Edirne"],["Semah","2010","Alevi-Bektaşi ritüeli"],["Geleneksel Sohbet Toplantıları","2010","Sıra gecesi, yaran, barana"],["Keşkek","2011",""],["Mesir Macunu Festivali","2012","Manisa"],["Türk kahvesi","2013",""],["Ebru","2014",""],["Geleneksel çini sanatı","2016",""],["Yufka, lavaş ekmek kültürü","2016","Çok uluslu"],["Islık Dili","2017","Acil Koruma, Giresun Kuşköy"],["Hıdrellez","2017","Kuzey Makedonya ile"],["Dede Korkut Mirası","2018","Azerbaycan ve Kazakistan ile"],["Geleneksel Türk okçuluğu","2019",""],["Ahlat taş işçiliği","2022","Acil Koruma"],["Zeytincilik","2023","Acil Koruma"],["Antep İşi","2025","Son eklenen"]]},{"id":"muz","title":"Müzeler","note":"Mozaik: Zeugma, Hatay, Haleplibahçe. Hitit: Anadolu Medeniyetleri, Çorum, Boğazköy. Selçuklu: Konya.","cols":["Şehir","Önemli eserler"],"rows":[["İstanbul Arkeoloji Müzeleri","İstanbul","İskender Lahdi, Ağlayan Kadınlar Lahdi, Kadeş tableti, Sidamara Lahdi"],["Topkapı Sarayı Müzesi","İstanbul","Kaşıkçı Elması, Topkapı Hançeri, Kutsal Emanetler, Piri Reis haritası"],["Türk ve İslam Eserleri Müzesi","İstanbul","Selçuklu ve Uşak halıları; İbrahim Paşa Sarayı"],["Pera Müzesi","İstanbul","Kaplumbağa Terbiyecisi"],["Deniz Müzesi","İstanbul","Saltanat kayıkları, Kadırga"],["Sadberk Hanım Müzesi","İstanbul","İlk özel müze (1980)"],["Anadolu Medeniyetleri Müzesi","Ankara","Çatalhöyük Ana Tanrıça, güneş kursları; 1997 Avrupa'da Yılın Müzesi"],["Etnografya Müzesi","Ankara","Atatürk'ün naaşı 1938-1953"],["Boğazköy Müzesi","Çorum","Hattuşa tabletleri, iade edilen sfenks"],["Zeugma Mozaik Müzesi","Gaziantep","Çingene Kızı"],["Hatay Arkeoloji Müzesi","Hatay","Daphne mozaikleri, Neşeli İskelet"],["Haleplibahçe Mozaik Müzesi","Şanlıurfa","Amazon kraliçeleri, Orpheus"],["Şanlıurfa Arkeoloji Müzesi","Şanlıurfa","Urfa Adamı (Balıklıgöl heykeli)"],["Efes Müzesi","İzmir Selçuk","Artemis heykelleri, Eros"],["Troya Müzesi","Çanakkale","Polyksena Lahdi, iade edilen 24 altın eser"],["Antalya Müzesi","Antalya","Perge heykelleri, Yorgun Herakles"],["Afrodisias Müzesi","Aydın","Sebasteion kabartmaları"],["Bodrum Sualtı Arkeoloji Müzesi","Muğla","Uluburun Batığı, Karyalı Prenses"],["Fethiye Müzesi","Muğla","Letoon üç dilli yazıtı"],["Uşak Müzesi","Uşak","Karun Hazinesi, Kanatlı Denizatı"],["Karatay Medresesi Çini Müzesi","Konya","Kubadabad çinileri"],["İnce Minareli Medrese Müzesi","Konya","Taş ve ahşap eserler"],["Mevlana Müzesi","Konya","Mevlana türbesi, Nisan Tası"],["Van Müzesi","Van","Urartu kemer ve kalkanları"],["Kayseri Arkeoloji Müzesi","Kayseri","Kültepe tabletleri"]]},{"id":"yap","title":"Yapılar (5N1K)","note":"Ne, nerede, kim yaptırdı, ne zaman, neden önemli.","cols":["Nerede","Kim","Ne zaman","Neden önemli"],"rows":[["Ayasofya","İstanbul","Iustinianus; Anthemios ve İsidoros","537","Pandantifli dev kubbe"],["Kariye","İstanbul","Theodoros Metokhites (onarım)","14. yy başı","Palaiologos mozaik ve freskleri, Anastasis"],["Yerebatan Sarnıcı","İstanbul","Iustinianus","532","336 sütun, Medusa başları"],["Topkapı Sarayı","İstanbul","Fatih","1460-1478","Cumhuriyet'in ilk müzesi (1924)"],["Şehzade Camii","İstanbul","Kanuni; Mimar Sinan","1548","Sinan'ın çıraklık eseri"],["Süleymaniye","İstanbul","Kanuni; Mimar Sinan","1557","Kalfalık eseri; 4 minare 10 şerefe"],["Rüstem Paşa Camii","İstanbul","Rüstem Paşa; Mimar Sinan","1563","İznik çinileri"],["Sultanahmet Camii","İstanbul","I. Ahmed; Sedefkâr Mehmed Ağa","1617","Altı minareli ilk Osmanlı camisi"],["Yeni Cami","İstanbul","Safiye Sultan başlattı, Turhan Hatice bitirdi","1665","Mısır Çarşısı külliyenin parçası"],["Nuruosmaniye","İstanbul","I. Mahmud, III. Osman","1755","İlk barok cami"],["Dolmabahçe Sarayı","İstanbul","Abdülmecid; Balyanlar","1856","Atatürk burada vefat etti"],["Selimiye","Edirne","II. Selim; Mimar Sinan","1575","Ustalık eseri; UNESCO 2011"],["Üç Şerefeli Cami","Edirne","II. Murad","1447","Avlulu plana geçiş"],["II. Bayezid Külliyesi","Edirne","II. Bayezid","1488","Müzikle tedavi yapılan darüşşifa"],["Bursa Ulu Camii","Bursa","Yıldırım Bayezid; Ali Neccar","1400","20 kubbe"],["Yeşil Cami","Bursa","Çelebi Mehmed","1421","Zaviyeli plan, çiniler"],["Hacı Özbek Camii","İznik","","1333","İlk tarihli Osmanlı camisi"],["Divriği Ulu Camii","Sivas","Ahmed Şah, Turan Melek; Hürrem Şah","1229","Taş süsleme; UNESCO 1985"],["Alaeddin Camii","Konya","Selçuklu sultanları","1220","Minber 1155, kündekâri"],["Karatay Medresesi","Konya","Celaleddin Karatay","1251","Çini mozaik kubbe"],["İnce Minareli Medrese","Konya","Sahib Ata; Kölük bin Abdullah","1264","Darülhadis"],["Eşrefoğlu Camii","Beyşehir","Eşrefoğulları","1299","42 ahşap direk; UNESCO 2023"],["Gevher Nesibe Darüşşifası","Kayseri","I. Gıyaseddin Keyhüsrev","1206","İlk tıp okullarından"],["Hunat Hatun Külliyesi","Kayseri","Mahperi Hunat Hatun","1238","İlk Selçuklu külliyelerinden"],["Sultanhanı","Aksaray","I. Alaeddin Keykubad","1229","En büyük Selçuklu kervansarayı"],["Kızılkule","Alanya","I. Alaeddin Keykubad; Ebu Ali","1226","Tersaneyi koruyan kule"],["Gök Medrese","Sivas","Sahib Ata","1271","Aynı yıl Çifte Minareli ve Buruciye"],["Çifte Minareli Medrese","Erzurum","Selçuklu-İlhanlı","13. yy sonu","Erzurum'un sembolü"],["Caca Bey Medresesi","Kırşehir","Caca Bey","1272","Astronomi medresesi"],["Malabadi Köprüsü","Diyarbakır","Artuklular","1147","Geniş taş kemer"],["Diyarbakır Ulu Camii","Diyarbakır","Melikşah dönemi","1091","Şam Emevi Camii'ne benzer"],["İshak Paşa Sarayı","Ağrı","Çolak Abdi Paşa, İshak Paşa","1685-1784","Karma üslup"],["Akdamar Kilisesi","Van","I. Gagik","915-921","Dış cephe kabartmaları"],["Sümela Manastırı","Trabzon","","4. yy (rivayet)","Altındere Vadisi"],["Habib-i Neccar Camii","Antakya","","638 sonrası","Anadolu'nun ilk camisi sayılır"],["Ebu'l Menuçehr Camii","Kars Ani","Şeddadoğulları","1072","Türklerin ilk camilerinden"]]}];
 window.CONF=[["Zeugma Mozaik Müzesi","Haleplibahçe Mozaik Müzesi","Zeugma Gaziantep'te, Çingene Kızı orada. Haleplibahçe Şanlıurfa'da, Amazon kraliçeleri ve Orpheus mozaikleri orada."],["Kadeş Savaşı","Kadeş Antlaşması","Savaşı II. Muvatalli yaptı (MÖ 1274). Antlaşmayı III. Hattuşili imzaladı (MÖ 1259). İkisinde de Mısır tarafı II. Ramses."],["Şehzade","Süleymaniye","Sinan'ın çıraklık eseri Şehzade, kalfalık eseri Süleymaniye, ustalık eseri Selimiye (Edirne)."],["Sultanahmet Camii","Süleymaniye Camii","Sultanahmet'in mimarı Sedefkâr Mehmed Ağa, 6 minareli. Süleymaniye Mimar Sinan'ın, 4 minareli."],["Gordion","Midas Kenti","Gordion Frig başkenti (Ankara Polatlı). Midas Kenti Frig dini merkezi (Eskişehir Yazılıkaya)."],["Yazılıkaya (Çorum)","Yazılıkaya (Eskişehir)","Çorum'daki Hitit açık hava tapınağı, Hattuşa'nın yanında. Eskişehir'deki Frig'in Midas Kenti."],["Ksanthos","Letoon","Ksanthos Likya'nın başkenti (Antalya Kaş). Letoon dini merkezi (Muğla). Birlikte UNESCO 1988."],["Hermogenes","Pytheos","Hermogenes: Magnesia Artemis Tapınağı, pseudodipteros. Pytheos: Halikarnas Mozolesi ve Priene Athena Tapınağı."],["Hippodamos","Hermogenes","Hippodamos ızgara planlı şehir düzeninin kurucusu (Miletli). Hermogenes tapınak mimarı."],["Zitvatorok","Karlofça","Zitvatorok (1606) Avusturya ile eşitlik, toprak kaybı yok. Karlofça (1699) ilk büyük toprak kaybı."],["Karlofça","Pasarofça","Karlofça (1699) Gerileme'yi başlatır. Pasarofça (1718) Lale Devri'ni başlatır."],["Mercidabık","Ridaniye","Mercidabık 1516, Suriye alındı. Ridaniye 1517, Mısır alındı ve halifelik geldi."],["Tanzimat","Islahat","Tanzimat 1839, Gülhane, Mustafa Reşid Paşa. Islahat 1856. İkisi de Abdülmecid dönemi."],["Malazgirt","Miryokefalon","Malazgirt 1071, Alp Arslan, Anadolu'nun kapıları açıldı. Miryokefalon 1176, II. Kılıç Arslan, Anadolu kesin Türk yurdu."],["Miryokefalon","Kösedağ","Miryokefalon (1176) Bizans'a karşı zafer. Kösedağ (1243) Moğollara yenilgi."],["Karatay Medresesi","İnce Minareli Medrese","Karatay: Celaleddin Karatay, 1251, çini müzesi. İnce Minareli: Sahib Ata, 1264, darülhadis, taş ve ahşap eserler müzesi."],["Çifte Minareli (Erzurum)","Çifte Minareli (Sivas)","İki şehirde de var. Erzurum'daki şehrin simgesi. Sivas'taki 1271'de Gök Medrese ve Buruciye ile aynı yıl yapıldı."],["Meddahlık","Ortaoyunu","Meddah tek başına hikâye anlatır. Ortaoyunu meydanda oynanır; baş karakterleri Kavuklu ve Pişekar."],["Karagöz-Hacivat","Kavuklu-Pişekar","Karagöz ve Hacivat gölge oyunu. Kavuklu ve Pişekar ortaoyunu."],["Dor","İon","Dor kaidesiz ve sade başlıklı, Assos. İon kaideli ve volütlü, Efes, Didyma, Priene."],["İon","Korint","İon başlığında volüt, Korint'te akantus yaprakları."],["Caldarium","Tepidarium","Caldarium sıcaklık, tepidarium ılıklık, frigidarium soğukluk."],["Peripteros","Dipteros","Peripteros tek sıra sütun, dipteros çift sıra (Efes Artemis, Didyma)."],["Karun Hazinesi","Priamos Hazinesi","Karun (Lidya) Hazinesi 1993'te iade edildi, Uşak'ta. Priamos Hazinesi hâlâ Moskova'da."],["Yorgun Herakles","Marcus Aurelius heykeli","Yorgun Herakles 2011'de Boston'dan, Antalya'da. Marcus Aurelius 2025'te Cleveland'dan, Boubon (Burdur) kaynaklı."],["Tuşpa","Erebuni","Tuşpa Urartu başkenti (Van). Erebuni I. Argişti'nin kurduğu kale, bugün Erivan."],["Hattuşa","Alacahöyük","Hattuşa Hitit başkenti. Alacahöyük Hatti kral mezarları ve sfenksli kapı. İkisi de Çorum'da."],["Sardes","Bin Tepe","Sardes Lidya başkenti. Bin Tepe yanındaki tümülüs mezarlığı. Birlikte UNESCO 2025."],["Göbeklitepe","Çatalhöyük","Göbeklitepe Şanlıurfa, MÖ 9600, dikilitaşlar, UNESCO 2018. Çatalhöyük Konya, ev yerleşimi, UNESCO 2012."],["Efes UNESCO 2015","Bergama UNESCO 2014","Bergama ve Bursa-Cumalıkızık 2014. Efes ve Diyarbakır 2015."],["Gaziantep","Hatay","İkisi de gastronomi şehri. İlk giren Gaziantep (2015)."],["Mozole","Artemis Tapınağı","İkisi de Yedi Harika'dan. Mozole Bodrum'da (Karya), Artemis Tapınağı Efes'te."],["Anthemios ve İsidoros","Sedefkâr Mehmed Ağa","Anthemios ve İsidoros Ayasofya'nın mimarları. Sedefkâr Mehmed Ağa Sultanahmet Camii'nin."],["Bursa Ulu Camii","Yeşil Cami","Ulu Cami Yıldırım Bayezid'in, 20 kubbe. Yeşil Cami Çelebi Mehmed'in, çinileriyle ünlü."],["Fethi Ahmed Paşa","Osman Hamdi Bey","Fethi Ahmed Paşa 1846'da Aya İrini'de ilk koleksiyonu kurdu. Osman Hamdi Bey 1881'de müdür oldu, 1884 nizamnamesini hazırladı."],["Kutadgu Bilig","Divanü Lügati't-Türk","Kutadgu Bilig Yusuf Has Hacip'in. Divanü Lügati't-Türk Kaşgarlı Mahmud'un, ilk sözlük ve dünya haritası."]];
+
+</script>
+<script>
+/* Sesli okuma için metin düzeltici: kısaltmaları, sayıları, Roma rakamlarını ve
+   yabancı adları Türkçe okuma motorunun doğru söyleyeceği biçime çevirir.
+   Ekranda görünen metne dokunmaz; yalnızca okunacak metni hazırlar. */
+(function (root) {
+  "use strict";
+  const ONES = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"];
+  const TENS = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"];
+
+  function under1000(n) {
+    const h = Math.floor(n / 100), t = Math.floor(n % 100 / 10), o = n % 10, w = [];
+    if (h) w.push(h === 1 ? "yüz" : ONES[h] + " yüz");
+    if (t) w.push(TENS[t]);
+    if (o) w.push(ONES[o]);
+    return w.join(" ");
+  }
+  function num(n) {
+    n = Math.floor(+n);
+    if (!isFinite(n)) return "";
+    if (n === 0) return "sıfır";
+    const w = [];
+    const mil = Math.floor(n / 1e6), th = Math.floor(n % 1e6 / 1000), r = n % 1000;
+    if (mil) w.push(under1000(mil) + " milyon");
+    if (th) w.push(th === 1 ? "bin" : under1000(th) + " bin");
+    if (r) w.push(under1000(r));
+    return w.join(" ");
+  }
+  const lastVowel = s => { const m = s.match(/[aeıioöuü](?=[^aeıioöuü]*$)/); return m ? m[0] : "e"; };
+  const harm4 = v => ({ a: "ı", ı: "ı", e: "i", i: "i", o: "u", u: "u", ö: "ü", ü: "ü" }[v]);
+  function ordinal(n) {
+    let w = num(n);
+    if (/dört$/.test(w)) w = w.replace(/dört$/, "dörd");
+    const v = harm4(lastVowel(w));
+    return /[aeıioöuü]$/.test(w) ? w + "nc" + v : w + v + "nc" + v;
+  }
+  // Sayının ardından gelen eki bağlar: 1453'te → bin dört yüz elli üçte, 4'ü → dördü
+  function withSuffix(words, suf) {
+    if (!suf) return words;
+    if (/^[aeıioöuü]/.test(suf) && /dört$/.test(words)) words = words.replace(/dört$/, "dörd");
+    return words + suf;
+  }
+
+  const ROMAN = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+  function roman(s) {
+    let t = 0;
+    for (let i = 0; i < s.length; i++) { const a = ROMAN[s[i]], b = ROMAN[s[i + 1]] || 0; t += a < b ? -a : a; }
+    return t;
+  }
+
+  // Kısaltmalar ve okunuşu harf harf olanlar
+  const ABBR = [
+    [/\bM\.?Ö\.?(?=\s|$|['’,;)])/g, "milattan önce"],
+    [/\bM\.?S\.?(?=\s|$|['’,;)])/g, "milattan sonra"],
+    [/Bedřich Hrozný/g, "Bedrih Hrozni"],
+    [/\bUN Tourism\b/g, "Birleşmiş Milletler Turizm"],
+    [/\bUNWTO\b/g, "Dünya Turizm Örgütü"],
+    [/\bUNESCO\b/g, "Unesko"],
+    [/\bTBMM\b['’]?/g, "te be me me "],
+    [/\bABD\b['’]?/g, "a be de "],
+    [/\bBM\b['’]?/g, "be me "],
+    [/ÖSYM['’]?/g, "ö se ye me "],
+    [/\bKBK\b['’]?/g, "ka be ka "],
+    [/\bTÜRSAB\b/g, "Türsab"],
+    [/\bTUREB\b/g, "Tureb"],
+    [/\bTATUTA\b/g, "Tatuta"],
+    [/\bSOKÜM\b/g, "Sokum"],
+    [/\bHz\.\s*/g, "Hazreti "],
+    [/\bSt\.\s*Paul\b/g, "Sen Pol"],
+    [/\bSt\.\s*/g, "Sent "],
+    [/\bvb\./g, "ve benzeri"],
+    [/\bvs\./g, "vesaire"],
+    [/\börn\./g, "örneğin"],
+    [/\bbkz\./gi, "bakınız"],
+    [/\byak\./g, "yaklaşık"],
+    [/\bkm²/g, "kilometrekare"],
+    [/\bkm\b/g, "kilometre"],
+    [/\bm²/g, "metrekare"],
+  ];
+
+  // Yabancı adların Türkçe okunuşu. Anahtar kelimenin başıyla eşleşir, Türkçe ek korunur
+  // (bouleuterionları → buleuterionları).
+  const LEX = {
+    theodosius: "teodosius", athena: "atena", dionysos: "dionisos", antiokhos: "antiohos", antiokheia: "antioheia",
+    ksanthos: "ksantos", wilhelm: "vilhelm", schliemann: "şliman", boubon: "bubon", mylasa: "milasa", cittaslow: "çittaslov",
+    polyksena: "poliksena", anthemios: "antemios", didyma: "didima", bouleuterion: "buleuterion", boule: "bule",
+    theodoros: "teodoros", theodora: "teodora", metokhites: "metohites", pytheos: "piteos", aeneas: "eneas", aeneis: "eneis",
+    byzas: "bizas", byzantion: "bizantion", philetairos: "filetairos", kybele: "kibele", schisma: "şizma", orpheus: "orfeus",
+    nymphaion: "nimfaion", nymphe: "nimfe", kouros: "kuros", hypocaust: "hipokaust", caementicium: "kementikium",
+    charles: "şarl", lex: "leks", hephaistos: "hefaistos", khora: "hora", daphne: "dafne", persephone: "persefone",
+    akhilleus: "ahilleus", mykale: "mikale", mithradates: "mitradates", mithridates: "mitridates", kyros: "kiros",
+    pharnakes: "farnakes", lekythos: "lekitos", polykleitos: "polikleitos", newton: "nyutın", pax: "paks", gnaeus: "gneus",
+    endymion: "endimion", arachne: "arahne", hermaphroditos: "hermafroditos", prometheus: "prometeus", thomas: "tomas",
+    cook: "kuk", heinrich: "haynrih", siddhartha: "siddarta", olympos: "olimpos", ganymedes: "ganimedes", theseus: "teseus",
+    kolkhis: "kolhis", thetis: "tetis", bakkhos: "bakkos", symposion: "simpozion", khimaira: "himaira",
+    bellerophon: "bellerofon", hygieia: "higieia", luther: "luter", ankyra: "ankira", gestae: "geste", marathon: "maraton",
+    thermopylai: "termopilai", opisthodomos: "opistodomos", prytaneion: "pritaneion", orkhestra: "orkestra",
+    amphora: "amfora", kylix: "kiliks", apodyterium: "apoditeryum", fellows: "felos", parth: "part", ankhises: "anhises",
+    sipylos: "sipilos", aegis: "egis", pythia: "pitia", myra: "mira", polemaeanus: "polemeanus", aquila: "akuila",
+    demiourgos: "demiurgos", loughborough: "lafbıra", thales: "tales", granth: "grant", aquarius: "akuaryus",
+    eurydike: "euridike", kerykeion: "kerikeion", tower: "tavır", odysseus: "odisseus", odysseia: "odisseia",
+    styks: "stiks", delphoi: "delfoi", kalkhedon: "kalhedon", khalkedon: "halkedon", kolophon: "kolofon", phokaia: "fokaia",
+    erythrai: "eritrai", khios: "hios", chelonia: "kelonia", mydas: "midas", tourism: "turizım", maslach: "maslak",
+    helmuth: "helmut", lysimakhos: "lisimahos", dexiosis: "deksiosis", caesar: "sezar", thukydides: "tukidides",
+    bowling: "bouling", green: "grin", thutmosis: "tutmosis", doryphoros: "dorifoross", pilae: "pile",
+    geographika: "geografika", edward: "edvırd", wittenberg: "vitenberg", british: "britiş", museum: "müzium",
+    leicester: "lestır", kate: "keyt", clow: "klau", aphrodisias: "afrodisias", phaselis: "faselis", aetius: "etius",
+    philadelphia: "filadelfia", troya: "troya", deesis: "deesis", new: "nyu", york: "york", louvre: "luvr", louis: "lui", mithridat: "mitridat", kleisthenes: "kleistenes",
+    pergamon: "pergamon", ephesos: "efesos", herakles: "herakles", kharon: "haron", sphinks: "sfenks",
+  };
+  const LKEYS = Object.keys(LEX).sort((a, b) => b.length - a.length);
+  const TRL = "a-zçğıöşüâîûA-ZÇĞİÖŞÜÂÎÛ";
+  const WORD = new RegExp(`[${TRL}]+`, "g");
+  const lowerTr = s => s.replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase();
+  function lexWord(w) {
+    const lw = lowerTr(w);
+    if (LEX[lw]) return keepCase(w, LEX[lw]);
+    // Uzun adlarda ek bitişik yazılmış olabilir: lekythoslar, bouleuterionları
+    for (const k of LKEYS) if (k.length >= 6 && lw.startsWith(k) && lw.length - k.length <= 7 && /^[a-zçğıöşü]+$/.test(lw.slice(k.length))) return keepCase(w, LEX[k] + lw.slice(k.length));
+    return w;
+  }
+  function keepCase(w, out) {
+    if (!/^[A-ZÇĞİÖŞÜ]/.test(w)) return out;
+    return (out.charAt(0) === "i" ? "İ" : out.charAt(0).toLocaleUpperCase("tr")) + out.slice(1);
+  }
+
+  const L = `[${TRL}]`;
+  function prepare(text) {
+    let s = " " + String(text || "") + " ";
+    s = s.replace(/[“”«»"]/g, "").replace(/ /g, " ");
+    // Yüzyıl kısaltması
+    s = s.replace(/(\d+)\.\s*yy\.?(?=[\s,;)'’]|$)/g, "$1. yüzyıl").replace(/\byy\.?(?=[\s,;)'’]|$)/g, "yüzyıl");
+    s = s.replace(/yüzyıl['’]/g, "yüzyıl");
+    for (const [re, to] of ABBR) s = s.replace(re, to);
+    // Yüzde
+    s = s.replace(/%\s?(\d+)/g, (m, n) => "yüzde " + num(n));
+    // Binlik ayraçlı sayılar: 13.574
+    s = s.replace(/(\d{1,3})((?:\.\d{3})+)(?!\d)/g, (m, a, b) => a + b.replace(/\./g, ""));
+    // Kısaltılmış aralık: 1228-29 → 1228-1229
+    s = s.replace(/\b(\d{3,4})\s*[–-]\s*(\d{2})(?!\d)/g, (m, a, b) => +b > +a.slice(-2) ? a + "-" + a.slice(0, a.length - 2) + b : m);
+    // Aralıklar: 1402-1413 → 1402 ile 1413
+    s = s.replace(/(\d+)\s*[–-]\s*(\d+)/g, "$1 ile $2");
+    // Roma rakamıyla sıra: II. Mehmet → İkinci Mehmet
+    s = s.replace(new RegExp(`(^|[^${TRL}])([IVXLC]{1,6})\\.(?=\\s)`, "g"), (m, p, r) => p + ordinal(roman(r)));
+    // Tek başına Roma rakamı: Troya II → Troya iki
+    s = s.replace(new RegExp(`(^|[^${TRL}])([IVXLC]{2,6})(?![${TRL}])`, "g"), (m, p, r) => p + num(roman(r)));
+    // Arap rakamıyla sıra: 16. yüzyıl, 4. Haçlı Seferi. Büyük sayılarda büyük harfle devam eden "1986. Yakınında" cümle sonudur.
+    s = s.replace(/(\d+)\.(?=\s+(\S))/g, (m, n, nx) => {
+      const lower = /^[a-zçğıöşü]/.test(nx);
+      if (lower || (+n <= 40 && /^[A-ZÇĞİÖŞÜ]/.test(nx))) return ordinal(n);
+      return m;
+    });
+    // Sayı + ek: 1453'te, 4'ü
+    s = s.replace(/(\d+)['’]([a-zçğıöşü]+)/g, (m, n, suf) => withSuffix(num(n), suf));
+    s = s.replace(/\d+/g, n => num(n));
+    // Yabancı adlar
+    s = s.replace(WORD, lexWord);
+    // Kesme işareti: İstanbul'da → İstanbulda (okunuş aynı, motor duraksamaz)
+    s = s.replace(new RegExp(`(${L})['’](${L})`, "g"), "$1$2");
+    // Tamlama tirelisi: Kanun-i Esasi → Kanuni Esasi; diğer tireler boşluk
+    s = s.replace(new RegExp(`(${L})-([ıiuü])(?![${TRL}])`, "g"), "$1$2");
+    s = s.replace(new RegExp(`(${L})\\s*[-–—]\\s*(?=${L})`, "g"), "$1 ");
+    // İşaretler
+    s = s.replace(/\s*→\s*/g, ", ").replace(/\s*\+\s*/g, " ve ").replace(/\s*=\s*/g, ", yani, ");
+    s = s.replace(new RegExp(`(${L})\\s*/\\s*(?=${L})`, "g"), "$1 ya da ").replace(/\s*\/\s*/g, ", ");
+    s = s.replace(/\s*\(\s*/g, ", ").replace(/\s*\)\s*/g, ", ").replace(/\s*;\s*/g, ". ").replace(/\s*[–—]\s*/g, ", ");
+    s = s.replace(/'/g, "").replace(/\s*,(\s*,)+/g, ",").replace(/,\s*\./g, ".").replace(/\.\s*,/g, ".").replace(/\s{2,}/g, " ");
+    return s.trim().replace(/^,\s*/, "").replace(/,$/, "");
+  }
+
+  const api = { prepare, num, ordinal, lexWord };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.MKSSpeech = api;
+})(typeof window !== "undefined" ? window : globalThis);
 
 </script>
 <script>
@@ -1259,25 +1450,54 @@ window.PLACES=[["Hattuşa","Çorum","antik","Hitit başkenti, Boğazkale"],["Ala
   }
 
   // ---------- Sesli dinleme ----------
+  const SAY = t => (window.MKSSpeech ? window.MKSSpeech.prepare(t) : t);
+  const SAMPLE = "II. Mehmet 1453'te İstanbul'u fethetti. MÖ 7. yy'da Lidyalılar ilk parayı bastı.";
   const TTS = {
     native: () => window.MKSNative && typeof window.MKSNative.speak === "function",
+    rich: () => window.MKSNative && typeof window.MKSNative.ttsInfo === "function",
     ok() {
       if (this.native()) { try { return window.MKSNative.ttsAvailable(); } catch (e) { return false; } }
       return "speechSynthesis" in window;
     },
-    speak(text, rate) {
+    webVoices() {
+      if (!("speechSynthesis" in window)) return Promise.resolve([]);
+      const get = () => speechSynthesis.getVoices().filter(v => /^tr/i.test(v.lang));
+      if (speechSynthesis.getVoices().length) return Promise.resolve(get());
+      return new Promise(res => { const t = setTimeout(() => res(get()), 1200); speechSynthesis.onvoiceschanged = () => { clearTimeout(t); res(get()); }; });
+    },
+    // Tarayıcıda en doğal sesi öne al: Edge'in "Natural/Online" sesleri, Google ve Apple'ın gelişmiş sesleri
+    webRank: v => (/natural|neural|online/i.test(v.name) ? 0 : /google|premium|enhanced|yelda|emel|ahmet/i.test(v.name) ? 1 : v.localService === false ? 2 : 3),
+    // Ayar ekranı için: { engine, engines, google, voices:[{id,label,sub,missing}] }
+    async info() {
+      if (this.rich()) {
+        let o = {}; try { o = JSON.parse(window.MKSNative.ttsInfo()); } catch (e) {}
+        const vs = (o.voices || []).sort((a, b) => (a.missing - b.missing) || (b.q - a.q) || (a.net - b.net) || a.name.localeCompare(b.name));
+        let n = 0;
+        return { native: true, ready: o.ready, engine: o.engine, engines: o.engines || [], google: o.google, voices: vs.map(v => ({ id: v.name, label: "Ses " + (++n), sub: [v.q >= 500 ? "çok yüksek kalite" : v.q >= 400 ? "yüksek kalite" : "normal kalite", v.net ? "internetle" : "cihazda", v.missing ? "indirilmemiş" : ""].filter(Boolean).join(" · "), missing: v.missing, code: v.name })) };
+      }
+      if (this.native()) return { native: true, ready: this.ok(), engines: [], voices: [], old: true };
+      const vs = (await this.webVoices()).sort((a, b) => this.webRank(a) - this.webRank(b));
+      return { native: false, ready: vs.length > 0, voices: vs.map(v => ({ id: v.voiceURI || v.name, label: v.name.replace(/^Microsoft |^Google /, "").replace(/ - Turkish.*| \(Turkey\)|Turkish|Türkçe/gi, "").trim() || v.name, sub: [this.webRank(v) < 2 ? "doğal ses" : "", v.localService === false ? "internetle" : "cihazda"].filter(Boolean).join(" · ") })) };
+    },
+    speak(text, rate, opt) {
+      opt = opt || {};
+      const voice = opt.voice != null ? opt.voice : (S.set.voice || ""), pitch = opt.pitch || S.set.pitch || 1;
+      text = SAY(text);
       return new Promise(res => {
         const id = "u" + Date.now() + Math.random().toString(36).slice(2, 6);
         if (this.native()) {
           window.__ttsWait = window.__ttsWait || {};
           window.__ttsWait[id] = res;
           window.__ttsDone = window.__ttsDone || (k => { const f = window.__ttsWait[k]; if (f) { delete window.__ttsWait[k]; f(); } });
-          window.MKSNative.speak(id, text, rate);
+          if (typeof window.MKSNative.speak2 === "function") window.MKSNative.speak2(id, text, rate, pitch, voice);
+          else window.MKSNative.speak(id, text, rate);
           return;
         }
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = "tr-TR"; u.rate = rate;
-        const v = speechSynthesis.getVoices().find(v => /^tr/i.test(v.lang)); if (v) u.voice = v;
+        u.lang = "tr-TR"; u.rate = rate; u.pitch = pitch;
+        const all = speechSynthesis.getVoices().filter(v => /^tr/i.test(v.lang));
+        const v = all.find(v => (v.voiceURI || v.name) === voice) || all.sort((a, b) => this.webRank(a) - this.webRank(b))[0];
+        if (v) u.voice = v;
         u.onend = u.onerror = () => res();
         speechSynthesis.cancel(); speechSynthesis.speak(u);
       });
@@ -1292,6 +1512,54 @@ window.PLACES=[["Hattuşa","Çorum","antik","Hitit başkenti, Boğazkale"],["Ala
     }
   };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  async function voiceSheet() {
+    if (lp && lp.playing) listenPause();
+    const el = sheet(`<h3>Okuyan ses</h3><p class="mute">Sesler yükleniyor…</p>`, true);
+    el.classList.add("tall");
+    let inf = await TTS.info();
+    if (!sheetState || sheetState.el !== el) return;
+    const draw = () => {
+      const isGoogle = inf.engine === "com.google.android.tts";
+      const engRows = inf.native && inf.engines.length ? `<div class="field"><label>Ses motoru</label><div class="picklist vlist">${inf.engines.map(e => `
+          <button class="row" data-eng="${esc(e.name)}" aria-pressed="${e.name === inf.engine}"><div class="t"><b>${esc(e.label)}</b><small>${e.name === "com.google.android.tts" ? "Önerilen. Türkçe sinir ağı sesleri" : esc(e.name)}</small></div><span class="tick">${e.name === inf.engine ? "Seçili" : ""}</span></button>`).join("")}
+          ${!inf.google ? `<button class="row" data-a="gtts"><div class="t"><b>Google ses motorunu yükle</b><small>Play Store'da "Speech Services by Google". Türkçe için en doğal sesler bunda.</small></div>${ICON.arr}</button>` : ""}</div></div>` : "";
+      const vRows = inf.voices.length ? inf.voices.map(v => `
+          <div class="vrow${(S.set.voice || "") === v.id ? " on" : ""}"><button class="t" data-v="${esc(v.id)}"><b>${esc(v.label)}</b><small>${esc(v.sub)}</small></button><button class="btn ghost small" data-p="${esc(v.id)}">Dinle</button></div>`).join("")
+        : `<p class="mute">${inf.old ? "Ses listesi için uygulamanın yeni sürümünü kur." : inf.native ? "Bu motorda Türkçe ses bulunamadı. Aşağıdan ses verisini indir ya da Google motorunu seç." : "Bu tarayıcıda Türkçe ses bulunamadı. Microsoft Edge ya da Chrome'da daha doğal sesler var."}</p>`;
+      el.innerHTML = `<h3>Okuyan ses</h3>
+        <div class="vscroll">
+        ${engRows}
+        <div class="field"><label>Türkçe sesler</label>
+          <div class="vrow${!S.set.voice ? " on" : ""}"><button class="t" data-v=""><b>Otomatik</b><small>${inf.native ? "Motorun varsayılan Türkçe sesi" : "En doğal görünen ses seçilir"}</small></button><button class="btn ghost small" data-p="">Dinle</button></div>
+          ${vRows}</div>
+        <div class="field"><label>Ses tonu</label><div class="seg" data-k="pitch"><button data-v="0.85">Kalın</button><button data-v="1">Normal</button><button data-v="1.15">İnce</button></div></div>
+        ${inf.native && !inf.old ? `<div class="acts wrap"><button class="btn ghost" data-a="dl">Ses verisi indir</button><button class="btn ghost" data-a="os">Telefon ayarları</button></div>` : ""}
+        <p class="foot">Kısaltmalar, Roma rakamları, yıllar ve yabancı adlar okunmadan önce düzeltilir: "II. Mehmet" İkinci Mehmet, "MÖ 7. yy" milattan önce yedinci yüzyıl diye okunur.${inf.native && !isGoogle && inf.google ? " Daha doğal bir ses için yukarıdan Google motorunu seç." : ""}</p>
+        </div>
+        <div class="acts"><button class="btn" data-a="ok">Tamam</button></div>`;
+      el.querySelectorAll("[data-eng]").forEach(b => b.onclick = async () => {
+        if (b.dataset.eng === inf.engine) return;
+        S.set.voice = ""; save();
+        window.MKSNative.setEngine(b.dataset.eng);
+        el.querySelector(".vscroll").style.opacity = ".4";
+        for (let w = 0; w < 40; w++) { await sleep(150); if (TTS.ok()) break; }
+        inf = await TTS.info(); inf.engine = b.dataset.eng; draw();
+      });
+      el.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { S.set.voice = b.dataset.v; save(); draw(); });
+      el.querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
+        const v = inf.voices.find(x => x.id === b.dataset.p);
+        if (v && v.missing) toast("Bu ses ilk kullanımda indirilir, biraz bekle");
+        TTS.stop(); TTS.speak(SAMPLE, (lp && lp.rate) || S.set.rate || 1, { voice: b.dataset.p });
+      });
+      el.querySelectorAll('.seg[data-k="pitch"] button').forEach(b => { b.setAttribute("aria-pressed", String(S.set.pitch || 1) === b.dataset.v); b.onclick = () => { S.set.pitch = +b.dataset.v; save(); draw(); TTS.stop(); TTS.speak(SAMPLE, S.set.rate || 1); }; });
+      const g = el.querySelector('[data-a="gtts"]'); if (g) g.onclick = () => window.MKSNative.getGoogleTts();
+      const d = el.querySelector('[data-a="dl"]'); if (d) d.onclick = () => window.MKSNative.installVoices();
+      const o = el.querySelector('[data-a="os"]'); if (o) o.onclick = () => window.MKSNative.openTtsSettings();
+      el.querySelector('[data-a="ok"]').onclick = () => { TTS.stop(); dismissSheet(); };
+    };
+    draw();
+  }
   let lp = null; // { title, ids, i, playing, rate, run }
   function listenMenu() {
     const items = [{ t: "Bugünün kartları", s: "Tekrarı gelenler ve yeni kartlar", d: null }].concat(Object.keys(DECKS).map(k => ({ t: DECKS[k], s: K.filter(c => c.d === k).length + " kart", d: k })));
@@ -1313,7 +1581,7 @@ window.PLACES=[["Hattuşa","Çorum","antik","Hitit başkenti, Boğazkale"],["Ala
     const c = KBY.get(lp.ids[lp.i]);
     show(`
       <div class="qbar"><div class="bar"><button class="icon-btn" data-a="x" aria-label="Kapat">${ICON.close}</button>
-        <div class="grow mono qcount">${lp.i + 1} <span class="mute">/ ${lp.ids.length}</span></div><span style="width:40px"></span></div>
+        <div class="grow mono qcount">${lp.i + 1} <span class="mute">/ ${lp.ids.length}</span></div><button class="btn ghost small" data-a="voice">Ses</button></div>
         <div class="prog"><i style="width:${(lp.i / lp.ids.length * 100).toFixed(1)}%"></i></div></div>
       <div class="qmeta"><span>Sesli dinle</span><span>·</span><span>${esc(lp.title)}</span></div>
       <div class="lcard"><p class="lf" id="lf">${esc(c.f)}</p><div class="lb" id="lb"><p class="fb-ans">${esc(c.b)}</p>${c.x ? `<p class="fb-x">${esc(c.x)}</p>` : ""}</div></div>
@@ -1327,6 +1595,7 @@ window.PLACES=[["Hattuşa","Çorum","antik","Hitit başkenti, Boğazkale"],["Ala
     app.querySelectorAll('.seg button').forEach(b => { b.setAttribute("aria-pressed", String(lp.rate) === b.dataset.v); b.onclick = () => { lp.rate = +b.dataset.v; S.set.rate = lp.rate; save(); app.querySelectorAll('.seg button').forEach(x => x.setAttribute("aria-pressed", x === b)); }; });
     app.querySelector('[data-a="x"]').onclick = () => history.back();
     app.querySelector('[data-a="play"]').onclick = () => lp.playing ? listenPause() : listenPlay();
+    app.querySelector('[data-a="voice"]').onclick = () => voiceSheet();
     app.querySelector('[data-a="prev"]').onclick = () => listenJump(lp.i - 1);
     app.querySelector('[data-a="nextc"]').onclick = () => listenJump(lp.i + 1);
   }
@@ -1458,7 +1727,7 @@ window.PLACES=[["Hattuşa","Çorum","antik","Hitit başkenti, Boğazkale"],["Ala
       </section>
       <section class="sec"><h2><span>Sık karıştırılanlar</span><span>${CONF.length}</span></h2>
         ${CONF.map((c, k) => `<div class="rev cf"><button data-c="${k}"><span class="s">≠</span><span class="q"><b>${esc(c[0])}</b> <span class="mute">/</span> <b>${esc(c[1])}</b></span></button>
-          <div class="body"><p>${esc(c[2])}</p><p style="margin-top:10px"><button class="btn ghost small" data-cs="${k}">Bu ikiliyle ilgili soruları çöz</button></p></div></div>`).join("")}
+          <div class="body"><p>${esc(c[2])}</p><p style="margin-top:10px"><button class="btn ghost smallall" data-cs="${k}">Bu ikiliyle ilgili soruları çöz</button></p></div></div>`).join("")}
       </section>`, back);
     app.querySelector('[data-a="x"]').onclick = () => history.back();
     app.querySelectorAll("[data-m],[data-c]").forEach(b => b.onclick = () => b.parentNode.classList.toggle("open"));

@@ -25,7 +25,11 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.speech.tts.Voice;
 
 import java.util.Locale;
 
@@ -75,24 +79,52 @@ public class MainActivity extends Activity {
             }
         });
 
-        // Sesli dinleme: Android'in kendi metin okuma motoru (Türkçe)
-        tts = new TextToSpeech(this, status -> {
+        // Sesli dinleme: Android'in metin okuma motoru. Seçilen motor hatırlanır.
+        prefs = getSharedPreferences("mks", MODE_PRIVATE);
+        initTts(prefs.getString("engine", null));
+        web.addJavascriptInterface(new Bridge(), "MKSNative");
+
+        setContentView(web);
+        if (state != null) web.restoreState(state);
+        else web.loadUrl("file:///android_asset/www/index.html");
+    }
+
+    private SharedPreferences prefs;
+    private String curVoice = "";
+    private static final String GOOGLE_TTS = "com.google.android.tts";
+
+    private void initTts(String engine) {
+        ttsReady = false;
+        curVoice = "";
+        if (tts != null) { try { tts.stop(); tts.shutdown(); } catch (Exception e) { } }
+        TextToSpeech.OnInitListener l = status -> {
             if (status == TextToSpeech.SUCCESS) {
                 int r = tts.setLanguage(new Locale("tr", "TR"));
                 ttsReady = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
             }
-        });
+            web.post(() -> web.evaluateJavascript("window.__ttsInit && window.__ttsInit(" + ttsReady + ")", null));
+        };
+        tts = engine == null || engine.isEmpty() ? new TextToSpeech(this, l) : new TextToSpeech(this, l, engine);
         tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
             @Override public void onStart(String id) { }
             @Override public void onDone(String id) { done(id); }
             @Override public void onError(String id) { done(id); }
             @Override public void onStop(String id, boolean interrupted) { done(id); }
         });
-        web.addJavascriptInterface(new Bridge(), "MKSNative");
+    }
 
-        setContentView(web);
-        if (state != null) web.restoreState(state);
-        else web.loadUrl("file:///android_asset/www/index.html");
+    private boolean installed(String pkg) {
+        try { getPackageManager().getPackageInfo(pkg, 0); return true; } catch (PackageManager.NameNotFoundException e) { return false; }
+    }
+
+    private void open(Intent i) {
+        runOnUiThread(() -> { try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { } });
+    }
+
+    private String currentEngine() {
+        String saved = prefs.getString("engine", null);
+        if (saved != null && !saved.isEmpty()) return saved;
+        return tts != null && tts.getDefaultEngine() != null ? tts.getDefaultEngine() : "";
     }
 
     private void done(String id) {
@@ -101,10 +133,54 @@ public class MainActivity extends Activity {
 
     private class Bridge {
         @JavascriptInterface public boolean ttsAvailable() { return ttsReady; }
-        @JavascriptInterface public void speak(String id, String text, float rate) {
+        @JavascriptInterface public void speak(String id, String text, float rate) { speak2(id, text, rate, 1f, ""); }
+        @JavascriptInterface public void speak2(String id, String text, float rate, float pitch, String voice) {
             if (!ttsReady) { done(id); return; }
+            try {
+                if (voice != null && !voice.equals(curVoice)) {
+                    if (voice.isEmpty()) tts.setLanguage(new Locale("tr", "TR"));
+                    else if (tts.getVoices() != null) for (Voice v : tts.getVoices()) if (v.getName().equals(voice)) { tts.setVoice(v); break; }
+                    curVoice = voice;
+                }
+            } catch (Exception e) { }
             tts.setSpeechRate(rate);
+            tts.setPitch(pitch);
             tts.speak(text, TextToSpeech.QUEUE_FLUSH, new Bundle(), id);
+        }
+        // Motorlar ve Türkçe sesler, JSON olarak
+        @JavascriptInterface public String ttsInfo() {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("ready", ttsReady);
+                o.put("engine", tts != null && tts.getDefaultEngine() != null ? currentEngine() : "");
+                o.put("google", installed(GOOGLE_TTS));
+                JSONArray es = new JSONArray();
+                if (tts != null) for (TextToSpeech.EngineInfo e : tts.getEngines()) es.put(new JSONObject().put("name", e.name).put("label", e.label));
+                o.put("engines", es);
+                JSONArray vs = new JSONArray();
+                if (ttsReady && tts.getVoices() != null) for (Voice v : tts.getVoices()) {
+                    if (v.getLocale() == null || !"tr".equals(v.getLocale().getLanguage())) continue;
+                    boolean missing = v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED);
+                    vs.put(new JSONObject().put("name", v.getName()).put("q", v.getQuality()).put("net", v.isNetworkConnectionRequired()).put("missing", missing));
+                }
+                o.put("voices", vs);
+            } catch (Exception e) { }
+            return o.toString();
+        }
+        @JavascriptInterface public void setEngine(String pkg) {
+            prefs.edit().putString("engine", pkg).apply();
+            runOnUiThread(() -> initTts(pkg));
+        }
+        @JavascriptInterface public void openTtsSettings() { open(new Intent("com.android.settings.TTS_SETTINGS")); }
+        @JavascriptInterface public void installVoices() {
+            Intent i = new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA);
+            String e = currentEngine(); if (!e.isEmpty()) i.setPackage(e);
+            open(i);
+        }
+        @JavascriptInterface public void getGoogleTts() {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + GOOGLE_TTS));
+            if (i.resolveActivity(getPackageManager()) == null) i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + GOOGLE_TTS));
+            open(i);
         }
         @JavascriptInterface public void stop() { if (tts != null) tts.stop(); }
         // Yedeği İndirilenler klasörüne yazar; yeri döndürür, olmazsa boş metin
