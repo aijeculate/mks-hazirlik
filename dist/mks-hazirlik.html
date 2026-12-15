@@ -615,6 +615,18 @@ window.PLACES=[["Hattuşa","Çorum","antik","Hitit başkenti, Boğazkale"],["Ala
   const pr = id => S.p[id];
   const isWrong = q => pr(q.id) && pr(q.id).l === 0;
   const isDue = q => pr(q.id) && pr(q.id).d <= Date.now();
+  // Şık sırası: her oturumda her soru için yeniden karıştırılır. Cevaplar hep asıl şık numarasıyla saklanır.
+  // Çıkmış sınav kitapçıkları asıl sırada kalır; öncüllü (I, II…), eşleştirmeli (1-a…), sayı/yıl sıralı
+  // ve "hepsi/hiçbiri" gibi başka şıklara gönderme yapan sorular karıştırılmaz.
+  const keepOrder = q => q.o.some(o => /^(I|II|III|IV|V|Yalnız)\b|^\d+\s*-\s*[a-e]\b|hepsi|hiçbiri|ikisi de/i.test(o.trim())) || q.o.every(o => /^[\d.,\s%–-]+$/.test(o.trim()));
+  function ordOf(ss, i) {
+    const q = BY.get(ss.ids[i]); if (!q) return [0, 1, 2, 3, 4];
+    if (ss.pk || keepOrder(q)) return q.o.map((_, k) => k);
+    ss.ord = ss.ord || {};
+    if (!ss.ord[i] || ss.ord[i].length !== q.o.length) { ss.ord[i] = shuffle(q.o.map((_, k) => k)); save(); }
+    return ss.ord[i];
+  }
+  const letter = (ss, i, k) => L[ordOf(ss, i).indexOf(k)];
 
   function groupStat(list) {
     let seen = 0, right = 0, c = 0, s = 0;
@@ -972,7 +984,7 @@ window.PLACES=[["Hattuşa","Çorum","antik","Hitit başkenti, Boğazkale"],["Ala
       <div class="qmeta"><span>${esc(ss.title)}</span><span>·</span><span>${esc(TOPICS[q.t] || "")}</span>${EXN[q.s] ? `<span class="tag past">${esc((REAL.has(q.s) ? "" : "AÖF ") + EXN[q.s].name + (q.x ? " · " + q.x : ""))}</span>` : ""}${ss.exam ? `<span class="grow"></span><span class="timer" id="tm"></span>` : ""}</div>
       <h1 class="qtext">${esc(q.q)}</h1>
       <div class="opts" role="list">
-        ${q.o.map((o, i) => `<button class="opt" data-i="${i}"><span class="l">${L[i]}</span><span class="x">${esc(o)}</span><span class="mk"></span></button>`).join("")}
+        ${ordOf(ss, ss.i).map((i, pos) => `<button class="opt" data-i="${i}"><span class="l">${L[pos]}</span><span class="x">${esc(q.o[i])}</span><span class="mk"></span></button>`).join("")}
       </div>
       ${ss.exam ? `<p class="hint mute">Cevabını değiştirmek için başka şıkka dokun, silmek için aynı şıkka tekrar dokun.</p>` : ""}
       <div id="fb"></div>
@@ -1041,7 +1053,7 @@ window.PLACES=[["Hattuşa","Çorum","antik","Hitit başkenti, Boğazkale"],["Ala
       <div class="legend mute"><span><i class="sw ans"></i>Cevaplandı</span><span><i class="sw"></i>Boş</span><span><i class="sw fl"></i>İşaretli</span></div>
       <div class="qgrid">${ss.ids.map((id, i) => {
         const c = ["qn"]; if (ss.ans[i] != null) c.push("ans"); if (i === ss.i) c.push("cur"); if (S.flags.includes(id)) c.push("fl");
-        return `<button class="${c.join(" ")}" data-j="${i}" aria-label="${i + 1}. soru${ss.ans[i] != null ? ", cevap " + L[ss.ans[i]] : ", boş"}">${i + 1}${ss.ans[i] != null ? `<small>${L[ss.ans[i]]}</small>` : ""}</button>`;
+        return `<button class="${c.join(" ")}" data-j="${i}" aria-label="${i + 1}. soru${ss.ans[i] != null ? ", cevap " + letter(ss, i, ss.ans[i]) : ", boş"}">${i + 1}${ss.ans[i] != null ? `<small>${letter(ss, i, ss.ans[i])}</small>` : ""}</button>`;
       }).join("")}</div>
       <div class="acts"><button class="btn ghost" data-a="close">Kapat</button><button class="btn" data-a="end">Sınavı bitir</button></div>`);
     el.classList.add("tall");
@@ -1064,6 +1076,7 @@ window.PLACES=[["Hattuşa","Çorum","antik","Hitit başkenti, Boğazkale"],["Ala
   }
 
   function paint(q, i, live) {
+    const ss = S.sess || {};
     const ok = i === q.a, opts = app.querySelectorAll(".opt");
     opts.forEach(o => {
       const k = +o.dataset.i; o.disabled = true;
@@ -1072,9 +1085,9 @@ window.PLACES=[["Hattuşa","Çorum","antik","Hitit başkenti, Boğazkale"],["Ala
       else o.classList.add("dim");
     });
     if (live) { vib(ok ? 12 : [20, 40, 20]); if (!ok) { const w = app.querySelector(".opt.wrong"); w.classList.add("shake"); } }
-    const yours = !ok && q.n[i] ? `<div class="why yours"><h4>Neden ${L[i]} değil</h4><p>${esc(q.n[i])}</p></div>` : "";
+    const yours = !ok && q.n[i] ? `<div class="why yours"><h4>Neden ${letter(ss, ss.i, i)} değil</h4><p>${esc(q.n[i])}</p></div>` : "";
     document.getElementById("fb").innerHTML = `<section class="fb">
-      <div class="verdict">${ok ? "Doğru." : "Yanlış."} <small>${ok ? "" : "Doğru cevap " + L[q.a]}</small></div>
+      <div class="verdict">${ok ? "Doğru." : "Yanlış."} <small>${ok ? "" : "Doğru cevap " + letter(ss, ss.i, q.a)}</small></div>
       ${yours}
       <div class="why"><h4>Açıklama</h4><p>${esc(q.e)}</p>${q.r && refLabel(q.r) ? `<p class="mute ref">${esc(refLabel(q.r))}</p>` : ""}</div></section>`;
     if (live && !ok) setTimeout(() => { const f = document.getElementById("fb"); if (f && f.getBoundingClientRect().top > innerHeight * 0.7) f.scrollIntoView({ behavior: "smooth", block: "start" }); }, 260);
@@ -1091,7 +1104,7 @@ window.PLACES=[["Hattuşa","Çorum","antik","Hitit başkenti, Boğazkale"],["Ala
   function finish() {
     const ss = S.sess; if (!ss) return; clearInterval(tick);
     if (ss.exam) ss.ids.forEach((id, i) => { if (ss.ans[i] != null) record(id, ss.ans[i] === BY.get(id).a, ss.ans[i]); });
-    const items = ss.ids.map((id, i) => ({ q: BY.get(id), a: ss.ans[i] }));
+    const items = ss.ids.map((id, i) => ({ q: BY.get(id), a: ss.ans[i], L: ordOf(ss, i).reduce((m, k, pos) => (m[k] = L[pos], m), {}) }));
     S.sess = null; save();
     result(ss, items);
   }
@@ -1124,9 +1137,9 @@ window.PLACES=[["Hattuşa","Çorum","antik","Hitit başkenti, Boğazkale"],["Ala
       ${tRows.length > 1 ? `<section class="sec"><h2><span>Derslere göre</span><span>doğru</span></h2>
         ${tRows.map(([k, v]) => `<div class="topic" style="cursor:default"><b>${esc(TOPICS[k])}</b><span class="n">${v.r} / ${v.n}</span><span class="m"><i data-w="${(v.r / v.n * 100).toFixed(1)}"></i></span></div>`).join("")}</section>` : ""}
       ${bad.length ? `<section class="sec"><h2><span>Gözden geçir</span><span>${bad.length}</span></h2>
-        ${bad.map((x, k) => `<div class="rev bad"><button data-r="${k}"><span class="s">${x.a == null ? "–" : L[x.a]}</span><span class="q">${esc(x.q.q)}</span></button>
-          <div class="body"><p>Doğru cevap: <b>${L[x.q.a]}) ${esc(x.q.o[x.q.a])}</b></p>
-          ${x.a != null ? `<p style="margin-top:8px">Senin cevabın: ${L[x.a]}) ${esc(x.q.o[x.a])}${x.q.n[x.a] ? ` — ${esc(x.q.n[x.a])}` : ""}</p>` : ""}
+        ${bad.map((x, k) => `<div class="rev bad"><button data-r="${k}"><span class="s">${x.a == null ? "–" : (x.L || L)[x.a]}</span><span class="q">${esc(x.q.q)}</span></button>
+          <div class="body"><p>Doğru cevap: <b>${(x.L || L)[x.q.a]}) ${esc(x.q.o[x.q.a])}</b></p>
+          ${x.a != null ? `<p style="margin-top:8px">Senin cevabın: ${(x.L || L)[x.a]}) ${esc(x.q.o[x.a])}${x.q.n[x.a] ? ` — ${esc(x.q.n[x.a])}` : ""}</p>` : ""}
           <p style="margin-top:8px">${esc(x.q.e)}</p></div></div>`).join("")}</section>` : ""}
       <div class="dock"><div class="in">
         <button class="btn ghost" data-a="home">Ana sayfa</button>

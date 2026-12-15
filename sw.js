@@ -1,5 +1,5 @@
 // Önce ağdan dener (güncel sürüm gelsin), ağ yoksa önbellekten açar.
-const V = "mks-v9";
+const V = "mks-v10";
 const FILES = ["./", "index.html", "css/app.css", "js/app.js", "js/questions.js", "js/cards.js", "js/study.js", "js/speech.js", "js/map.js", "manifest.webmanifest",
   "fonts/WorkSans-Regular.woff", "fonts/WorkSans-Bold.woff", "fonts/IBMPlexSerif-Regular.woff", "fonts/IBMPlexMono-Regular.woff",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
