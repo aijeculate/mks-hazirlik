@@ -88,14 +88,20 @@
   }
 
   // Öncelik: yanlış > tekrar zamanı gelmiş > hiç görülmemiş > diğerleri
-  function prioritized(list, n) {
+  function prioritized(list, n, share = 0.3) {
     const w = [], d = [], u = [], r = [];
     for (const q of shuffle(list)) {
       const p = pr(q.id);
       if (!p) u.push(q); else if (p.l === 0) w.push(q); else if (p.d <= Date.now()) d.push(q); else r.push(q);
     }
     r.sort((a, b) => pr(a.id).d - pr(b.id).d);
-    return shuffle([...w, ...d, ...u, ...r].slice(0, n));
+    // Tekrar (yanlış + zamanı gelen) en fazla "share" kadar; geri kalanı görülmemiş sorular.
+    // Görülmemiş soru biterse boşluk tekrarla, o da biterse diğer görülmüşlerle dolar. Sonuç karıştırılır.
+    const rev = [...w, ...d], k = Math.min(rev.length, Math.round(n * share));
+    const out = [...rev.slice(0, k), ...u.slice(0, n - k)];
+    if (out.length < n) out.push(...rev.slice(k, k + n - out.length));
+    if (out.length < n) out.push(...r.slice(0, n - out.length));
+    return shuffle(out);
   }
 
   function weakPlan(n) {
@@ -106,11 +112,11 @@
     });
     const sum = areas.reduce((a, b) => a + b.w, 0);
     const picked = new Set();
-    const wrongs = shuffle(Q.filter(q => q.f && (isWrong(q) || isDue(q)))).slice(0, Math.round(n * 0.35));
+    const wrongs = shuffle(Q.filter(q => q.f && (isWrong(q) || isDue(q)))).slice(0, Math.round(n * 0.3));
     wrongs.forEach(q => picked.add(q.id));
     for (const a of areas) {
       const take = Math.max(1, Math.round((n - wrongs.length) * a.w / sum));
-      prioritized(a.list.filter(q => !picked.has(q.id)), take).forEach(q => picked.add(q.id));
+      prioritized(a.list.filter(q => !picked.has(q.id)), take, 0).forEach(q => picked.add(q.id));
     }
     return shuffle([...picked].map(id => BY.get(id))).slice(0, n);
   }
