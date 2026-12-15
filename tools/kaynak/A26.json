@@ -1,0 +1,1202 @@
+[
+ {
+  "n": 1,
+  "q": "Aşağıdakilerden hangisi konaklama işletmelerinde turistlere sunulan pansiyon türlerinden biri değildir?",
+  "o": [
+   "Oda kahvaltı",
+   "Tam",
+   "Yarım",
+   "Oda servisi",
+   "Her şey dâhil"
+  ],
+  "a": 3
+ },
+ {
+  "n": 2,
+  "q": "6326 sayılı Turist Rehberliği Mesleği Kanunu’nun 2. maddesine göre mesleğe kabul edilerek turist rehberliği hizmetini sunma hak ve yetkisine sahip olan gerçek kişiye “-------” denilmektedir.\nYukarıdaki cümlede boş bırakılan yeri aşağıdakilerden hangisi doğru şekilde tamamlar?",
+  "o": [
+   "acenta temsilcisi",
+   "rezervasyon görevlisi",
+   "profesyonel tur uzmanı",
+   "profesyonel tur sorumlusu",
+   "turist rehberi"
+  ],
+  "a": 4
+ },
+ {
+  "n": 3,
+  "q": "Aşağıdakilerden hangisi turizm ile doğrudan ilişkili kanunlardan biri değildir?",
+  "o": [
+   "2634 sayılı Turizmi Teşvik Kanunu",
+   "4848 sayılı Kültür ve Turizm Bakanlığının Teşkilat ve Görevleri Hakkındaki Kanun",
+   "6326 sayılı Turist Rehberliği Meslek Kanunu",
+   "6831 sayılı Orman Kanunu",
+   "1618 sayılı Seyahat Acentaları ve Seyahat Acentaları Birliği Kanunu"
+  ],
+  "a": 3
+ },
+ {
+  "n": 4,
+  "q": "Aşağıdakilerden hangisi sürdürülebilir turizmin genel özelliklerinden biridir?",
+  "o": [
+   "Hızlı ve düzensiz gelişim",
+   "Sosyal çevreye duyarsızlık",
+   "Yerel ölçekte turizm planlaması",
+   "Bölge dışından istihdam",
+   "Kısa dönemli planlama"
+  ],
+  "a": 2
+ },
+ {
+  "n": 5,
+  "q": "I. Kırşehir\nII. Bursa\nIII. Kahramanmaraş\nIV. Afyonkarahisar\nV. Şanlıurfa\nYukarıdakilerden hangileri UNESCO Yaratıcı Şehirler Ağı Programında Türkiye’yi “müzik” temasıyla temsil eden şehirlerdendir?",
+  "o": [
+   "I ve II",
+   "I ve V",
+   "II ve III",
+   "III ve IV",
+   "IV ve V"
+  ],
+  "a": 1
+ },
+ {
+  "n": 6,
+  "q": "Aşağıdakilerden hangisi Türkiye’deki sakin şehirlerden (cittaslow) biridir?",
+  "o": [
+   "Göynük/Bolu",
+   "Merzifon/Amasya",
+   "Ladik/Samsun",
+   "Niksar/Tokat",
+   "Ergani/Diyarbakır"
+  ],
+  "a": 0
+ },
+ {
+  "n": 7,
+  "q": "Aşağıdakilerden hangisi ''taşınabilir kültürel'' miras sınıflaması içinde yer alır?",
+  "o": [
+   "Nekropol",
+   "Arena",
+   "Hipodrom",
+   "Sikke",
+   "Akropol"
+  ],
+  "a": 3
+ },
+ {
+  "n": 8,
+  "q": "Türkiye, Dünya Turizm Örgütü tarafından derlenen varış verilerine göre, 2025 yılında turistlerin en çok ziyaret ettiği ülkeler arasında kaçıncı sırada yer almıştır?",
+  "o": [
+   "2",
+   "4",
+   "6",
+   "8",
+   "10"
+  ],
+  "a": 1
+ },
+ {
+  "n": 9,
+  "q": "Aşağıdakilerden hangisi Türkiye’de bulunan Antik Dünyanın yedi harikasından biridir?",
+  "o": [
+   "İskenderiye Feneri",
+   "Zeus Heykeli",
+   "Rodos Heykeli",
+   "Babil’in Asma Bahçeleri",
+   "Halikarnas Mozolesi"
+  ],
+  "a": 4
+ },
+ {
+  "n": 10,
+  "q": "2025 yılı verilerine göre aşağıdaki illerden hangisinde uluslararası mavi bayraklı plaj bulunur?",
+  "o": [
+   "Artvin",
+   "Isparta",
+   "Balıkesir",
+   "Rize",
+   "Sinop"
+  ],
+  "a": 2
+ },
+ {
+  "n": 11,
+  "q": "I. Köprülü Kanyon\nII. Yedigöller\nIII. Sultan Sazlığı\nIV. Abant Gölü\nV. Gala Gölü\nYukarıdaki Milli Parklardan hangileri Bolu ilinde yer alır?",
+  "o": [
+   "I ve IV",
+   "II ve IV",
+   "III ve V",
+   "I, II ve III",
+   "II, IV ve V"
+  ],
+  "a": 1
+ },
+ {
+  "n": 12,
+  "q": "Doxey’nin sosyokültürel değişim ve turizm ilişkisini incelediği modelde, yerel toplum aşağıdaki hangi aşamada turistlerin ziyaretlerine karşı heves ve heyecan duyar?",
+  "o": [
+   "İlgisizlik",
+   "Coşku",
+   "Düşmanlık",
+   "Öfke",
+   "Rahatsızlık"
+  ],
+  "a": 1
+ },
+ {
+  "n": 13,
+  "q": "Turistler tarafından yapılan her bir birimlik harcamanın meydana getirdiği etkinin, ekonomideki diğer sistemlerde yarattığı değişime ne ad verilir?",
+  "o": [
+   "Ödemeler dengesi",
+   "Sızıntı",
+   "Fırsat maliyeti",
+   "Gayrisafi yurt içi hasıla",
+   "Çarpan etkisi"
+  ],
+  "a": 4
+ },
+ {
+  "n": 14,
+  "q": "Türkiye’de ilk tercüman rehberlik sınavlarını yapan ve ilk turizm broşürlerini bastıran kurumun günümüzdeki adı aşağıdakilerden hangisidir?",
+  "o": [
+   "Türkiye Turing ve Otomobil Kurumu",
+   "Turizm Geliştirme ve Eğitim Vakfı",
+   "Türkiye Otelciler Birliği",
+   "Turist Rehberleri Birliği",
+   "Türkiye Seyahat Acenteleri Birliği"
+  ],
+  "a": 0
+ },
+ {
+  "n": 15,
+  "q": "Aşağıdakilerden hangisi turistlerin bölgenin kalabalıklaştığını ve yerel halkın kendilerine yönelik tutumunun olumsuzlaştığını algılayarak rahatsızlık duydukları noktada aşılan taşıma kapasitesi türüdür?",
+  "o": [
+   "Teknolojik",
+   "Ekonomik",
+   "Psikolojik",
+   "Çevresel",
+   "Ekolojik"
+  ],
+  "a": 2
+ },
+ {
+  "n": 16,
+  "q": "Hasankeyf aşağıdaki nehirlerden hangisinin kıyısında kurulmuştur?",
+  "o": [
+   "Aras",
+   "Dicle",
+   "Fırat",
+   "Gediz",
+   "Çoruh"
+  ],
+  "a": 1
+ },
+ {
+  "n": 17,
+  "q": "Aşağıdakilerden hangileri hem doğal hem kültürel özellikleriyle UNESCO Dünya Miras Listesi’nde “karma miras” statüsünde yer alır?",
+  "o": [
+   "Göreme Millî Parkı ve Kapadokya/Hierapolis-Pamukkale",
+   "Göreme Millî Parkı ve Kapadokya/Diyarbakır Kalesi ve Hevsel Bahçeleri Kültürel Peyzajı",
+   "Nemrut Dağı/Göreme Millî Parkı ve Kapadokya",
+   "Ani Arkeolojik Alanı/Nemrut Dağı",
+   "Divriği Ulu Camii ve Darüşşifası/Hierapolis-Pamukkale"
+  ],
+  "a": 0
+ },
+ {
+  "n": 18,
+  "q": "Türkiye sınırları içinde doğup Türkiye sınırları içinde denize ulaşan en uzun akarsu aşağıdakilerden hangisidir?",
+  "o": [
+   "Aras",
+   "Yeşilırmak",
+   "Kızılırmak",
+   "Fırat",
+   "Dicle"
+  ],
+  "a": 2
+ },
+ {
+  "n": 19,
+  "q": "Hattuşa Antik Kenti ile ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+  "o": [
+   "Urartular tarafından kurulmuştur.",
+   "Kalıntıları ilk keşfeden kişi Charles Texier’dir.",
+   "Hattuşa “Hatti Şehri/Ülkesi” anlamına gelmektedir.",
+   "UNESCO Dünya Miras listesinde yer almaktadır.",
+   "Çorum ilinin Boğazkale ilçesinde bulunmaktadır."
+  ],
+  "a": 0
+ },
+ {
+  "n": 20,
+  "q": "Aşağıdakilerden hangisi Troya Antik Kenti’nin tarihî coğrafya açısından önem kazanmasında doğrudan etkili olan unsurlardan biridir?",
+  "o": [
+   "Mezopotamya’dan Anadolu’ya ulaşan İpek Yolu’nun başlangıç noktasında yer alması",
+   "Ege Denizi ile Çanakkale Boğazı arasındaki geçiş güzergâhına yakın olması",
+   "Karadeniz kıyısındaki kolonilerin yönetim merkezi olması",
+   "Bereketli Hilal bölgesi ile Mezopotamya arasında köprü işlevi görmesi",
+   "Anadolu’nun iç kesimlerindeki önemli maden yataklarının merkezinde bulunması"
+  ],
+  "a": 1
+ },
+ {
+  "n": 21,
+  "q": "Doğa yürüyüşleri, rafting, tarihî kemer ve köprüleri ile öne çıkan ve Karadeniz'e dökülen akarsu aşağıdakilerden hangisidir?",
+  "o": [
+   "Eşen Deresi",
+   "Nilüfer Deresi",
+   "Bakırçay Deresi",
+   "Düden Deresi",
+   "Fırtına Deresi"
+  ],
+  "a": 4
+ },
+ {
+  "n": 22,
+  "q": "Aşağıdaki antik kentler ve günümüzde bulundukları şehir eşleşmelerinden hangisi doğru olarak verilmiştir?",
+  "o": [
+   "Ani-Antalya",
+   "Klaros-İzmir",
+   "Zeugma-Isparta",
+   "Pisidia Antiokheia-Gaziantep",
+   "Phaselis-Artvin"
+  ],
+  "a": 1
+ },
+ {
+  "n": 23,
+  "q": "Eski Türk kültüründe evlenecek erkeğin veya ailesinin, kızın ailesine verdiği mal, hayvan ya da paraya ne ad verilir?",
+  "o": [
+   "Bodun",
+   "Yabgu",
+   "Oğuş",
+   "Urug",
+   "Kalın"
+  ],
+  "a": 4
+ },
+ {
+  "n": 24,
+  "q": "Türk dilinin, edebiyatının ve kültür tarihinin en önemli kaynaklarından biri olan ''Kutadgu Bilig''in yazarı aşağıdakilerden hangisidir?",
+  "o": [
+   "Kâşgarlı Mahmud",
+   "Edip Ahmet Yüknekî",
+   "Yusuf Has Hacib",
+   "Yunus Emre",
+   "Ahmet Yesevî"
+  ],
+  "a": 2
+ },
+ {
+  "n": 25,
+  "q": "Orhun Yazıtları ile ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+  "o": [
+   "Günümüzde Moğolistan sınırları içinde bulunmaktadır.",
+   "Türklerin İslamiyet’i kabul etme sürecini anlatmaktadır.",
+   "Kül Tigin, Bilge Kağan ve Tonyukuk adına dikilmiş yazıtlar bulunmaktadır.",
+   "Devlet anlayışı ve toplum yapısı hakkında bilgiler içermektedir.",
+   "Çin’in Türk topluluklarına yönelik siyaseti hakkında açıklamalar yer almaktadır."
+  ],
+  "a": 1
+ },
+ {
+  "n": 26,
+  "q": "“Altın Elbiseli Adam” olarak adlandırılan Saka savaşçısının mezarının ve 26 runik işaretli gümüş tasın bulunduğu, Kazakistan/Almatı yakınlarındaki kurgan aşağıdakilerden hangisidir?",
+  "o": [
+   "Yenisey Kurganı",
+   "Şine Usu Kurganı",
+   "Esik Kurganı",
+   "Noin - Ula Kurganı",
+   "Pazırık Kurganı"
+  ],
+  "a": 2
+ },
+ {
+  "n": 27,
+  "q": "MÖ 209’da tahta geçerek Asya Hun Devleti’ni bilinen ilk büyük siyasi teşkilat haline getiren devlet adamı aşağıdakilerden hangisidir?",
+  "o": [
+   "Kapgan",
+   "Mete",
+   "Teoman",
+   "İşbara",
+   "Ki-ok"
+  ],
+  "a": 1
+ },
+ {
+  "n": 28,
+  "q": "Aşağıdaki devletlerden/beyliklerden hangisi Anadolu’da kurulmuştur?",
+  "o": [
+   "Danişmendliler",
+   "Karahanlılar",
+   "Harzemşahlar",
+   "Karluklar",
+   "Gazneliler"
+  ],
+  "a": 0
+ },
+ {
+  "n": 29,
+  "q": "Aşağıdakilerden hangisi tarihî Türk destanlarından biri değildir?",
+  "o": [
+   "Ergenekon Destanı",
+   "Ramayana Destanı",
+   "Manas Destanı",
+   "Bozkurt Destanı",
+   "Oğuz Kağan Destanı"
+  ],
+  "a": 1
+ },
+ {
+  "n": 30,
+  "q": "Topkapı Sarayı’nın birinci avlusuna giriş yapıldığında, Bâb-ı Hümâyûn kapısının karşısında yer alan çeşme aşağıdakilerden hangisidir?",
+  "o": [
+   "I. Mahmut Çeşmesi",
+   "IV. Murad Çeşmesi",
+   "III. Selim Çeşmesi",
+   "III. Ahmed Çeşmesi",
+   "Kanuni Sultan Süleyman Çeşmesi"
+  ],
+  "a": 3
+ },
+ {
+  "n": 31,
+  "q": "Osmanlı döneminde hükümdarın ya da baş vezirin başkanlık ettiği ve imparatorluğun yönetimine ilişkin kararların alındığı kurul aşağıdakilerden hangisidir?",
+  "o": [
+   "Divan-ı Hümayun",
+   "Divan-ı Berid",
+   "Divan-ı Matbah",
+   "Divan-ı Cedid",
+   "Divan-ı Nizam"
+  ],
+  "a": 0
+ },
+ {
+  "n": 32,
+  "q": "Günümüzde Türk ve İslam Eserleri Müzesi'nin bulunduğu yapıyı saray olarak kullanan Osmanlı devlet adamı aşağıdakilerden hangisidir?",
+  "o": [
+   "Sadrazam İbrahim Paşa",
+   "Lala Şahin Paşa",
+   "Timurtaş Paşa",
+   "Gedik Ahmed Paşa",
+   "Çandarlı Ali Paşa"
+  ],
+  "a": 0
+ },
+ {
+  "n": 33,
+  "q": "Taş Tepeler Projesi kapsamında keşfedilen; ağzı dikilmiş, gözleri kabuklarla doldurulmuş gibi görünen ve kaburgaları belirgin şekilde betimlenen heykel aşağıdaki yerleşimlerden hangisinde bulunmuştur?",
+  "o": [
+   "Yumuktepe",
+   "Çayönü",
+   "Altıntepe",
+   "Dara",
+   "Sayburç"
+  ],
+  "a": 4
+ },
+ {
+  "n": 34,
+  "q": "Hititlerin ''Hanhana'' adlı kült merkezinden çıkarılmış olan, dini tören, müzik, dans ve kutsal evlilik ritüelinin betimlendiği ve günümüzde Anadolu Medeniyetleri Müzesi’nde sergilenen eser aşağıdakilerden hangisidir?",
+  "o": [
+   "Su Ordali Tableti",
+   "İkiz Boğa Rhytonları",
+   "Arsuz Stelleri",
+   "İnandık Vazosu",
+   "Teşup Kabartması"
+  ],
+  "a": 3
+ },
+ {
+  "n": 35,
+  "q": "Genellikle insan başlı, aslan gövdeli, kanatlı ya da kanatsız betimlenen, kaya anıtlarından anıtsal kapılara kadar farklı alanlarda koruyucu figür olarak kullanılan mitolojik varlığa ne ad verilir?",
+  "o": [
+   "Gargoyle",
+   "Minotor",
+   "Medusa",
+   "Sfenks",
+   "Şahmeran"
+  ],
+  "a": 3
+ },
+ {
+  "n": 36,
+  "q": "Türk mitolojisinde doğumun, çocukların, annelerin, ailenin ve neslin devamını sağlayan koruyucu ruh kabul edilen kutsal varlık aşağıdakilerden hangisidir?",
+  "o": [
+   "Al Karısı",
+   "Su İyesi",
+   "Umay Ana",
+   "Tulpar",
+   "Tomris Hatun"
+  ],
+  "a": 2
+ },
+ {
+  "n": 37,
+  "q": "I. Xanthos - Likya\nII. Mylasa - Karya\nIII. Labranda - Urartu\nIV. Gordion - Frig\nV. Didyma - Asur\nYukarıdaki antik kent-uygarlık eşleşmelerinden hangileri doğrudur?",
+  "o": [
+   "I, II ve III",
+   "I, II, ve IV",
+   "II, III ve IV",
+   "II, III ve V",
+   "III, IV ve V"
+  ],
+  "a": 1
+ },
+ {
+  "n": 38,
+  "q": "Mitolojide Zeus ile Semele’nin oğlu olan, Zeus’un baldırından doğduğuna inanılan, bağcılık, tiyatro ve şenliklerle ilişkilendirilen tanrı aşağıdakilerden hangisidir?",
+  "o": [
+   "Hephaistos",
+   "Hermes",
+   "Poseidon",
+   "Herakles",
+   "Dionysos"
+  ],
+  "a": 4
+ },
+ {
+  "n": 39,
+  "q": "Aşağıdakilerden hangisi 1936 yılında Berlin Olimpiyatları’na eskrim dalında katılan ve Karatepe-Aslantaş Açık Hava Müzesi’nin kurulmasını sağlayan arkeologlardan biridir?",
+  "o": [
+   "Ekrem Akurgal",
+   "Halet Çambel",
+   "Arif Müfid Mansel",
+   "Jale İnan",
+   "Muazzez İlmiye Çığ"
+  ],
+  "a": 1
+ },
+ {
+  "n": 40,
+  "q": "Troya'nın düşüşünden sonra kentten kaçarak İtalya'ya ulaştığına ve Roma halkının atası olduğuna inanılan kişi aşağıdakilerden hangisidir?",
+  "o": [
+   "Aeneas",
+   "Odysseus",
+   "Hektor",
+   "Paris",
+   "Akhilleus"
+  ],
+  "a": 0
+ },
+ {
+  "n": 41,
+  "q": "Antik Yunan ve Roma dünyasında hem yatak olarak kullanılan hem de yemek şölenlerinde üzerine uzanılan, lahit ve mezar kabartmalarında da sıklıkla betimlenen sedir biçimindeki mobilya aşağıdakilerden hangisidir?",
+  "o": [
+   "Portiko",
+   "Peristil",
+   "Palaestra",
+   "Agora",
+   "Kline"
+  ],
+  "a": 4
+ },
+ {
+  "n": 42,
+  "q": "Akdeniz ve Kilikya kıyılarındaki korsanlarla mücadele etmesi için Roma Senatosu tarafından MÖ 67 yılında Lex Gabinia adlı kanunla yetkilendirilen Roma generali aşağıdakilerden hangisidir?",
+  "o": [
+   "Gnaeus Pompeius Magnus",
+   "Marcus Vipsanius Agrippa",
+   "Marcus Licinius Crassus",
+   "Marcus Antonius",
+   "Lucius Cornelius Sulla"
+  ],
+  "a": 0
+ },
+ {
+  "n": 43,
+  "q": "Efes’te yaşamıştır. “Her şey akar” sözüyle özdeşleşmiş; evrende sürekli bir değişim olduğunu savunarak ateşi, varlığın temel ilkesi olarak kabul etmiştir.\nYukarıda tanıtılan Antik Çağ filozofu aşağıdakilerden hangisidir?",
+  "o": [
+   "Anaksimenes",
+   "Aristoteles",
+   "Thales",
+   "Demokritos",
+   "Herakleitos"
+  ],
+  "a": 4
+ },
+ {
+  "n": 44,
+  "q": "Roma İmparatorluğu’nda Augustus ile başlayıp MS 180’de Marcus Aurelius’un ölümüyle sona erdiği kabul edilen; barış, siyasi istikrar ve ekonomik refahın hâkim olduğu yaklaşık iki yüzyıllık döneme ne ad verilir?",
+  "o": [
+   "Pax Romana Dönemi",
+   "Dominatus Dönemi",
+   "Krallık Dönemi",
+   "Cumhuriyet Dönemi",
+   "Tetrarşi Dönemi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 45,
+  "q": "I. Peplos\nII. Khiton\nIII. Sebasteion\nIV. Himation\nV. Heroon\nYukarıdakilerden hangileri Antik dönem giysileri arasında yer alır?",
+  "o": [
+   "I ve II",
+   "III ve IV",
+   "I, II ve IV",
+   "II, III ve V",
+   "I, II, III ve V"
+  ],
+  "a": 2
+ },
+ {
+  "n": 46,
+  "q": "Konstantinopolis'in başkent ilan edilmesi şerefine, 330 yılında diktirilen ve diğer adı Konstantin Sütunu olan tarihî anıt aşağıdakilerden hangisidir?",
+  "o": [
+   "Örme Dikilitaş",
+   "Dikilitaş",
+   "Markianos Sütunu",
+   "Yılanlı Sütun",
+   "Çemberlitaş Sütunu"
+  ],
+  "a": 4
+ },
+ {
+  "n": 47,
+  "q": "Aşağıdakilerden hangisi Roma Dönemi hamam yapılarında bulunan bölümlerden biri değildir?",
+  "o": [
+   "Tepidarium",
+   "Apodyterium",
+   "Frigidarium",
+   "Imperium",
+   "Caldarium"
+  ],
+  "a": 3
+ },
+ {
+  "n": 48,
+  "q": "Olympia’dan Zeus heykeli, Knidos Aphroditesi ve Samos Hera'sı gibi eserleri koleksiyonunda barındırdığı bilinen, yangında koleksiyonu büyük ölçüde yok olan Bizans yapısı aşağıdakilerden hangisidir?",
+  "o": [
+   "Blakhernai Sarayı",
+   "Tekfur Sarayı",
+   "Büyük Saray",
+   "Bukoleon Sarayı",
+   "Lausus Sarayı"
+  ],
+  "a": 4
+ },
+ {
+  "n": 49,
+  "q": "Roma Dönemi’nde heykeltıraşlık okuluna sahip olan, mermer heykelleriyle ün kazanan ve Ara Güler’in fotoğraflarıyla tanınırlığı artan antik kent aşağıdakilerden hangisidir?",
+  "o": [
+   "Sagalassos",
+   "Arsameia",
+   "Troya",
+   "Aphrodisias",
+   "Assos"
+  ],
+  "a": 3
+ },
+ {
+  "n": 50,
+  "q": "Bünyesinde Çadır Köşkü, Malta Köşkü ve Şale Köşkü gibi yapıların bulunduğu Osmanlı saray kompleksi aşağıdakilerden hangisidir?",
+  "o": [
+   "Beylerbeyi Sarayı",
+   "Adile Sultan Sarayı",
+   "Yıldız Sarayı",
+   "Çırağan Sarayı",
+   "Dolmabahçe Sarayı"
+  ],
+  "a": 2
+ },
+ {
+  "n": 51,
+  "q": "I. Çarıklı Kilise\nII. Elmalı Kilise\nIII. Karanlık Kilise\nIV. Ağaçaltı Kilise\nV. Üzümlü Kilise\nYukarıdakilerden hangileri Göreme Açıkhava Müzesi’nde bulunan ve Bizans Dönemi freskleriyle tanınan kaya kiliseleri arasında yer alır?",
+  "o": [
+   "I, II ve III",
+   "I, II ve IV",
+   "I, III ve V",
+   "II, III ve IV",
+   "II, III ve V"
+  ],
+  "a": 0
+ },
+ {
+  "n": 52,
+  "q": "Alacahöyük Kral Mezarları kazılarında da ortaya çıkarılan, bronzdan yapılmış, geyik ve boğa figürleriyle bezeli örnekleri bulunan ve Hatti kültüründe dinsel törenlerde kullanıldığı düşünülen sembollere ne ad verilir?",
+  "o": [
+   "Phiale",
+   "Orthostat",
+   "Diadem",
+   "Güneş Kursu",
+   "Fibula"
+  ],
+  "a": 3
+ },
+ {
+  "n": 53,
+  "q": "Geleneksel Osmanlı evleri, Cinci Hanı, Köprülü Mehmet Paşa Camii ve Yemeniciler Arastası gibi kültürel değerleriyle öne çıkan, UNESCO Dünya Miras Listesi'nde bulunan tarihî alan aşağıdakilerden hangisidir?",
+  "o": [
+   "Cumalıkızık",
+   "Beypazarı",
+   "Göynük",
+   "Sivrihisar",
+   "Safranbolu"
+  ],
+  "a": 4
+ },
+ {
+  "n": 54,
+  "q": "Taç kapılarındaki eşsiz taş işçiliği, bitişiğindeki darüşşifası ve özgün mimarisiyle 1985 yılında UNESCO Dünya Miras Listesi'ne alınan Divriği Ulu Camii ve Darüşşifası aşağıdaki illerden hangisinde bulunur?",
+  "o": [
+   "Diyarbakır",
+   "Sivas",
+   "Kastamonu",
+   "Kars",
+   "Mardin"
+  ],
+  "a": 1
+ },
+ {
+  "n": 55,
+  "q": "Babil Kralı II. Nebukadnezar tarafından yaptırılan; mavi sırlı tuğlaları, boğa ve ejder kabartmalarıyla tanınan Yeni Babil Dönemi'ne ait anıtsal şehir kapısı aşağıdakilerden hangisidir?",
+  "o": [
+   "Milet Agora Kapısı",
+   "Şah Kapı",
+   "Güzel Kapı",
+   "Frontinus Kapısı",
+   "İştar Kapısı"
+  ],
+  "a": 4
+ },
+ {
+  "n": 56,
+  "q": "\"Karadut\", \"Sitem\" ve \"Çatalkaram\" gibi şiirleriyle tanınan ve mavi yolculuğun simgelerinden biri hâline gelmiş Taşyaka Koyu'ndaki kaya üzerine yaptığı balık figürüyle özdeşleşen sanatçı aşağıdakilerden hangisidir?",
+  "o": [
+   "Abidin Dino",
+   "Nuri İyem",
+   "Tevfik Fikret",
+   "Bedri Rahmi Eyüboğlu",
+   "Cemal Süreya"
+  ],
+  "a": 3
+ },
+ {
+  "n": 57,
+  "q": "Anadolu Türk mezar mimarisinin önemli örneklerinden biri olan Hunat Hatun Kümbeti aşağıdaki illerden hangisindedir?",
+  "o": [
+   "Erzurum",
+   "Niğde",
+   "Nevşehir",
+   "Adana",
+   "Kayseri"
+  ],
+  "a": 4
+ },
+ {
+  "n": 58,
+  "q": "Aşağıdakilerden hangisinin adı günümüzde Ayasofya’nın iç mekânında asılı duran daire formundaki madalyonlarda yer almaz?",
+  "o": [
+   "Hz. Osman",
+   "Hz. Hasan",
+   "Hz. Hamza",
+   "Hz. Hüseyin",
+   "Hz. Ömer"
+  ],
+  "a": 2
+ },
+ {
+  "n": 59,
+  "q": "Aşağıdakilerden hangisi Türkiye’deki altı minareye sahip olan camiler arasında yer almaz?",
+  "o": [
+   "Sultanahmet Camii",
+   "Sabancı Merkez Camii",
+   "Büyük Çamlıca Camii",
+   "Süleymaniye Camii",
+   "Taşoluk Yeşil Camii"
+  ],
+  "a": 3
+ },
+ {
+  "n": 60,
+  "q": "Ayasofya’nın Güney Vestibül Mozaiği’nde, iki imparator ellerindeki Ayasofya ve İstanbul şehir surları maketlerini Meryem Ana ve İsa Peygamber’e sunmaktadır.\nAşağıdakilerden hangisi yukarıdaki mozaikte tasvir edilen imparatorlardan biridir?",
+  "o": [
+   "Augustus",
+   "Aleksandros",
+   "Justinianos",
+   "VI. Leo",
+   "Ioannes Komnenos"
+  ],
+  "a": 2
+ },
+ {
+  "n": 61,
+  "q": "Hristiyanlık inanışı kapsamında, Kapadokya Kaya Kiliselerinde sıklıkla tasvir edilen “Müjde” sahnesinde görülen melek aşağıdakilerden hangisidir?",
+  "o": [
+   "Cebrail",
+   "Azrail",
+   "Serafim",
+   "Rafael",
+   "İsrafil"
+  ],
+  "a": 0
+ },
+ {
+  "n": 62,
+  "q": "“Schisma”, Hristiyanlık tarihinde aşağıdaki gelişmelerden hangisini ifade etmek için kullanılır?",
+  "o": [
+   "Vatikan Devleti’nin kurulmasını",
+   "Haçlı Seferlerinin başlamasını",
+   "Doğu ve Batı Kiliselerinin ayrılmasını",
+   "Hristiyanlığın resmi din olmasını",
+   "Aziz Pavlus’un Hristiyanlığı kabul etmesini"
+  ],
+  "a": 2
+ },
+ {
+  "n": 63,
+  "q": "Aşağıdakilerden hangisi İstanbul’un Beşiktaş ilçesinde bulunan ve Boğaz’ın kıyısında yer alan camilerden biridir?",
+  "o": [
+   "Bezm-i Alem Valide Sultan Camii",
+   "Nuruosmaniye Camii",
+   "Mihrimah Sultan Camii",
+   "Pertevniyal Valide Sultan Camii",
+   "Gülfem Hatun Camii"
+  ],
+  "a": 0
+ },
+ {
+  "n": 64,
+  "q": "Bir trafik kazasında, araç içindeki bir yaralıyı zarar vermeden araçtan çıkarmak için uygulanması gereken ilk yardım tekniğine ne ad verilir?",
+  "o": [
+   "Valsalva manevrası",
+   "Heimlich manevrası",
+   "Koma manevrası",
+   "Rentek manevrası",
+   "Sellick manevrası"
+  ],
+  "a": 3
+ },
+ {
+  "n": 65,
+  "q": "Aşağıdakilerden hangisi insan bedeninde bulunan temel sistemlerden biri değildir?",
+  "o": [
+   "Sindirim sistemi",
+   "Solunum sistemi",
+   "Savunma sistemi",
+   "Sinir sistemi",
+   "Dolaşım sistemi"
+  ],
+  "a": 2
+ },
+ {
+  "n": 66,
+  "q": "Aşağıdakilerden hangisi termal turizmde “balneoterapi” uygulamalarında kullanılır?",
+  "o": [
+   "Işık",
+   "Aktif kömür",
+   "Şifalı çiçek özleri",
+   "Isıtılmış taşlar",
+   "Mineralli su ve çamur"
+  ],
+  "a": 4
+ },
+ {
+  "n": 67,
+  "q": "Kızılcahamam kaplıcaları aşağıdaki illerden hangisinin sınırları içinde yer alır?",
+  "o": [
+   "Edirne",
+   "Erzurum",
+   "Adıyaman",
+   "Ankara",
+   "Denizli"
+  ],
+  "a": 3
+ },
+ {
+  "n": 68,
+  "q": "Aşağıdakilerden hangisi tur sırasında yaşanan bir kaza anında hayati tehlikesi bulunan ve acil müdahale edilmesi gereken hasta ve yaralılara verilecek triaj renk kodudur?",
+  "o": [
+   "Kırmızı",
+   "Beyaz",
+   "Yeşil",
+   "Sarı",
+   "Mavi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 69,
+  "q": "Aşağıdakilerden hangisi bir turistin satın alma karar sürecini etkileyen içsel faktörlerden biridir?",
+  "o": [
+   "Kültür",
+   "Grup",
+   "Algılama",
+   "Aile",
+   "Sosyal sınıf"
+  ],
+  "a": 2
+ },
+ {
+  "n": 70,
+  "q": "Antik Çağda Sardes Artemis Tapınağı'nın sütun başlıklarında kullanılan mimari düzen aşağıdakilerden hangisidir?",
+  "o": [
+   "Dor",
+   "İyon",
+   "Korint",
+   "Kompozit",
+   "Karyatid"
+  ],
+  "a": 1
+ },
+ {
+  "n": 71,
+  "q": "Aşağıdakilerden hangisi turist rehberinin görevlerinden biridir?",
+  "o": [
+   "Hizmet standartlarına aykırı davranmak",
+   "Anlatımlarını karmaşık şekilde katılımcılara aktarmak",
+   "Yerel kültür ile turistlerin kültürü arasında ayrımcılık yapmak",
+   "Günlük tur planına sadık kalmaya çalışmak",
+   "Zamanı kötü kullanmak"
+  ],
+  "a": 3
+ },
+ {
+  "n": 72,
+  "q": "I. Göz\nII. Kol\nIII. El\nIV. Ayak\nV. Ağız\nYukarıdakilerden hangileri turist rehberinin anlatımlarında \"jest\" yaparken kullandığı beden dili kaynaklarındandır?",
+  "o": [
+   "I, II ve III",
+   "I, IV ve V",
+   "II, III ve IV",
+   "II, III ve V",
+   "III, IV ve V"
+  ],
+  "a": 2
+ },
+ {
+  "n": 73,
+  "q": "Aşağıdakilerden hangisi turist rehberinin meslek etiği ilkelerinden biridir?",
+  "o": [
+   "Kültür, tarih ve turizm bilincine sahip olmak",
+   "Yetkisi dışında beyanda bulunmak",
+   "Yetkilerini çıkar sağlamak amacıyla kullanmak",
+   "Kişisel ekonomik ve sosyal görüşlerini genel görüş olarak açıklamak",
+   "Turistlerin vize işlemlerini yapmak"
+  ],
+  "a": 0
+ },
+ {
+  "n": 74,
+  "q": "Bir turist rehberinin, kendisini konuğun yerine koyarak onun duygu ve düşüncelerini doğru anlamaya yoğunlaşıp, memnuniyetsizliğe sebep olan nedenleri çözmeye çalışması, iletişim kapsamında aşağıdaki hangi özelliğe yönelik bir örnektir?",
+  "o": [
+   "Özgüven",
+   "Sempati",
+   "Performans",
+   "Oryantasyon",
+   "Empati"
+  ],
+  "a": 4
+ },
+ {
+  "n": 75,
+  "q": "“Çiğbörek” (Çibörek) aşağıdaki illerden hangisine ait coğrafi işaretli bir üründür?",
+  "o": [
+   "Edirne",
+   "Mardin",
+   "Eskişehir",
+   "Burdur",
+   "Rize"
+  ],
+  "a": 2
+ },
+ {
+  "n": 76,
+  "q": "Restorandaki servis çalışanlarının aynı tür kıyafet giymesi, sözsüz iletişimin aşağıdaki kaynaklarından hangisi kapsamında değerlendirilir?",
+  "o": [
+   "Fiziksel görünüm",
+   "Mimik",
+   "Dokunma",
+   "Mesafe",
+   "Temas"
+  ],
+  "a": 0
+ },
+ {
+  "n": 77,
+  "q": "Aşağıdakilerden hangisi Paleolitik dönemin en belirgin özelliğidir?",
+  "o": [
+   "Tarımsal üretim",
+   "Çanak çömlek üretimi",
+   "Avcılık ve toplayıcılık",
+   "Şehir devletlerinin ortaya çıkışı",
+   "Paranın kullanımı"
+  ],
+  "a": 2
+ },
+ {
+  "n": 78,
+  "q": "Friglerin ana tanrıçası aşağıdakilerden hangisidir?",
+  "o": [
+   "İnanna",
+   "Matar Kubileya",
+   "Artemis",
+   "İştar",
+   "Athena"
+  ],
+  "a": 1
+ },
+ {
+  "n": 79,
+  "q": "Urartular döneminde yaptırılan ve günümüzde Şamran Kanalı olarak bilinen su yapısı aşağıdakilerden hangisidir?",
+  "o": [
+   "Aspendos Su Kemeri",
+   "Menua Kanalı",
+   "Ferhat ve Şirin Su Kanalları",
+   "Delikkemer Su Yolu",
+   "Bozdoğan Kemeri"
+  ],
+  "a": 1
+ },
+ {
+  "n": 80,
+  "q": "Nemrut Dağı’ndaki anıtsal alanı ve Kral I. Antiokhos’un Doğu ile Batı tanrılarını bir araya getiren heykelleriyle tanınan antik krallık aşağıdakilerden hangisidir?",
+  "o": [
+   "Kommagene Krallığı",
+   "Kapadokya Krallığı",
+   "Urartu Krallığı",
+   "Lidya Krallığı",
+   "Pergamon Krallığı"
+  ],
+  "a": 0
+ },
+ {
+  "n": 81,
+  "q": "Kadeş Savaşı aşağıdaki devletlerden hangileri arasında yapılmıştır?",
+  "o": [
+   "Hitit ve Mısır",
+   "Pers ve Asur",
+   "Asur ve Babil",
+   "Hitit ve Pers",
+   "Frig ve Urartu"
+  ],
+  "a": 0
+ },
+ {
+  "n": 82,
+  "q": "Öküzini Mağarası aşağıdaki illerden hangisinin sınırları içinde yer alır?",
+  "o": [
+   "Çorum",
+   "Karabük",
+   "Burdur",
+   "İstanbul",
+   "Antalya"
+  ],
+  "a": 4
+ },
+ {
+  "n": 83,
+  "q": "Beyşehir Gölü kıyısında bulunan ve kazılarda ortaya çıkarılan figürlü çinileri ile bilinen Kubadabad Sarayı aşağıdaki Anadolu Selçuklu hükümdarlarından hangisi tarafından yaptırılmıştır?",
+  "o": [
+   "II. İzzeddin Keykavus",
+   "II. Gıyaseddin Keyhüsrev",
+   "IV. Kılıç Arslan",
+   "I. Alaeddin Keykubad",
+   "I. Rükneddin Süleyman Şah"
+  ],
+  "a": 3
+ },
+ {
+  "n": 84,
+  "q": "Aşağıdakilerden hangisi Lidya Krallığı’nın başkenti olan ve günümüzde Manisa ili sınırları içinde bulunan antik kenttir?",
+  "o": [
+   "Pergamon",
+   "Sardes",
+   "Milet",
+   "Sagalassos",
+   "Didyma"
+  ],
+  "a": 1
+ },
+ {
+  "n": 85,
+  "q": "İpliği çekilebilen kumaşlar üzerinde, ipliklerin kesilip çekilmesiyle oluşturulan ajurlardan (delikli örgü, gözenek) yapılan ve 2025 yılında UNESCO İnsanlığın Somut Olmayan Kültürel Mirası Temsilî Listesi’ne alan el sanatı aşağıdakilerden hangisidir?",
+  "o": [
+   "Erzurum işi",
+   "Eskişehir işi",
+   "Siirt işi",
+   "Mardin işi",
+   "Antep işi"
+  ],
+  "a": 4
+ },
+ {
+  "n": 86,
+  "q": "I. Kırkpınar Yağlı Güreş Festivali\nII. Kültür Yolu Festivali\nIII. Mesir Macunu Festivali\nIV. Alaçatı Ot Festivali\nYukarıdakilerden hangileri UNESCO Somut Olmayan Kültürel Miras Listesinde yer alır?",
+  "o": [
+   "I ve III",
+   "I ve IV",
+   "II ve IV",
+   "III ve IV",
+   "I, II ve III"
+  ],
+  "a": 3
+ },
+ {
+  "n": 87,
+  "q": "Aşağıdakilerden hangisi UNESCO Dünya Belleği Türkiye Ulusal Listesi’nde yer almaz?",
+  "o": [
+   "Kültepe Tabletleri",
+   "Piri Reis’in Haritası",
+   "İbn Fadlan Seyahatnamesi",
+   "Yıldız Sarayı Fotoğraf Koleksiyonu",
+   "Karatepe-Aslantaş Yazıtları"
+  ],
+  "a": 2
+ },
+ {
+  "n": 88,
+  "q": "El yazmaları, kaligrafik metinler ve minyatürlerin sayfalarına uygulanan, ana bileşeni “altın varak” veya “altın boya” olan süsleme sanatı aşağıdakilerden hangisidir?",
+  "o": [
+   "Telkari",
+   "Keçecilik",
+   "Çini",
+   "Seramik",
+   "Tezhip"
+  ],
+  "a": 4
+ },
+ {
+  "n": 89,
+  "q": "Adlarına açılmış bir müzenin bulunduğu, Ferhat ile Şirin’in hikayesinin geçtiğine inanılan il aşağıdakilerden hangisidir?",
+  "o": [
+   "Erzincan",
+   "Amasya",
+   "Ankara",
+   "Mardin",
+   "Kastamonu"
+  ],
+  "a": 1
+ },
+ {
+  "n": 90,
+  "q": "• Gezgin ozanlar tarafından icra edilir.\n• Ozan, mahlasını dile getirdiği bir dörtlükle tamamlar.\n• Şiirler kafiyeli bir hece ölçüsüyle yazılır.\n• Genellikle saz eşliğinde icra edilir.\nYukarıda özellikleri verilen Türk edebiyatının sözlü kültür ürünü aşağıdakilerden hangisidir?",
+  "o": [
+   "Meddahlık",
+   "Matrakçılık",
+   "Aşıklık",
+   "Seyyahlık",
+   "Kuklacılık"
+  ],
+  "a": 2
+ },
+ {
+  "n": 91,
+  "q": "Pamukkale travertenlerinin oluşumunu sağlayan temel jeolojik süreç aşağıdakilerden hangisidir?",
+  "o": [
+   "Buzulların kireç taşını aşındırması",
+   "Rüzgârın beyaz kuvars kumlarını biriktirmesi",
+   "Lavların soğuması",
+   "Deniz dalgalarının kıyıda tortu biriktirmesi",
+   "Termal sulardaki kalsiyum karbonatın çökelmesi"
+  ],
+  "a": 4
+ },
+ {
+  "n": 92,
+  "q": "Aşağıdakilerden hangisi Türkiye’de flamingoların (allı turna) büyük koloniler halinde ürediği başlıca alanlardan biridir?",
+  "o": [
+   "Tortum Gölü",
+   "Abant Gölü",
+   "Çıldır Gölü",
+   "Tuz Gölü",
+   "Uzungöl"
+  ],
+  "a": 3
+ },
+ {
+  "n": 93,
+  "q": "Türkiye’nin ilk ve tek UNESCO Küresel Jeopark’ı aşağıdakilerden hangisidir?",
+  "o": [
+   "Nemrut-Adıyaman Jeoparkı",
+   "Kapadokya Jeoparkı",
+   "Pamukkale Jeoparkı",
+   "Kula-Salihli Jeoparkı",
+   "Frigya Jeoparkı"
+  ],
+  "a": 3
+ },
+ {
+  "n": 94,
+  "q": "Doğu Karadeniz’de yer alan, Türkiye’nin yakın jeolojik geçmişine ait buzul şekillerinin bulunduğu dağ aşağıdakilerden hangisidir?",
+  "o": [
+   "Bey Dağları",
+   "Kaçkar Dağları",
+   "Menteşe Dağları",
+   "Kaz Dağları",
+   "Toros Dağları"
+  ],
+  "a": 1
+ },
+ {
+  "n": 95,
+  "q": "Van Gölü’nde yaşayan, üreme döneminde göle dökülen tatlı su akarsularına göç eden balık türü aşağıdakilerden hangisidir?",
+  "o": [
+   "Alabalık",
+   "Sazan",
+   "İnci Kefali",
+   "Turna",
+   "Yayın"
+  ],
+  "a": 2
+ },
+ {
+  "n": 96,
+  "q": "Burdur'daki Boubon Antik Kenti'nden kaçırıldıktan sonra 2025 yılında Amerika Birleşik Devletleri'nden Türkiye'ye iade edilen bronz heykel aşağıdaki Roma imparatorlarından hangisine aittir?",
+  "o": [
+   "Trajan",
+   "Augustus",
+   "Hadrian",
+   "Marcus Aurelius",
+   "Antoninus Pius"
+  ],
+  "a": 3
+ },
+ {
+  "n": 97,
+  "q": "I. Zeugma Mozaik Müzesi-Gaziantep\nII. Nekropol Müzesi-Antalya\nIII. Büyük Saray Mozaikleri Müzesi-İstanbul\nIV. Necmi Asfuroğlu Arkeoloji Müzesi-Mardin\nV. Arslantepe Ören Yeri Açık Hava Müzesi- Mersin\nYukarıdaki müze-şehir eşleşmelerinden hangileri doğrudur?",
+  "o": [
+   "I, II ve III",
+   "I, III ve IV",
+   "I, III ve V",
+   "II, III ve IV",
+   "II, III ve V"
+  ],
+  "a": 0
+ },
+ {
+  "n": 98,
+  "q": "I. Assos\nII. Gordion\nIII. Bergama\nIV. Side\nV. Ayanis\nYukarıdaki antik kentlerden hangilerinde “Athena Tapınağı” bulunur?",
+  "o": [
+   "I, II ve III",
+   "I, III ve IV",
+   "I, III ve V",
+   "II, III ve IV",
+   "III, IV ve V"
+  ],
+  "a": 1
+ },
+ {
+  "n": 99,
+  "q": "“1001 Kilise Şehri” ve “40 Kapılı Şehir” olarak anılan, Kars’taki tarihî yerleşim yeri aşağıdakilerden hangisidir?",
+  "o": [
+   "Ani",
+   "Tuşpa",
+   "Hasankeyf",
+   "Altıntepe",
+   "Ahlat"
+  ],
+  "a": 0
+ },
+ {
+  "n": 100,
+  "q": "Avlanan Amazonlar, Orpheus, Akhilleus’un Hayatı gibi Roma villası taban mozaikleriyle tanınan müze aşağıdakilerden hangisidir?",
+  "o": [
+   "Zeugma Mozaik Müzesi",
+   "Hatay Arkeoloji Müzesi",
+   "Anadolu Medeniyetleri Müzesi",
+   "Haleplibahçe Mozaik Müzesi",
+   "İstanbul Arkeoloji Müzeleri"
+  ],
+  "a": 3
+ }
+]

@@ -3,8 +3,24 @@
   "use strict";
 
   // ---------- Veri ----------
-  const Q = window.QB.map(r => ({ id: r[0], t: r[1], s: r[2], f: r[3], q: r[4], o: r[5], a: r[6], n: r[7], e: r[8] }));
-  const BY = new Map(Q.map(q => [q.id, q]));
+  const ALL = window.QB.map(r => ({ id: r[0], t: r[1], s: r[2], f: r[3], q: r[4], o: r[5], a: r[6], n: r[7], e: r[8], x: r[9], r: r[10] }));
+  // Çıkmış sınavlar. AÖF soruları yalnızca kendi bölümünde çözülür; çalışma havuzuna (Q) girmez.
+  const EXAMS = [
+    { k: "A26", g: "MKS", name: "Ağustos 2026", sub: "A kitapçığı · resmi cevap anahtarı" },
+    { k: "M26", g: "MKS", name: "Mart 2026", sub: "D kitapçığı · resmi cevap anahtarı" },
+    { k: "S24Y", g: "AÖF Sanat Tarihi", name: "2024 Yaz Okulu" }, { k: "S22Y", g: "AÖF Sanat Tarihi", name: "2022 Yaz Okulu" },
+    { k: "S21Y", g: "AÖF Sanat Tarihi", name: "2021 Yaz Okulu" }, { k: "S19Y", g: "AÖF Sanat Tarihi", name: "2019 Yaz Okulu" },
+    { k: "S19U", g: "AÖF Sanat Tarihi", name: "2019 Üç Ders" }, { k: "S18A", g: "AÖF Sanat Tarihi", name: "2018 Bahar Ara" },
+    { k: "S18U", g: "AÖF Sanat Tarihi", name: "2018 Üç Ders" },
+    ...[1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ k: "TC" + i, g: "AÖF Turizm Coğrafyası", name: i + ". ünite", sub: ["Turizm ve ulaşım", "Turizm şekilleri", "Mekân ve görünüm", "Sürdürülebilirlik", "Avrupa", "Amerika", "Asya-Pasifik", "Afrika-Ortadoğu"][i - 1] }))
+  ];
+  const EXN = Object.fromEntries(EXAMS.map(e => [e.k, e]));
+  const REAL = new Set(["A26", "M26"]);
+  const isAof = q => /^(S\d|TC)/.test(q.s);
+  const Q = ALL.filter(q => !isAof(q));
+  const examQs = k => ALL.filter(q => q.s === k).sort((a, b) => a.x - b.x);
+  const refLabel = r => { const m = /^(\w+):(\d+)$/.exec(r || ""); return m && EXN[m[1]] ? `${EXN[m[1]].name} ${m[2]}. soruya dayanır` : ""; };
+  const BY = new Map(ALL.map(q => [q.id, q]));
   const L = ["A", "B", "C", "D", "E"];
 
   const TOPICS = {
@@ -32,7 +48,7 @@
   try { S = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { S = null; }
   if (!S || typeof S !== "object") S = {};
   S.p = S.p || {}; S.flags = S.flags || []; S.set = Object.assign({ theme: "auto", n: 20 }, S.set || {});
-  S.days = S.days || {}; S.dl = S.dl || {}; S.mix = S.mix || []; S.exams = S.exams || [];
+  S.days = S.days || {}; S.dl = S.dl || {}; S.mix = S.mix || []; S.exams = S.exams || []; S.past = S.past || {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -99,9 +115,9 @@
     return shuffle([...picked].map(id => BY.get(id))).slice(0, n);
   }
 
-  // Ders dağılımı Ağustos 2026 sınavından uyarlanan sorulara göre; her dersten önce görülmemiş ve yanlış yapılan sorular
+  // Ders dağılımı Mart ve Ağustos 2026 sınavlarının 200 gerçek sorusuna göre; her dersten önce görülmemiş ve yanlış yapılan sorular
   function examPlan() {
-    const past = Q.filter(q => q.s === "A26"), cnt = {};
+    const past = Q.filter(q => REAL.has(q.s)), cnt = {};
     past.forEach(q => cnt[q.t] = (cnt[q.t] || 0) + 1);
     const keys = Object.keys(TOPICS), quota = {};
     let total = 0;
@@ -114,7 +130,7 @@
   }
   function examSetup() {
     const el = sheet(`<h3>Sınav provası</h3>
-      <p>100 soru, ders dağılımı Ağustos 2026 sınavı gibi. Her doğru 1 puan; resmi yönetmeliğe göre 70 puan alan başarılı sayılır. Süre bitince sınav kendiliğinden kapanır.</p>
+      <p>100 soru, ders dağılımı Mart ve Ağustos 2026 sınavlarındaki gibi. Her doğru 1 puan; resmi yönetmeliğe göre 70 puan alan başarılı sayılır. Süre bitince sınav kendiliğinden kapanır.</p>
       <div class="field"><label>Süre</label><div class="seg" data-k="dur">
         <button data-v="90">90 dk</button><button data-v="120">120 dk</button><button data-v="150">150 dk</button><button data-v="0">Süresiz</button></div></div>
       <p class="mute" style="font-size:13px;margin-top:10px">Gerçek sınavın süresini sınav duyurusundan kontrol et.</p>
@@ -188,6 +204,7 @@
     if (st === "sum") return sumList(true);
     if (st === "conf") return confView(true);
     if (st === "stats") return statsView(true);
+    if (st === "past") return pastList(true);
     if (st === "sumsec" && e.state.i != null) return sumSection(e.state.i);
     if (st === "cards" && ks) return card();
     if (st === "home" || !st) home(true);
@@ -246,7 +263,7 @@
       el.innerHTML = `<h3>Tüm ilerleme silinsin mi?</h3><p>Çözdüğün soruların kaydı, yanlışların ve işaretlediklerin silinir. Bu geri alınamaz.</p>
         <div class="acts"><button class="btn ghost" data-a="no">Vazgeç</button><button class="btn" data-a="yes">Sil</button></div>`;
       el.querySelector('[data-a="no"]').onclick = () => dismissSheet();
-      el.querySelector('[data-a="yes"]').onclick = () => { S.p = {}; S.k = {}; S.flags = []; S.sess = null; S.days = {}; S.dl = {}; S.mix = []; S.exams = []; save(); dismissSheet(); home(); toast("İlerleme sıfırlandı"); };
+      el.querySelector('[data-a="yes"]').onclick = () => { S.p = {}; S.k = {}; S.flags = []; S.sess = null; S.days = {}; S.dl = {}; S.mix = []; S.exams = []; S.past = {}; save(); dismissSheet(); home(); toast("İlerleme sıfırlandı"); };
     };
   }
 
@@ -259,7 +276,6 @@
       return { k, g, weak: g.seen >= 6 && g.acc != null && g.acc < 0.6 };
     });
     const tRows = Object.keys(TOPICS).map(k => ({ k, g: groupStat(Q.filter(q => q.t === k)) }));
-    const past = Q.filter(q => q.s === "A26").length;
     const dateStr = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
     const st = streak();
 
@@ -283,7 +299,7 @@
         <button class="row${ss ? "" : " primary"}" data-a="weak"><div class="t"><b>Eksiklerim</b><small>Zayıf olduğun konulardan ve yanlışlarından karışık</small></div>${ICON.arr}</button>
         <button class="row" data-a="due" ${T.due ? "" : "disabled"}><div class="t"><b>Günün tekrarı</b><small>Tekrar zamanı gelen sorular</small></div><span class="n">${T.due}</span>${ICON.arr}</button>
         <button class="row" data-a="wrong" ${T.wrong ? "" : "disabled"}><div class="t"><b>Yanlışlarım</b><small>Son cevabı yanlış olan sorular</small></div><span class="n">${T.wrong}</span>${ICON.arr}</button>
-        <button class="row" data-a="past"><div class="t"><b>Çıkmış sorular</b><small>Ağustos 2026 sınavından uyarlanan sorular</small></div><span class="n">${past}</span>${ICON.arr}</button>
+        <button class="row" data-a="past"><div class="t"><b>Çıkmış sınavlar</b><small>Mart ve Ağustos 2026 kitapçıkları, AÖF sınavları</small></div><span class="n">${EXAMS.length}</span>${ICON.arr}</button>
         <button class="row" data-a="exam"><div class="t"><b>Sınav provası</b><small>100 soru, gerçek dağılım, süreli, 70 puan barajı</small></div><span class="n">100</span>${ICON.arr}</button>
         <button class="row" data-a="mix"><div class="t"><b>Karışık test</b><small>Tüm derslerden, önce görmediklerin</small></div>${ICON.arr}</button>
         <button class="row" data-a="flags" ${S.flags.length ? "" : "disabled"}><div class="t"><b>İşaretlediklerim</b><small>Soru ekranında bayrakla işaretlediklerin</small></div><span class="n">${S.flags.length}</span>${ICON.arr}</button>
@@ -343,7 +359,7 @@
       if (a === "backup") return backupSheet();
       if (a === "due") return start("Günün tekrarı", shuffle(Q.filter(isDue)).slice(0, n));
       if (a === "wrong") return start("Yanlışlarım", shuffle(Q.filter(isWrong)).slice(0, n));
-      if (a === "past") return start("Çıkmış sorular", prioritized(Q.filter(q => q.s === "A26"), n));
+      if (a === "past") return pastList();
       if (a === "exam") return examSetup();
       if (a === "mix") return start("Karışık test", prioritized(Q, n));
       if (a === "flags") return start("İşaretlediklerim", shuffle(S.flags.map(id => BY.get(id)).filter(Boolean)).slice(0, n));
@@ -361,11 +377,11 @@
   }
 
   // ---------- Oturum ----------
-  function start(title, list, exam, limit) {
+  function start(title, list, exam, limit, pk) {
     if (!list.length) { toast("Bu bölümde soru yok"); return; }
-    const begin = () => { S.sess = { title, ids: list.map(q => q.id), i: 0, ans: {}, exam: !!exam, t0: Date.now(), limit: limit || 0 }; save(); quiz(); };
+    const begin = () => { S.sess = { title, ids: list.map(q => q.id), i: 0, ans: {}, exam: !!exam, t0: Date.now(), limit: limit || 0, pk: pk || null }; save(); quiz(); };
     const ss = S.sess;
-    if (ss && Object.keys(ss.ans).length && cur === "home") {
+    if (ss && Object.keys(ss.ans).length && (cur === "home" || cur === "past")) {
       const el = sheet(`<h3>Yarım kalan oturum var</h3><p>“${esc(ss.title)}” oturumunda ${Object.keys(ss.ans).length} soru cevapladın. Yeni oturum başlatırsan bu oturum kapanır.</p>
         <div class="acts"><button class="btn ghost" data-a="old">Ona devam et</button><button class="btn" data-a="new">Yeni başlat</button></div>`);
       el.querySelector('[data-a="old"]').onclick = () => { closeSheet(); quiz(); };
@@ -400,7 +416,7 @@
           <button class="icon-btn" data-a="flag" aria-label="İşaretle" aria-pressed="${flagged}">${flagged ? ICON.flagOn : ICON.flag}</button></div>
         <div class="prog"><i style="width:${(ss.i / ss.ids.length * 100).toFixed(2)}%"></i></div>
       </div>
-      <div class="qmeta"><span>${esc(ss.title)}</span><span>·</span><span>${esc(TOPICS[q.t] || "")}</span>${q.s === "A26" ? '<span class="tag past">Ağustos 2026</span>' : ""}${ss.exam ? `<span class="grow"></span><span class="timer" id="tm"></span>` : ""}</div>
+      <div class="qmeta"><span>${esc(ss.title)}</span><span>·</span><span>${esc(TOPICS[q.t] || "")}</span>${EXN[q.s] ? `<span class="tag past">${esc((REAL.has(q.s) ? "" : "AÖF ") + EXN[q.s].name + (q.x ? " · " + q.x : ""))}</span>` : ""}${ss.exam ? `<span class="grow"></span><span class="timer" id="tm"></span>` : ""}</div>
       <h1 class="qtext">${esc(q.q)}</h1>
       <div class="opts" role="list">
         ${q.o.map((o, i) => `<button class="opt" data-i="${i}"><span class="l">${L[i]}</span><span class="x">${esc(o)}</span><span class="mk"></span></button>`).join("")}
@@ -507,7 +523,7 @@
     document.getElementById("fb").innerHTML = `<section class="fb">
       <div class="verdict">${ok ? "Doğru." : "Yanlış."} <small>${ok ? "" : "Doğru cevap " + L[q.a]}</small></div>
       ${yours}
-      <div class="why"><h4>Açıklama</h4><p>${esc(q.e)}</p></div></section>`;
+      <div class="why"><h4>Açıklama</h4><p>${esc(q.e)}</p>${q.r && refLabel(q.r) ? `<p class="mute ref">${esc(refLabel(q.r))}</p>` : ""}</div></section>`;
     if (live && !ok) setTimeout(() => { const f = document.getElementById("fb"); if (f && f.getBoundingClientRect().top > innerHeight * 0.7) f.scrollIntoView({ behavior: "smooth", block: "start" }); }, 260);
   }
 
@@ -539,7 +555,9 @@
     const tRows = Object.entries(byT).sort((a, b) => a[1].r / a[1].n - b[1].r / b[1].n);
     const bad = items.filter(x => x.a !== x.q.a);
     const score = Math.round(right / items.length * 100);
-    if (ss.exam && !ss.saved) { S.exams.push([Date.now(), score, items.length, mins, ss.limit ? Math.round(ss.limit / MIN) : 0]); ss.saved = 1; save(); }
+    if (ss.pk && !ss.saved) (S.past[ss.pk] = S.past[ss.pk] || []).push([Date.now(), right, items.length]);
+    if (ss.exam && !ss.saved && !ss.pk) S.exams.push([Date.now(), score, items.length, mins, ss.limit ? Math.round(ss.limit / MIN) : 0]);
+    if (!ss.saved) { ss.saved = 1; save(); }
     const verdict = ss.exam ? `<p class="verdict-big">${score >= 70 ? "Geçtin." : "Baraj 70, " + (70 - score) + " puan eksik."}</p>` : "";
     const line = right === items.length ? "Hepsi doğru." : wrong + blank === 1 ? "Tek bir hata var." : `${wrong} yanlış${blank ? `, ${blank} boş` : ""}. Yanlışlar aşağıda, açıklamalarıyla.`;
 
@@ -1194,6 +1212,43 @@
     });
   }
 
+  // ---------- Çıkmış sınavlar ----------
+  function pastList(back) {
+    if (!back) goScreen("past"); cur = "past";
+    const groups = [...new Set(EXAMS.map(e => e.g))];
+    const last = k => { const h = S.past[k]; return h && h.length ? h[h.length - 1] : null; };
+    const row = e => {
+      const n = ALL.filter(q => q.s === e.k).length, l = last(e.k);
+      const info = l ? `Son: ${l[1]} / ${l[2]} doğru · ${new Date(l[0]).toLocaleDateString("tr-TR", { day: "numeric", month: "short" })}` : (e.sub || "Henüz çözülmedi");
+      return `<button class="row" data-k="${e.k}"><div class="t"><b>${esc(e.name)}</b><small>${esc(info)}</small></div><span class="n">${n}</span>${ICON.arr}</button>`;
+    };
+    show(`
+      <div class="bar"><button class="icon-btn" data-a="x" aria-label="Geri">${ICON.left}</button><div class="grow brand" style="text-align:center">Çıkmış sınavlar</div><span style="width:40px"></span></div>
+      <p class="mute" style="font-size:14px;margin:6px 0 4px">MKS kitapçıkları resmi soru sırası ve cevap anahtarıyla. AÖF soruları yalnızca bu bölümde çıkar, diğer testlere karışmaz.</p>
+      ${groups.map(g => `<section class="sec"><h2><span>${esc(g)}</span><span>${EXAMS.filter(e => e.g === g).length} sınav</span></h2>${EXAMS.filter(e => e.g === g).map(row).join("")}</section>`).join("")}`, back);
+    app.querySelector('[data-a="x"]').onclick = () => history.back();
+    app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => pastSheet(b.dataset.k));
+  }
+  function pastSheet(k) {
+    const e = EXN[k], list = examQs(k), real = REAL.has(k), title = (real ? "" : "AÖF ") + e.name;
+    const hist = (S.past[k] || []).slice(-3).reverse(), wrongs = list.filter(isWrong);
+    const el = sheet(`<h3>${esc(title)}</h3>
+      <p>${list.length} soru, kitapçıktaki sırayla.${real ? " Gerçek sınavda baraj 70 puan." : ""}</p>
+      ${hist.length ? `<p class="mute" style="font-size:13px;margin-top:6px">${hist.map(h => `${new Date(h[0]).toLocaleDateString("tr-TR", { day: "numeric", month: "short" })}: ${h[1]} / ${h[2]}`).join(" · ")}</p>` : ""}
+      <div class="acts wrap">
+        <button class="btn ghost" data-m="learn">Öğrenme modu</button>
+        <button class="btn" data-m="exam">Sınav gibi çöz</button>
+        ${wrongs.length ? `<button class="btn ghost" data-m="wrong">Yanlışlarım (${wrongs.length})</button>` : ""}
+      </div>
+      <p class="mute" style="font-size:13px;margin-top:10px">Öğrenme modunda her sorudan sonra cevap ve açıklama gelir. Sınav modunda ${real ? "120 dakika süre işler, " : ""}sonuçlar sonda görünür.</p>`);
+    el.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
+      const m = b.dataset.m; closeSheet();
+      if (m === "learn") start(title, list, false, 0, k);
+      else if (m === "exam") start(title, list, true, real ? 120 * MIN : 0, k);
+      else start(title + " · yanlışlar", wrongs);
+    });
+  }
+
   // ---------- İstatistik ----------
   function statsView(back) {
     if (!back) goScreen("stats"); cur = "stats";
@@ -1277,7 +1332,7 @@
         el.querySelector('[data-a="no"]').onclick = () => closeSheet();
         el.querySelector('[data-a="yes"]').onclick = () => {
           Object.keys(S).forEach(k => delete S[k]); Object.assign(S, D);
-          S.p = S.p || {}; S.k = S.k || {}; S.flags = S.flags || []; S.days = S.days || {}; S.dl = S.dl || {}; S.mix = S.mix || []; S.exams = S.exams || [];
+          S.p = S.p || {}; S.k = S.k || {}; S.flags = S.flags || []; S.days = S.days || {}; S.dl = S.dl || {}; S.mix = S.mix || []; S.exams = S.exams || []; S.past = S.past || {};
           S.set = Object.assign({ theme: "auto", n: 20 }, S.set || {});
           save(); applyTheme(); closeSheet(); if (history.state && history.state.s === "sheet") history.back(); home(); toast("Yedek yüklendi");
         };

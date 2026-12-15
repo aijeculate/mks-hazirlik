@@ -1,0 +1,100 @@
+1|flo||Van Kedisi, İnci Kefali ve Toros Kurbağası Türkiye'ye özgü (endemik) türlerdir; Sivas Kangalı da yerli köpek ırkıdır. Sınav Sivrihisar Gelinciği'ni endemik türler dışında saymıştır.
+2|ark||Nevali Çori (Şanlıurfa Hilvan) Çanak Çömleksiz Neolitik bir yerleşimdir; Atatürk Barajı suları altında kalmıştır. Buluntuları Şanlıurfa Arkeoloji Müzesi'ndedir.
+3|san|muz|Aya İrini, I. Konstantin döneminde yapılmış, Topkapı Sarayı'nın birinci avlusundaki Bizans kilisesidir. 1846'da Fethi Ahmed Paşa burada eski silah ve eserleri sergileyerek ilk müze çalışmalarını başlattı (Mecma-i Esliha-i Atika).
+4|ilk||Bilinci kapalı, solunumu ve nabzı olan, başka sorunu olmayan yaralı koma pozisyonuna (yan yatış, derlenme pozisyonu) getirilir. Böylece dil geriye kaçmaz, kusmuk solunum yoluna kaçmaz.
+5|flo||İnci Kefali Van Gölü'nün sodalı suyuna uyum sağlamış endemik balıktır. Üreme döneminde göle dökülen tatlı su derelerine göç eder.
+6|ark||Kibyra (Burdur Gölhisar) odeonunun orkestrasında opus sectile tekniğiyle yapılmış yaklaşık 2.000 yıllık Medusa mozaiği bulunur. Opus sectile renkli mermer parçalarının kesilerek desen oluşturulmasıdır.
+7|ark|uyg|Kültepe (Kaniş-Neşa, Kayseri), Asur Ticaret Kolonileri Çağı'nın (MÖ 2000-1750) merkezidir. Burada bulunan tabletlerle Anadolu'da yazılı tarih başlar.
+8|ilt||Beden dili, jest, mimik, duruş ve mesafe sözsüz iletişim kapsamındadır. Sözlü iletişim konuşmayla yapılır.
+9|ark||Göbeklitepe kazılarını 1995'ten ölümüne (2014) kadar Alman arkeolog Klaus Schmidt yönetti. Mellaart ve Hodder Çatalhöyük'ü, Benndorf Efes'i, Schliemann Troya'yı kazmıştır.
+10|ark|uyg|Lelegler, Ege Göçleri'nden önce Batı Anadolu'da yaşayan yerli halklardandır (Karyalılarla ilişkilendirilir). Aiol, İon, Dor ve Akhalar Yunanistan'dan gelen göçmen topluluklardır.
+11|ost|yap|Fatih Sultan Mehmed, 29 Mayıs 1453'te şehre Topkapı'dan (Bizans'taki adıyla Romanos Kapısı) girmiştir. Topkapı Sarayı ise adını Sarayburnu'ndaki top kapısından alır, bu kapıyla karıştırılmamalıdır.
+12|cog||Step (bozkır) İç Anadolu ve Güneydoğu Anadolu'da yaygın doğal bitki örtüsüdür. Muson ormanı, tundra, yağmur ormanı ve savan Türkiye'de doğal olarak görülmez.
+13|tur||Pera Palas (İstanbul, 1892) Türkiye'de modern anlamdaki ilk oteldir; Orient Express yolcuları için yapılmıştır. Atatürk'ün kaldığı 101 numaralı oda müze olarak korunur.
+14|cog||Hamsilos Koyu (Sinop) Türkiye'nin tek fiyort benzeri koyudur. Gerçek fiyortlar buzul vadilerinin denizle dolmasıyla oluşur.
+15|ilk||Kırık şüphesinde ilk yapılacak şey, kırık bölgeyi bir üst ve bir alt eklemi de içine alacak biçimde tespit etmektir (sabitleme). Masaj ve hareket ettirme kırığı ağırlaştırır.
+16|ark||Taş Tepeler Projesi Şanlıurfa'daki Neolitik yerleşimleri kapsar: Göbeklitepe, Karahantepe, Sayburç, Sefertepe, Harbetsuvan gibi. Yumuktepe Mersin'de, Horoztepe Tokat'tadır.
+17|cog||Kozaklı Nevşehir'de, Oylat Bursa İnegöl'de, Kızılcahamam Ankara'dadır. Gönen Balıkesir'de, Balçova İzmir'dedir.
+18|ilt||Hall'ün mesafe sınıflamasında kişiye en yakın alan mahrem (samimi) mesafedir (0-45 cm). Sonra kişisel, sosyal ve genel (kamusal) mesafe gelir.
+19|tur||2025'te Türkiye'ye en çok ziyaretçi gönderen ilk üç ülke sırasıyla Rusya Federasyonu, Almanya ve Birleşik Krallık'tır.
+20|ark||Sitadel kale içi yönetim merkezidir (1-b). Stel yazıtlı dikili taştır (2-d). Höyük üst üste kurulan yerleşimlerin oluşturduğu tepedir (3-a). Fibula çengelli iğnedir (4-c).
+21|ark||Yarımburgaz Mağarası İstanbul Küçükçekmece'dedir; Pleistosen tabakalarında taş aletler ve hayvan kemikleri bulunan, iki girişli Alt Paleolitik mağaradır. Damlataş Alanya'da, Dim Alanya'da, İnsuyu Burdur'dadır.
+22|ilt||Dürüstlük ilkesi rehberin gerçek dışı bilgi vermemesini gerektirir. Politik yorum, tur programını kısaltma ve bahşiş isteme etik dışı davranışlardır.
+23|ryb|snt|Thermopolium, Roma kentlerinde sıcak yiyecek satan, tezgâhında gömülü kaplar bulunan dükkândır; günümüz fast food büfelerinin öncüsü sayılır. Macellum et-balık pazarıdır.
+24|mit||Erlik Han, Türk mitolojisinde yeraltı dünyasının ve kötülüğün hâkimidir. Bay Ülgen göğün ve iyiliğin tanrısıdır; Çalab Tanrı'yı karşılayan bir addır.
+25|ost|yap|Beylerbeyi Sarayı'nın ilki II. Mahmud döneminde ahşap olarak yapıldı; bugünkü yapıyı Sultan Abdülaziz 1861-1865'te yaptırdı. Mermer, Sarı ve Ahır köşkleri vardır ve yazlık saray olarak kullanılmıştır.
+26|ost||Yavuz Sultan Selim şehzadeliğinde Trabzon sancakbeyi olarak bulundu. 1512-1520 arasındaki sekiz yıllık saltanatında Çaldıran ve Mısır seferleriyle devleti büyüttüğü için "sekiz yıla seksen yıllık iş sığdırdı" denir. Not: Kars ve Erzurum kesin olarak daha sonra alınmıştır; soru yaygın deyimi ölçmektedir.
+27|ark|uyg|Elektrum, altın ve gümüşün doğal alaşımıdır. Lidyalılar ilk sikkeleri Paktolos (Sart Çayı) kumlarından elde edilen elektrumdan basmıştır.
+28|hb|une|İpek böcekleri yalnızca dut yaprağıyla beslenir; bu yüzden geleneksel ipek üretimi dut ağacına bağlıdır. "İpek böcekçiliği ve dokuma için geleneksel ipek üretimi" 2022'de çok uluslu olarak listeye girdi.
+29|ark|ese|Nereidler Anıtı'nı Charles Fellows 1840'larda Ksanthos'tan İngiltere'ye götürdü; British Museum'da sergilenir. Payava Lahdi de oradadır.
+30|ark||Alacahöyük, 1935'te Atatürk'ün emriyle Remzi Oğuz Arık ve Hamit Zübeyr Koşay tarafından başlatılan ilk milli (Türk arkeologlarca yapılan) kazıdır.
+31|tur||Destinasyona duygusal bağlılık (yer bağlılığı), turistin aynı yeri tekrar ziyaret etme ve başkalarına önerme niyetini güçlendirir.
+32|din|kro|Milano Fermanı (313), Constantinus ve Licinius tarafından ilan edildi; Hristiyanlık dahil tüm dinlere serbestlik getirdi. Hristiyanlık 380'de I. Theodosius'la resmi din oldu.
+33|ilt||El ve kol hareketleri jesttir. Mimik yüz ifadeleridir; mesafe ve kıyafet sözsüz iletişimin diğer ögeleridir.
+34|ost|ese|Ayasofya mihrabının iki yanındaki büyük bronz şamdanlar, Kanuni Sultan Süleyman'ın 1526 Mohaç zaferinden sonra Budin'deki (Buda) katedralden getirilmiştir.
+35|tt|yap|Kayseri'deki Gevher Nesibe Tıp Medresesi ve Darüşşifası'nı I. Gıyaseddin Keyhüsrev, kız kardeşi Gevher Nesibe Sultan adına 1206'da yaptırdı. Anadolu'nun ilk tıp okulu ve hastanesidir; bugün Selçuklu Uygarlığı Müzesi'dir.
+36|ark|uyg|Gordion (Ankara Polatlı, Yassıhüyük) Frig Krallığı'nın başkentidir; 2023'te UNESCO listesine girdi. Pessinus Kybele'nin kutsal kentidir, Sardes Lidya'nın başkentidir.
+37|din||Kuran'da Tin Suresi'nde Mekke için "el-beledü'l-emîn" (güvenli belde) ifadesi geçer.
+38|tur||Turizm İşletme Belgesi 2634 sayılı Turizmi Teşvik Kanunu'na göre Kültür ve Turizm Bakanlığı tarafından verilir. Belediyeler ise basit konaklama tesislerine belediye belgesi verir.
+39|ryb|snt|Prytaneion (pritaneum) kentin kutsal ocağının bulunduğu, elçi ve onurlu konukların ağırlandığı yönetim yapısıdır. Bouleuterion meclis binası, nymphaeum anıtsal çeşmedir.
+40|tur||Konaklama, yiyecek-içecek, seyahat ve rekreasyon işletmeleri turizmde doğrudan faaliyet gösterir. Tarım işletmeleri turizme dolaylı olarak hizmet eder.
+41|ark|uyg|Urartu Krallığı'nı MÖ 9. yüzyılda I. Sarduri kurdu; başkenti Tuşpa'dır (Van Kalesi).
+42|tt||Uygur Kağanı Bögü Kağan 762'de Maniheizmi devlet dini olarak kabul etti. Bu, Türklerin yerleşik hayata geçişini etkiledi.
+43|hb||"İlim ilim bilmektir, ilim kendin bilmektir" ve "Gelin tanış olalım... Sevelim sevilelim" dizeleri Yunus Emre'ye aittir. 2021, UNESCO tarafından Yunus Emre ve Türkçe Yılı ilan edildi.
+44|ark|ese|Kanatlı Denizatı Broşu, Karun Hazinesi'nin parçasıdır; 2006'da Uşak Müzesi'nden çalınıp yurt dışına kaçırıldı, 2013'te Almanya'dan iade edildi ve Uşak Müzesi'nde sergilenir.
+45|ryb||Marcus Aurelius (161-180) Stoacı filozof imparatordur; "Kendime Düşünceler" (Meditasyonlar) adlı eseri vardır. Onun ölümüyle Pax Romana sona erer.
+46|hb|une|UNESCO Yaratıcı Şehirler Ağı'nda gastronomi şehirleri Gaziantep (2015), Hatay (2017), Afyonkarahisar (2019) ve Kahramanmaraş'tır (2023). Bursa tasarım şehri, İzmir listede değildir.
+47|cog||Başkomutan Tarihi Milli Parkı, Kurtuluş Savaşı'ndaki Büyük Taarruz alanını korur; Afyonkarahisar, Kütahya ve Uşak illerindedir.
+48|ark|uyg|Eski Hitit Krallığı'nın kurucusu I. Hattuşili'dir (Labarna olarak da anılır); başkenti Kuşşara'dan Hattuşa'ya taşımıştır. I. Murşili Babil'i yıkmış, Telipinu veraset fermanını çıkarmıştır.
+49|mit||Apollon'a adanmış kehanet merkezleri Klaros (İzmir Menderes) ve Didyma'dır (Aydın Didim). Pessinus Kybele'nin, Efes Artemis'in kutsal kentidir.
+50|hb||Anzer Balı, Rize İkizdere'deki Anzer Yaylası'nın endemik çiçeklerinden üretilen coğrafi işaretli baldır.
+51|mit||Kubaba, Geç Hitit kenti Karkamış'ın (Kargamış) kraliçe ve ana tanrıçasıdır. Frig Kybele'si ile ilişkilendirilir. Haldi ve Şivini Urartu, Hepat Hitit-Hurri tanrıçasıdır.
+52|ilk||Solunum sistemi burun, yutak, gırtlak, soluk borusu, bronşlar ve akciğerlerden oluşur. Omurilik sinir sistemine, kan dolaşım sistemine aittir.
+53|hb||Köroğlu (asıl adı Ruşen Ali) 16. yüzyılda yaşamış Bolu kökenli halk ozanıdır; "Tüfek icat oldu mertlik bozuldu" dizesi ona aittir. Köroğlu Destanı Türk dünyasında yaygındır.
+54|tur||Sosyal taşıma kapasitesi, yerel halkın tolere edebileceği turist yoğunluğudur; bu eşik aşılınca yerel halkta rahatsızlık başlar.
+55|hb|une|Ebru, kitreyle yoğunlaştırılmış suya boyaların serpilip desenin kâğıda aktarılmasıyla yapılır. 2014'te UNESCO Somut Olmayan Kültürel Miras listesine girdi.
+56|din||Yahuda (Judas İskariyot) İsa'yı 30 gümüş karşılığında ele veren havaridir. Kapadokya kiliselerindeki "İhanet" sahnelerinde betimlenir.
+57|ark|muz|Bazalt Kral Şuppiluliuma Heykeli Hatay Tell Tayinat'ta bulunmuştur ve Hatay Arkeoloji Müzesi'ndedir. Etkileyici kakma gözleriyle bilinir.
+58|tur||Sürdürülebilir turizm, ziyaretçilerin, sektörün, çevrenin ve ev sahibi toplulukların ihtiyaçlarını karşılayan, bugünkü ve gelecekteki ekonomik, sosyal ve çevresel etkileri tam olarak dikkate alan turizmdir (UNWTO tanımı).
+59|ark||Asklepionlar sağlık tanrısı Asklepios'un tedavi merkezleridir. Bergama, Kos ve Allianoi'deki Asklepionlar tanınmıştır.
+60|tt|sav|Dandanakan Savaşı (1040) Selçuklular ile Gazneliler arasında yapıldı; Büyük Selçuklu Devleti bu zaferle kuruldu.
+61|ark|une|Divriği (1985), Hattuşa (1986) ve Gordion (2023) UNESCO Dünya Mirası Listesi'ndedir. Knidos ve Kremna listede değildir.
+62|tur||Çarpan etkisi, turist harcamasının ekonomide zincirleme biçimde yeni gelir ve harcama yaratmasıdır.
+63|tt||II. Göktürk (Kutluk) Kağanlığı'nı 682'de İlteriş Kutluk Kağan kurdu. I. Göktürk Kağanlığı'nın kurucusu Bumin Kağan'dır (552).
+64|ilk||Yaz sıcağında açık havada yürüyüşlü turlarda en sık görülen risk sıvı kaybına bağlı dehidrasyondur. Rehber grubu sık sık su içmeye ve gölgede dinlenmeye yönlendirmelidir.
+65|ryb||Amorium Afyonkarahisar Emirdağ'dadır; Bizans'ın Anatolikon Theması'nın başkenti ve önemli askeri üssüdür.
+66|tur||Vize uygulamaları, siyasi istikrar ve uluslararası ilişkiler turizm talebini etkileyen politik faktörlerdir. İklim doğal, kültürel değerler sosyokültürel faktördür.
+67|mit||Azra Erhat Mitoloji Sözlüğü'nü yazmış; İlyada ve Odysseia'yı (A. Kadir ile) ve Hesiodos'un eserlerini Türkçeye çevirmiştir. Mavi Yolculuk'un öncülerindendir.
+68|hb|une|UNESCO, Mevlana'nın 800. doğum yıldönümü nedeniyle 2007'yi Mevlana Yılı ilan etti. Mevlevi Sema Töreni 2008'de Somut Olmayan Kültürel Miras listesine girdi.
+69|ilt||Empatik yaklaşım turistin kendini anlaşılmış hissetmesini sağlar; bu güven ve memnuniyeti artırır.
+70|hb||Ateşten Gömlek Halide Edib Adıvar'ındır. Beş Şehir Ahmet Hamdi Tanpınar'ın, İnce Memed Yaşar Kemal'in, Saatleri Ayarlama Enstitüsü Tanpınar'ın, Yaban Yakup Kadri'nin eseridir.
+71|tur||Turistik ürün soyuttur ve satın almadan önce tam deneyimlenemez; üretim ve tüketim aynı anda gerçekleşir ve emek yoğundur. Stoklanamaz ve talebi esnektir.
+72|tt||Anadolu Selçuklu Devleti'nin kurucusu Kutalmışoğlu Süleyman Şah'tır (1075, başkent İznik).
+73|tur||Paket tur sözleşmeleri 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Paket Tur Sözleşmeleri Yönetmeliği ile düzenlenir.
+74|san|snt|"Öpücük" (Der Kuss, 1907-1908) Avusturyalı ressam Gustav Klimt'in eseridir ve Viyana'daki Belvedere Sarayı'nda sergilenir.
+75|tt||Orhun Yazıtları Moğolistan'daki Orhun Vadisi'ndedir.
+76|ilk||Hava yolunun tam tıkanmasında bilinci açık yetişkine Heimlich manevrası (karına bası) uygulanır.
+77|ryb|snt|Sultanahmet'teki Dikilitaş (Thutmosis III obeliski) Mısır'dan getirildi ve 390'da I. Theodosius tarafından Hipodrom'a dikildi.
+78|ark|muz|Büyük Artemis heykeli Efes'te bulunmuştur ve Selçuk'taki Efes Müzesi'nde sergilenir. Göğsündeki yumrular bereketle yorumlanır, başında üç katlı polos vardır.
+79|ost||Kayaköy (Fethiye) Rum köyüdür; 1923 nüfus mübadelesiyle boşalmış taş evlerden oluşur. Sivrihisar, Beypazarı, Cumalıkızık ve Odunpazarı Osmanlı sivil mimarisiyle bilinir.
+80|ilt||İletişim sürecinde mesajın alınmasını bozan her etken gürültüdür. Yüksek sesli müzik fiziksel gürültüdür.
+81|flo||Türkiye üç fitocoğrafik bölgenin kesişimindedir: Avrupa-Sibirya, Akdeniz ve İran-Turan. Resmi cevap İran-Turan'dır; ancak "Euro-Sibirya Bölgesi" de Türkiye'nin fitocoğrafik bölgesidir, bu nedenle soru tartışmalıdır.
+82|tt|yap|Yakutiye Medresesi Erzurum'dadır; İlhanlı döneminde 1310'da yapılmıştır. Cacabey Kırşehir'de, Sahabiye Kayseri'de, Gök Medrese Sivas'tadır; Kapı Ağası Medresesi Amasya'dadır.
+83|cog||Kızılırmak Sivas'tan doğar, Bafra'da Karadeniz'e dökülür; tamamı Türkiye'de akan en uzun akarsudur.
+84|tur||Kültürel metalaşma, kültürel değerlerin (ritüel, dans, el sanatı) turist için satılan ticari ürüne dönüşmesidir.
+85|ryb||Yamaç Evler Efes'tedir; Roma dönemi zengin konutlarıdır ve fresk ve mozaikleriyle bilinir.
+86|ark|uyg|Ksanthos (Xanthos, Antalya Kaş) Likya'nın başkentidir; Letoon ile birlikte UNESCO listesindedir. Sagalassos Pisidya, Aphrodisias Karya, Knidos Karya kentidir.
+87|cog|muz|Şehit Cuma Dağ Tabiat Tarihi Müzesi Ankara'da Maden Tetkik ve Arama (MTA) Genel Müdürlüğü bünyesindedir.
+88|cog||Ağrı Dağı (5.137 m) Türkiye'nin en yüksek dağıdır; volkaniktir ve Büyük Ağrı ile Küçük Ağrı adlı iki zirvesi vardır.
+89|ark||Potern surların altından geçen gizli tünel geçittir; düşmana baskın için kullanılır. Hattuşa'daki Yerkapı poterni en bilinen örnektir.
+90|tt|yap|Alemşah Kümbeti Sivrihisar'da, Döner Kümbet Kayseri'de, Üç Kümbetler Erzurum'dadır. Alaaddin Bey Kümbeti Niğde'de, Sırçalı Kümbet Kırşehir'dedir.
+91|ark|uyg|Tuşpa Urartu'nun, Hattuşa Hitit'in, Gordion Frig'in başkentidir. Sardes Lidya'nın başkentidir; Aigai ise Aiolis kentidir.
+92|ark|kro|Cilalı Taş Çağı Neolitik Çağ'dır. Yontma Taş Paleolitik, Orta Taş Mezolitik, Bakır-Taş Kalkolitik Çağ'dır.
+93|san|snt|Akantus yapraklı başlık Korint düzeninin ayırt edici unsurudur. Dor başlığı yalın, İyon başlığı volütlüdür.
+94|din||Papa XIV. Leo, Kasım 2025'te İznik Konsili'nin 1700. yılı nedeniyle İznik'i ziyaret etti.
+95|tt||Kutadgu Bilig'i Yusuf Has Hacib 1069-1070'te yazmıştır.
+96|ryb||Miletli Thales Miletos (İyonya) Okulu'nun kurucusudur; suyu ilk madde kabul etmiş ve MÖ 585 güneş tutulmasını önceden bildirmiştir.
+97|san|snt|Praxiteles MÖ 4. yüzyıl heykeltıraşıdır; Hermes ve Bebek Dionysos ile Knidos Aphroditesi en ünlü eserleridir. Phidias Parthenon'un, Lysippos Büyük İskender'in heykeltıraşıdır.
+98|hb|une|Nevruz yeni gün demektir, baharın ve doğanın uyanışını simgeler. 2009'da çok uluslu olarak UNESCO listesine girdi; ilk kar yağışıyla ilgisi yoktur.
+99|ilt||Soruyu tekrarlayarak yanıtlamaya başlamak yansıtma tekniğidir; turiste anlaşıldığını gösterir ve herkesin soruyu duymasını sağlar.
+100|san|muz|İstanbul Arkeoloji Müzeleri Müze-i Hümayun'un devamıdır; Osman Hamdi Bey müdürlük yapmıştır. Sayda (Sidon) kral nekropolünden İskender Lahdi ve Ağlayan Kadınlar Lahdi buradadır.

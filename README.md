@@ -1,6 +1,6 @@
 # MKS Hazırlık
 
-Turist Rehberliği Mesleğe Kabul Sınavı (MKS) için açıklamalı soru bankası. **1017 soru**, her yanlış şık için “neden değil” notu ve her soru için açıklama.
+Turist Rehberliği Mesleğe Kabul Sınavı (MKS) için açıklamalı soru bankası. **1.451 soru**: Mart ve Ağustos 2026 MKS kitapçıklarının 200 gerçek sorusu (resmi cevap anahtarıyla), bunlara dayanarak yazılmış çalışma soruları ve ayrı bir bölümde 219 AÖF sorusu. Her soru için açıklama var.
 
 ## İçerik
 
@@ -34,7 +34,9 @@ Turist Rehberliği Mesleğe Kabul Sınavı (MKS) için açıklamalı soru bankas
 
 - **Eksiklerim** — Doğruluğu düşük konulardan ve yanlışlarından karma oturum.
 - **Günün tekrarı** — Aralıklı tekrar: yanlışlar 10 dk sonra, doğrular 1, 3, 7, 16, 35 gün arayla geri gelir.
-- **Yanlışlarım**, **İşaretlediklerim**, **Çıkmış sorular**, **Karışık test**
+- **Çıkmış sınavlar**: Mart 2026 (D kitapçığı) ve Ağustos 2026 (A kitapçığı) kitapçıktaki sırayla, öğrenme modunda ya da 120 dakikalık sınav modunda. AÖF Sanat Tarihi (7 sınav) ve Turizm Coğrafyası (8 ünite) aynı ekranda; AÖF soruları diğer testlere karışmaz.
+- Çalışma sorularının açıklamasında dayandığı gerçek soru yazar (ör. “Mart 2026 46. soruya dayanır”). Sınav provası ders dağılımını 200 gerçek sorudan alır.
+- **Yanlışlarım**, **İşaretlediklerim**, **Karışık test**
 - **Sınav provası** — 100 soru, ders dağılımı Ağustos 2026 sınavından; 90/120/150 dk ya da süresiz; süre bitince kapanır; 70 puan barajı (6326 sayılı Kanun yönetmeliği, md. 22/7).
 
 İlerleme cihazda (`localStorage`) tutulur. Android geri tuşu desteklenir: testten çıkarken onay ister, kaldığın yerden devam edersin.

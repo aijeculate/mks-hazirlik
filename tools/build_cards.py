@@ -16,7 +16,8 @@ for deck, front, back, detail in facts:
 skip = re.compile(r"değil|yanlış|doğru|hangisi|sırala|olmayan|olmadığı|bulunmadığı|girmediği|aşağıdaki|hangileri|eşleştirme", re.I)
 nq = 0
 for r in Q:
-    qid, t, src, f, q, o, a, n, e = r
+    qid, t, src, f, q, o, a, n, e = r[:9]
+    if re.match(r"^(S\d|TC)", src): continue  # AÖF soruları kart olmaz
     ans = o[a]
     if skip.search(q) or len(ans) > 60 or len(q) > 200: continue
     out.append(["q%d" % qid, f or "diger", q, ans, e]); nq += 1

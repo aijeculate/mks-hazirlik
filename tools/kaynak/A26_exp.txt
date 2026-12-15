@@ -1,0 +1,100 @@
+1|tur||Pansiyon türleri konaklamayla birlikte sunulan yemek kapsamını anlatır: oda kahvaltı, yarım pansiyon, tam pansiyon, her şey dâhil. Oda servisi bir pansiyon türü değil, odaya yapılan yiyecek-içecek hizmetidir.
+2|tur||6326 sayılı Turist Rehberliği Meslek Kanunu md. 2'ye göre mesleğe kabul edilerek turist rehberliği hizmeti sunma hak ve yetkisine sahip gerçek kişi "turist rehberi"dir. Kanunda profesyonel tur uzmanı gibi bir unvan yoktur.
+3|tur||6831 sayılı Kanun orman alanlarını düzenler; turizmle doğrudan ilgili değildir. 2634 (Turizmi Teşvik), 4848 (Bakanlık teşkilatı), 6326 (rehberlik) ve 1618 (seyahat acentaları ve TÜRSAB) turizm mevzuatının temel kanunlarıdır.
+4|tur||Sürdürülebilir turizm yavaş, kontrollü ve uzun vadeli planlanır; yerel ölçekte planlama yapılır, yerel halk istihdam edilir ve sosyal çevreye duyarlıdır. Diğer şıklar kitle turizminin (sürdürülemez turizmin) özellikleridir.
+5|tur|une|UNESCO Yaratıcı Şehirler Ağı'nda Türkiye'yi müzik temasıyla Kırşehir (2017, Abdal müziği) ve Şanlıurfa (2023) temsil eder. Bursa tasarım-zanaat, Kahramanmaraş ve Afyonkarahisar gastronomi şehridir.
+6|cog||Göynük (Bolu) Cittaslow (sakin şehir) ağındadır. Türkiye'deki ilk sakin şehir Seferihisar'dır (2009); Göynük, Taraklı, Gökçeada, Halfeti, Yenipazar gibi ilçeler de ağa katılmıştır.
+7|san|muz|Sikke elle taşınabilen kültür varlığıdır. Nekropol (mezarlık), arena, hipodrom ve akropol yerinden oynatılamayan taşınmaz kültürel mirastır.
+8|tur||UN Tourism (Dünya Turizm Örgütü) verilerine göre Türkiye 2025'te en çok turist ağırlayan ülkeler arasında 4. sıradadır; ilk üç Fransa, İspanya ve ABD'dir.
+9|ark||Antik Dünyanın yedi harikasından ikisi Türkiye'dedir: Halikarnas Mozolesi (Bodrum) ve Efes Artemis Tapınağı (Selçuk). İskenderiye Feneri Mısır'da, Zeus Heykeli Olympia'da, Rodos Heykeli Rodos'ta, Asma Bahçeler Babil'dedir.
+10|cog||Mavi bayraklı plajlar kıyı illerindedir; Balıkesir (Ayvalık, Burhaniye, Edremit kıyıları) mavi bayraklı plajlara sahiptir. Isparta denize kıyısı olmayan bir ildir; Doğu Karadeniz'in Rize ve Artvin kıyılarında mavi bayraklı plaj yoktur.
+11|cog||Yedigöller Milli Parkı ve Abant Gölü Milli Parkı (2022'de milli park ilan edildi) Bolu'dadır. Köprülü Kanyon Antalya, Sultan Sazlığı Kayseri, Gala Gölü Edirne'dedir.
+12|tur||Doxey'in Rahatsızlık İndeksi'nin (Irridex) aşamaları sırasıyla coşku (öfori), ilgisizlik (apati), rahatsızlık (sıkıntı) ve düşmanlıktır (antagonizm). Turistlerin heves ve heyecanla karşılandığı ilk aşama coşkudur.
+13|tur||Turist harcamasının ekonomide zincirleme biçimde gelir ve üretim yaratmasına çarpan etkisi denir. Sızıntı, turizm gelirinin ithalat gibi yollarla ülke dışına çıkmasıdır.
+14|tur||Türkiye Turing ve Otomobil Kurumu (TTOK), 1923'te Türkiye Seyyahin Cemiyeti adıyla kuruldu; ilk tercüman rehberlik sınavlarını yaptı ve ilk turizm broşürlerini bastırdı.
+15|tur||Psikolojik (algısal) taşıma kapasitesi, turistlerin kalabalık ve olumsuz tutum algısıyla deneyimden zevk almamaya başladığı eşiktir. Fiziksel, ekolojik, ekonomik ve sosyal taşıma kapasitesi diğer türlerdir.
+16|cog||Hasankeyf (Batman) Dicle Nehri kıyısında kurulmuştur. Ilısu Barajı suları altında kalmadan önce Artuklu köprüsü, Zeynel Bey Türbesi gibi yapılar yeni alana taşınmıştır.
+17|cog|une|Türkiye'nin UNESCO Dünya Mirası Listesi'ndeki iki karma (hem doğal hem kültürel) alanı Göreme Millî Parkı ve Kapadokya (1985) ile Hierapolis-Pamukkale'dir (1988).
+18|cog||Kızılırmak (yaklaşık 1.355 km) Sivas'taki Kızıldağ'dan doğup Bafra'da Karadeniz'e dökülür; tamamı Türkiye'de akan en uzun akarsudur. Fırat ve Dicle ülke dışına çıkar.
+19|ark|uyg|Hattuşa'yı Urartular değil Hititler başkent yapmıştır; adı Hattilerden gelir ("Hatti ülkesi"). Kalıntıları 1834'te Charles Texier keşfetti, alan 1986'da UNESCO listesine girdi ve Çorum Boğazkale'dedir.
+20|ark||Troya Ege Denizi'nden Çanakkale Boğazı'na girişi denetleyen konumu sayesinde ticaret ve savaşların merkezinde olmuştur. Mezopotamya, Karadeniz kolonileri ve maden yatakları onunla ilgili değildir.
+21|cog||Fırtına Deresi (Rize, Çamlıhemşin) rafting, doğa yürüyüşü ve tarihî taş kemer köprüleriyle bilinir ve Karadeniz'e dökülür. Eşen Çayı Akdeniz'e, Bakırçay Ege'ye dökülür.
+22|ark||Klaros (Apollon kehanet merkezi) İzmir Menderes'tedir. Ani Kars, Zeugma Gaziantep, Pisidia Antiokheia Isparta (Yalvaç), Phaselis Antalya'dadır.
+23|hb||Kalın, Türk kültüründe evlenecek erkeğin kız tarafına verdiği mal, hayvan ya da paradır; başlık parasının eski adıdır. Bodun halk, urug soy, oğuş aile, yabgu bir unvandır.
+24|tt||Kutadgu Bilig'i Yusuf Has Hacib 1069-1070'te Karahanlı hükümdarı Tavgaç Buğra Han'a sunmuştur. İslamiyet'in kabulünden sonra yazılan ilk Türk siyasetnamesidir.
+25|tt||Orhun Yazıtları Göktürk dönemine aittir (8. yüzyıl) ve İslamiyet'ten önce yazılmıştır; İslamiyet'in kabulünü anlatmaz. Moğolistan'dadır; Kül Tigin, Bilge Kağan ve Tonyukuk adına dikilmiştir.
+26|tt||Altın Elbiseli Adam, Kazakistan Almatı yakınındaki Esik (İssık) Kurganı'nda bulunmuştur. Mezarda 26 runik işaretli gümüş bir tas da çıkmıştır.
+27|tt||Mete Han MÖ 209'da babası Teoman'ı devirerek tahta geçti; Asya Hun Devleti'ni ilk büyük teşkilatlı devlete dönüştürdü ve onlu sistemle ordu kurdu.
+28|tt||Danişmendliler 1071 sonrası Sivas, Tokat ve Niksar merkezli olarak Anadolu'da kurulan beyliklerdendir. Karahanlılar, Harzemşahlar, Karluklar ve Gazneliler Orta Asya, İran ve Afganistan'da kurulmuştur.
+29|tt||Ramayana bir Hint destanıdır. Ergenekon ve Bozkurt (Göktürk), Manas (Kırgız) ve Oğuz Kağan destanları Türk destanlarıdır.
+30|ost|yap|Bâb-ı Hümâyûn'un karşısındaki rokoko üsluplu meydan çeşmesi III. Ahmed Çeşmesi'dir (1728). Lale Devri'nin en güzel çeşmesi sayılır.
+31|ost||Divan-ı Hümayun, padişah ya da sadrazam başkanlığında devlet işlerinin görüşüldüğü en yüksek kuruldur. Topkapı Sarayı'ndaki Kubbealtı'nda toplanırdı.
+32|ost|muz|Türk ve İslam Eserleri Müzesi, Sultanahmet'te Sadrazam (Pargalı) İbrahim Paşa'nın sarayında bulunur. Yapı 16. yüzyıl Osmanlı sivil mimarisinin günümüze ulaşmış nadir örneğidir.
+33|ark||Taş Tepeler Projesi kapsamındaki Sayburç (Şanlıurfa) kazısında ağzı dikili gibi görünen, gözleri kabuk dolgulu ve kaburgaları belirgin insan heykeli bulunmuştur. Yumuktepe Mersin'de, Çayönü Diyarbakır'dadır.
+34|ark|muz|İnandık Vazosu, Çankırı'daki Hitit kült merkezi Hanhana'da bulunmuştur. Üzerinde dinsel tören, müzik, dans ve kutsal evlilik sahneleri vardır; Anadolu Medeniyetleri Müzesi'ndedir.
+35|mit||Sfenks insan başlı, aslan gövdeli, kanatlı ya da kanatsız koruyucu varlıktır; Alacahöyük'teki Sfenksli Kapı bunun Anadolu'daki örneğidir. Minotor boğa başlı, Medusa yılan saçlı, Şahmeran yarı insan yarı yılandır.
+36|mit||Umay Ana, Türk mitolojisinde doğumu, çocukları, anneleri ve aileyi koruyan iyiliksever ruhtur. Al Karısı loğusa ve bebeklere zarar veren kötü ruhtur.
+37|ark|uyg|Xanthos Likya'nın, Mylasa (Milas) Karya'nın, Gordion Frig'in kentidir. Labranda Karya'nın Zeus kutsal alanıdır (Urartu değil); Didyma İyonya'daki Apollon kehanet merkezidir (Asur değil).
+38|mit||Dionysos (Roma'da Bacchus) Zeus ile Semele'nin oğludur; Zeus'un baldırından doğduğuna inanılır. Bağcılık, şarap, tiyatro ve şenliklerle ilişkilidir.
+39|ark||Halet Çambel, 1936 Berlin Olimpiyatları'na eskrimle katılan ilk Müslüman Türk kadın sporcudur. Karatepe-Aslantaş'ı kazdı ve açık hava müzesinin kurulmasını sağladı.
+40|mit||Aeneas, Troya'nın düşüşünden sonra kaçıp İtalya'ya ulaşan Troyalı kahramandır; Romalıların atası sayılır. Vergilius'un Aeneis destanının kahramanıdır.
+41|ryb|snt|Kline, Yunan ve Roma'da yatak ve ziyafet sedirdir; mezar kabartmalarındaki "ölü yemeği" sahnelerinde görülür. Portiko sütunlu giriş, peristil sütunlu avlu, palaestra güreş alanıdır.
+42|ryb|kro|Lex Gabinia (MÖ 67) ile Gnaeus Pompeius Magnus'a Akdeniz ve Kilikya korsanlarına karşı olağanüstü yetki verildi; korsanları birkaç ayda temizledi.
+43|ryb||Herakleitos Efesli filozoftur; "her şey akar" (panta rhei) sözüyle değişimi ve ateşi varlığın ilkesi olarak savunmuştur. Thales suyu, Anaksimenes havayı ilke kabul etmiştir.
+44|ryb|kro|Pax Romana (Roma Barışı) Augustus ile başlar (MÖ 27) ve MS 180'de Marcus Aurelius'un ölümüyle biter. Dominatus Diocletianus'la başlayan mutlak monarşi dönemidir.
+45|ryb||Peplos, khiton ve himation Antik dönem giysileridir. Sebasteion (Afrodisias) imparator kültü yapısı, heroon kahraman anıt mezarıdır.
+46|ryb|snt|Çemberlitaş (Konstantin Sütunu) 330'da kentin başkent ilan edilmesi şerefine Konstantin Forumu'na dikildi. Dikilitaş I. Theodosius'un, Örme Dikilitaş VII. Konstantinos'un, Kıztaşı Markianos'undur.
+47|ryb|snt|Roma hamamı apodyterium (soyunma), frigidarium (soğukluk), tepidarium (ılıklık) ve caldarium (sıcaklık) bölümlerinden oluşur. Imperium Roma'da en yüksek yönetim yetkisidir.
+48|ryb|snt|Lausos Sarayı, Olympia Zeus'u, Knidos Aphroditesi ve Samos Hera'sı gibi heykel koleksiyonuyla bilinir. Koleksiyon 475'teki yangında büyük ölçüde yok olmuştur.
+49|ark||Aphrodisias (Aydın Karacasu) Roma döneminde heykeltıraşlık okuluna sahipti ve mermer heykelleriyle ünlendi. Ara Güler'in 1958'deki fotoğrafları kentin tanınmasında büyük rol oynadı.
+50|ost|yap|Yıldız Sarayı kompleksinde Çadır Köşkü, Malta Köşkü, Şale Köşkü ve Yıldız Sarayı Tiyatrosu bulunur. II. Abdülhamid döneminde yönetim merkeziydi.
+51|din|snt|Çarıklı, Elmalı ve Karanlık Kilise Göreme Açık Hava Müzesi'ndedir. Ağaçaltı Kilise Ihlara Vadisi'nde, Üzümlü Kilise Zelve'dedir.
+52|ark||Güneş kursları Alacahöyük Kral Mezarları'nda çıkan, bronz, geyik ve boğa figürlü Hatti dönemi tören sembolleridir. Kültür ve Turizm Bakanlığı logosu bir güneş kursundan alınmıştır.
+53|ost|une|Safranbolu Şehri 1994'te UNESCO Dünya Mirası Listesi'ne girdi. Osmanlı evleri, Cinci Hanı, Köprülü Mehmet Paşa Camii ve Yemeniciler Arastası ile bilinir.
+54|tt|une|Divriği Ulu Camii ve Darüşşifası Sivas'tadır; Mengücekli Ahmed Şah ve Turan Melek tarafından 1228-1229'da yaptırılmıştır. 1985'te Türkiye'den UNESCO listesine giren ilk alanlardandır.
+55|san||İştar Kapısı'nı Babil Kralı II. Nebukadnezar yaptırmıştır; mavi sırlı tuğlaları, boğa ve ejder kabartmaları vardır. Bugün Berlin Pergamon Müzesi'ndedir; bir aslan panosu İstanbul Arkeoloji Müzeleri'ndedir.
+56|hb||Bedri Rahmi Eyüboğlu, Mavi Yolculuk'un simgesi olan Taşyaka Koyu'ndaki balık resmiyle tanınır. "Karadut", "Sitem" ve "Çatalkaram" onun şiirleridir.
+57|tt|yap|Hunat Hatun Külliyesi ve Kümbeti Kayseri'dedir; I. Alaeddin Keykubad'ın eşi Mahperi Hunat Hatun yaptırmıştır. Döner Kümbet de Kayseri'dedir.
+58|din||Ayasofya'daki sekiz büyük hat levhasında Allah, Hz. Muhammed, dört halife (Ebu Bekir, Ömer, Osman, Ali) ve Hz. Hasan ile Hz. Hüseyin'in adları yazılıdır. Hz. Hamza'nın adı yoktur.
+59|ost|yap|Sultanahmet, Sabancı Merkez (Adana), Büyük Çamlıca ve Taşoluk Yeşil Camii (Arnavutköy) altı minarelidir. Süleymaniye Camii'nin dört minaresi vardır.
+60|ryb|snt|Ayasofya Güney Vestibül mozaiğinde Konstantin şehir maketini, Justinianos ise Ayasofya maketini Meryem ve Çocuk İsa'ya sunar. Mozaik 10. yüzyıla tarihlenir.
+61|din||Müjde (Annunciation) sahnesinde Cebrail (Gabriel), Meryem'e İsa'yı doğuracağını müjdeler. Kapadokya kaya kiliselerinde sık işlenen bir sahnedir.
+62|din||Schisma (Büyük Ayrılık) 1054'te Doğu (Ortodoks) ve Batı (Katolik) kiliselerinin ayrılmasıdır. Hristiyanlık 380'de I. Theodosius döneminde resmi din oldu.
+63|ost|yap|Bezm-i Alem Valide Sultan Camii (Dolmabahçe Camii) Beşiktaş'ta, Boğaz kıyısındadır. Nuruosmaniye Fatih'te, Pertevniyal Aksaray'dadır; Mihrimah Sultan camileri Üsküdar ve Edirnekapı'dadır.
+64|ilk||Rentek manevrası, kaza geçiren aracın içindeki yaralıyı baş-boyun-gövde ekseni bozulmadan araçtan çıkarma tekniğidir. Heimlich manevrası hava yolu tıkanmasında uygulanır.
+65|ilk||İnsan vücudunun temel sistemleri sindirim, solunum, dolaşım, sinir, iskelet, kas, boşaltım, endokrin ve üreme sistemleridir. Sınav "savunma sistemi"ni temel sistemler arasında saymamıştır.
+66|cog||Balneoterapi termal sular, mineralli sular ve şifalı çamurla yapılan tedavidir. Işık (fototerapi), sıcak taş ve çiçek özleri balneoterapi kapsamında değildir.
+67|cog||Kızılcahamam kaplıcaları Ankara'dadır. Soğuksu Milli Parkı da Kızılcahamam'dadır.
+68|ilk||Triajda kırmızı, hayati tehlikesi olan ve hemen müdahale gereken hastayı gösterir. Sarı ertelenebilir, yeşil hafif yaralı, siyah ölü ya da kurtarılamaz anlamına gelir.
+69|ilt||Turistin satın alma kararını etkileyen içsel (psikolojik) faktörler algılama, güdü, öğrenme, tutum ve kişiliktir. Kültür, grup, aile ve sosyal sınıf dışsal (sosyokültürel) faktörlerdir.
+70|san|snt|Sardes Artemis Tapınağı dünyanın en büyük İyon düzenli tapınaklarındandır. İyon başlıkları volütlüdür (sarmal kıvrımlı).
+71|ilt||Rehber günlük tur planına sadık kalmaya çalışır, anlatımını açık ve anlaşılır yapar, zamanı iyi kullanır. Diğer şıklar rehberin yapmaması gereken davranışlardır.
+72|ilt||Jest, el, kol ve ayak gibi beden uzuvlarıyla yapılan hareketlerdir. Göz ve ağız (yüz) hareketleri mimik kapsamındadır.
+73|ilt||Kültür, tarih ve turizm bilincine sahip olmak rehberin meslek etiği ilkesidir. Yetkisi dışında beyan, çıkar için yetki kullanma ve kişisel görüşü genel görüş gibi açıklamak etiğe aykırıdır; vize işlemi rehberin görevi değildir.
+74|ilt||Empati, kendini karşısındakinin yerine koyarak onun duygu ve düşüncelerini anlamaktır. Sempati ise birine karşı duyulan olumlu duygu ve yakınlıktır.
+75|hb||Çiğbörek (Çibörek) Eskişehir'in coğrafi işaretli ürünüdür; Kırım Tatarlarıyla gelen bir lezzettir.
+76|ilt||Kıyafet, saç ve aksesuar gibi unsurlar sözsüz iletişimde fiziksel görünüm kapsamındadır. Aynı üniforma kurumsal kimlik mesajı verir.
+77|ark|kro|Paleolitik Çağ'da insanlar avcı-toplayıcıdır; mağaralarda yaşamış, yontma taştan alet yapmışlardır. Tarım ve çanak çömlek Neolitik'te, şehir devletleri ve para daha sonra ortaya çıkar.
+78|ark|uyg|Friglerin ana tanrıçası Matar Kubileya'dır (Kybele); Midas Şehri anıtları ona adanmıştır. İnanna Sümer, İştar Akad-Babil tanrıçasıdır.
+79|ark|uyg|Urartu Kralı Menua'nın yaptırdığı su kanalı (MÖ 9-8. yüzyıl) bugün Şamran Kanalı adıyla Van'da hâlâ kullanılmaktadır.
+80|ark|une|Nemrut Dağı anıtsal alanı Kommagene Krallığı'na aittir; I. Antiokhos'un tümülüsünde Doğu ve Batı tanrılarını birleştiren heykeller vardır. 1987'de UNESCO listesine girdi.
+81|ark|sav|Kadeş Savaşı (MÖ 1274) Hitit Kralı II. Muvatalli ile Mısır Firavunu II. Ramses arasında yapıldı. Ardından MÖ 1259'da bilinen ilk yazılı barış antlaşması Kadeş Antlaşması imzalandı.
+82|ark||Öküzini Mağarası Antalya'dadır; Paleolitik ve Mezolitik dönem buluntularıyla bilinir. Karain Mağarası da Antalya'dadır.
+83|tt|yap|Kubadabad Sarayı'nı I. Alaeddin Keykubad yaptırmıştır (13. yüzyıl). Beyşehir Gölü kıyısındadır; figürlü yıldız ve haç çinileri Karatay Medresesi Çini Eserler Müzesi'ndedir.
+84|ark|uyg|Sardes, Lidya'nın başkentidir ve bugün Manisa Salihli'dedir. Pergamon Bergama Krallığı'nın başkentidir.
+85|hb|une|Antep işi 2025'te UNESCO Somut Olmayan Kültürel Miras Temsilî Listesi'ne girdi. İplikleri çekilen kumaşta ajurlarla yapılan bir işlemedir.
+86|hb|une|Dikkat: Resmi cevap anahtarında D (III ve IV) verilmiştir, ancak UNESCO listesine göre doğru bilgi farklıdır. Kırkpınar Yağlı Güreş Festivali 2010'da, Mesir Macunu Festivali 2012'de Temsilî Listeye girmiştir; Alaçatı Ot Festivali ve Kültür Yolu Festivali listede yoktur. Yani bilgi olarak doğrusu I ve III'tür; sınavda itiraz konusu olabilecek bir sorudur.
+87|san|une|UNESCO Dünya Belleği Türkiye Ulusal Listesi'nde Kültepe Tabletleri, Piri Reis Haritası, Yıldız Sarayı Fotoğraf Koleksiyonu ve Karatepe-Aslantaş Yazıtları gibi belgeler vardır. İbn Fadlan Seyahatnamesi bu listede yer almaz.
+88|hb||Tezhip, el yazmaları ve hat levhalarında altın varak ya da altın boyayla yapılan süsleme sanatıdır. Telkari ince metal tel işçiliğidir.
+89|hb||Ferhat ile Şirin efsanesi Amasya ile özdeşleşmiştir; Ferhat Su Kanalı ve Ferhat ile Şirin Müzesi buradadır.
+90|hb||Âşıklık geleneğinde gezgin ozan saz eşliğinde, hece ölçüsüyle ve kafiyeli şiir söyler; son dörtlükte mahlasını kullanır.
+91|flo||Pamukkale travertenleri, kalsiyum bikarbonatlı termal suların yüzeye çıkınca karbondioksit kaybetmesi ve kalsiyum karbonatın çökelmesiyle oluşur.
+92|flo||Flamingolar Türkiye'de en büyük koloniler halinde Tuz Gölü'nde ürer. Gediz Deltası da önemli bir flamingo alanıdır.
+93|cog|une|Kula-Salihli Jeoparkı (Manisa) 2013'te UNESCO Küresel Jeopark ağına girdi ve hâlâ Türkiye'nin tek UNESCO Küresel Jeoparkı'dır.
+94|cog||Kaçkar Dağları Doğu Karadeniz'dedir; buzul vadileri, sirkler ve buzul gölleriyle Türkiye'nin yakın jeolojik geçmişine ait buzul şekillerini taşır.
+95|flo||İnci Kefali Van Gölü'ne endemik tek balık türüdür; üreme döneminde (Nisan-Temmuz) tatlı su akarsularına göç eder.
+96|ark|ese|Boubon'dan (Burdur) kaçırılan bronz Marcus Aurelius heykeli 2025'te ABD'den Türkiye'ye iade edildi. Boubon Sebasteion'unun imparator heykelleri 1960'larda kaçırılmıştı.
+97|san|muz|Zeugma Mozaik Müzesi Gaziantep'te, Nekropol Müzesi Antalya'da (2023), Büyük Saray Mozaikleri Müzesi İstanbul'dadır. Necmi Asfuroğlu Arkeoloji Müzesi Hatay'da, Arslantepe Malatya'dadır.
+98|ark||Athena tapınakları Assos, Bergama ve Side'de bulunur. Gordion Frig, Ayanis Urartu kentidir.
+99|ark||Ani (Kars) "1001 Kilise Şehri" ve "40 Kapılı Şehir" olarak anılır; 2016'da UNESCO listesine girdi. Tuşpa Van'da, Hasankeyf Batman'da, Altıntepe Erzincan'dadır.
+100|san|muz|Haleplibahçe Mozaik Müzesi (Şanlıurfa) Avlanan Amazonlar, Orpheus ve Akhilleus'un Hayatı mozaikleriyle tanınır. Zeugma'daki en ünlü mozaik Çingene Kızı'dır.

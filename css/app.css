@@ -326,3 +326,5 @@ button.qcount .ic{width:15px;height:15px;color:var(--mute)}
 .sheet .acts.wrap{flex-wrap:wrap}
 .sheet .acts.wrap .btn{flex:1 1 140px}
 .qbar .btn.small{height:36px;padding:0 12px}
+.qtext{white-space:pre-line}
+.why .ref{font-size:13px;margin-top:8px}

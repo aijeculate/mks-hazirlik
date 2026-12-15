@@ -1,0 +1,1029 @@
+[
+ {
+  "exam": "Ünite 1",
+  "n": 1,
+  "q": "Çalışılmayan ya da zorunlu olarak bir şey yapılması gerekmeyen dönemde gerçekleştirilen etkinliklere ne ad verilir?",
+  "o": [
+   "Eğlendinlen",
+   "Turizm",
+   "Destinasyon",
+   "Arz",
+   "Seyahat"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "Ünite 1",
+  "n": 2,
+  "q": "Şehirlerde bulunmasına rağmen kırsal alan gerektiren yer aşağıdakilerden hangisidir?",
+  "o": [
+   "Casino",
+   "Cafe",
+   "Hayvanat bahçeleri",
+   "Spor merkezleri",
+   "Sanat galerileri"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 1",
+  "n": 3,
+  "q": "Kırsal alanda yapılan eğlendinlen etkinlikleri ile şehirsel alanda yapılan eğlendinlen etkinlikleri arasındaki en büyük fark aşağıdakilerden hangisidir?",
+  "o": [
+   "Şehirsel eğlendinlen etkinlikleri yüksek gelire sahip kişilere hitap eder.",
+   "Kırsal eğlendinlen etkinlikleri daha düşük bütçelere uygundur",
+   "Şehirsel eğlendinlen etkinlikleri uzak mesafelere gitmeyi gerektirebilir.",
+   "Kırsal eğlendinlen etkinlikleri doğal ortam gerektirir",
+   "Şehirsel ve kırsal eğlendinlen etkinlikleri arasında bir fark yoktur."
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 1",
+  "n": 4,
+  "q": "“Dünya bir misket gibi dümdüz bir yüzeye sahip olsaydı” cümlesini aşağıdakilerden hangisi doğru bir şekilde tamamlamaktadır?",
+  "o": [
+   "Küreselleşme kolaylaşırdı",
+   "Ekonomik faaliyetlerde çeşitlilik olurdu",
+   "Coğrafi faktörlerin günlük yaşamda egemenliği daha fazla hissedilirdi",
+   "Turizm söz konusu olamazdı",
+   "Turizmin çekici güçleri daha hâkim olurdu"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 1",
+  "n": 5,
+  "q": "Kırsal mekanlarda gerçekleştirilen turizm şekli ile dayandığı doğal kaynak ilişkisi aşağıdakilerden hangisinde yanlış eşleştirilmiştir?",
+  "o": [
+   "Salcılık-Tehlikeli Akarsular",
+   "Piknik yapmak-Manzara",
+   "Heyecan için atlayışlar-Manzara",
+   "Tırmanma-Kayalıklar",
+   "Kış sporları-İklim, dağ"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 1",
+  "n": 6,
+  "q": "Turistlere en fazla hareket serbestliği tanıyan ulaşım aracı aşağıdakilerden hangisidir?",
+  "o": [
+   "Uçak",
+   "Karavan",
+   "Gemi",
+   "Otomobil",
+   "Tren"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "Ünite 1",
+  "n": 7,
+  "q": "Konfor bakımından en gelişmiş turistik ulaştırma aracı aşağıdakilerden hangisidir?",
+  "o": [
+   "Otomobil",
+   "Karavan",
+   "Tren",
+   "Uçak",
+   "Kruvaziyer gemileri"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 1",
+  "n": 8,
+  "q": "Günümüzde turizm ulaştırmasında en çok tercih edilen ulaşım sistemi aşağıdakilerden hangisidir?",
+  "o": [
+   "Kara yolu",
+   "Hava yolu",
+   "Denizyolu",
+   "Kruvaziyer",
+   "Demir yolu"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "Ünite 1",
+  "n": 9,
+  "q": "Aşağıdaki ülkelerden hangisi dünya turizm çekim merkezleri arasında lider konumdadır?",
+  "o": [
+   "Fransa",
+   "Türkiye",
+   "İspanya",
+   "ABD",
+   "Çin"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "Ünite 1",
+  "n": 10,
+  "q": "1914-1980 yılları için dünyada uluslararası turizm hareketleri ile ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+  "o": [
+   "Gelişmiş ülkelerden gelişmekte olan ülkelere doğrudur.",
+   "Amerika’dan Avrupa’ya doğrudur.",
+   "Kuzey ve Batı Avrupa’dan Akdeniz Havzası’na doğrudur.",
+   "Sanayi bölgelerinden kıyılara doğrudur.",
+   "Akdeniz Havzası’ndan Asya’ya doğrudur."
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 2",
+  "n": 1,
+  "q": "Aşağıdaki turizm şekillerinden hangisinde iklimin etkisi diğerlerine göre daha azdır?",
+  "o": [
+   "Yayla turizmi",
+   "Kış turizmi",
+   "Alpinizm",
+   "Kıyı turizmi",
+   "Klimatizm"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 2",
+  "n": 2,
+  "q": "Aşağıdakilerden hangisi kıyı (deniz) turizm mevsiminin yıl içindeki süresinin belirlenmesinde etkili bir faktördür?",
+  "o": [
+   "Nemlilik",
+   "Yağışlar",
+   "Bulutluluk",
+   "Deniz suyu sıcaklığı",
+   "Rüzgâr"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 2",
+  "n": 3,
+  "q": "Akarsuların hangi özelliği rafting turizminin gelişmesinde etkili bir faktör değildir?",
+  "o": [
+   "Akarsuyun akış hızı",
+   "Akarsudaki doğal engeller",
+   "Akarsuyun kimyasal özellikleri",
+   "Akarsu yatağının genişliği",
+   "Akarsuyun taşıdığı su miktarı"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 2",
+  "n": 4,
+  "q": "Rekreasyonel bir faaliyet olarak başlayan yatçılığın turizme dönüşmesinde hangisi daha etkili bir faktör olmuştur?",
+  "o": [
+   "Kıyı turizminin aşırı kalabalıklaşması",
+   "Tekne yapım tekniklerindeki gelişmeler",
+   "Alım gücünün ve yaşam düzeyinin yükselmesi",
+   "Yat limanlarının yapımı",
+   "Yat turizmine ilişkin haber ve reklâmların yaygınlaşması"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 2",
+  "n": 5,
+  "q": "Aşağıdakilerden hangisi diğer turizm şekillerinden farklı olarak eko turizmin temel özelliklerinden biridir?",
+  "o": [
+   "Doğal alanlara seyahat edilmesi",
+   "Hizmet ve ürün sunucuların daha çok yerel halktan olması",
+   "Kalabalık gruplar halinde yapılmaması",
+   "Doğaya karşı duyarlı turistlerin katılması",
+   "Turizmin olumsuz etkilerini en aza indirilmesi"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 2",
+  "n": 6,
+  "q": "Aşağıdakilerden hangisi kültür turizmi içinde yer almaz?",
+  "o": [
+   "Festival turizmi",
+   "Etnik turizm",
+   "Ekoturizm",
+   "Miras turizmi",
+   "Nostalji turizmi"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 2",
+  "n": 7,
+  "q": "Aşağıdakilerden hangisi geçmişten bu yana şehirlerdeki tarihî kalıntıların tahrip ve yok edilmesinin başlıca nedenini oluşturmaktadır?",
+  "o": [
+   "Tarih turizminin henüz gelişmemiş olması",
+   "Şehirlerin modernleşme ve büyüme eğilimleri",
+   "Kalabalık grupların tarihî kalıntıları ziyaret etmesi",
+   "Nemli hava şartları",
+   "Hava kirliliği"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "Ünite 2",
+  "n": 8,
+  "q": "Şehir turizmi daha çok hangi tür çekiciliklere dayanmaktadır?",
+  "o": [
+   "Tarihî",
+   "Kültürel",
+   "Doğal",
+   "Arkeolojik",
+   "İnsan yapısı"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 2",
+  "n": 9,
+  "q": "Aşağıdakilerden hangisi şehirlerde turizm yatırımlarının artmasının nedenlerinden biri değildir?",
+  "o": [
+   "İş seyahatlerinin artması",
+   "Şehirdeki turistik çekiciliklerin şehir halkı tarafından da kullanılması",
+   "Konferans-kongre sayısının artması",
+   "Uygun iklim şartlarının olması",
+   "Yerel yönetimlerin şehirsel değişim ve büyüme isteklerinin olması"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 2",
+  "n": 10,
+  "q": "Aşağıdakilerden hangisi konferans-kongre turizminin gelişmesinde etkili bir faktör değildir?",
+  "o": [
+   "Birinci sınıf konaklama",
+   "Konferans tesisleri",
+   "Kolay ulaşım",
+   "Uygun iklim şartları",
+   "Ana turist pazarına yakın olmak"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 3",
+  "n": 1,
+  "q": "“Mekân ve yer birbirinden farklıdır” cümlesini aşağıdakilerden hangisi doğrulamaktadır?",
+  "o": [
+   "Yer daha yerel ve kişisel, mekân ise daha büyük ve daha az kişiseldir.",
+   "Mekân daha yerel ve kişisel, yer ise daha büyük ve daha az kişiseldir.",
+   "Yer mekâna göre daha uzun bir tarihe sahiptir.",
+   "Yer daha büyük ve kişisel, mekân ise daha yerel ve daha az kişiseldir.",
+   "Mekân kesintili, yer kesintisizdir."
+  ],
+  "a": 0
+ },
+ {
+  "exam": "Ünite 3",
+  "n": 2,
+  "q": "Korunmuş olan kentlerde kent içi bölgeler nasıl bir özellik gösterir?",
+  "o": [
+   "Sanayi bölgeleri ve korunmuş bölgeler iç içedir.",
+   "Korunmuş bölge kesinlikle kent dışındadır.",
+   "Korunmuş tarihi çekirdek ve modern (yeni) kent birbirinden ayrıdır.",
+   "Korunmuş kentlerde kent içi bölgeler yoktur.",
+   "Korunmuş kentlerde kent içi bölgeler içten dışa doğru bir sıralanma gösterir: sanayi, modern bölge, turizm, korunan bölge."
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 3",
+  "n": 3,
+  "q": "Aşağıdakilerden hangisi bir doğal mekânda turizmin gelişmesi için gerekli olan çekiciliklerden biri değildir?",
+  "o": [
+   "Kıyılar ve deniz",
+   "Dağlar, yayalar ve vadiler",
+   "Göller ve akarsular",
+   "Bitki örtüsü",
+   "Tarımsal alanlar"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 3",
+  "n": 4,
+  "q": "Kitle turizminin bilinen çevre sorunlarına yol açması yüzünden hangi yeni yaklaşım kabul görmeye başlamıştır?",
+  "o": [
+   "Kıyı turizmini geliştirme",
+   "Alternatif turizm",
+   "Konaklama tesislerini yenileme",
+   "Turist sayısını azaltma",
+   "Kitle turizminin yönünü kırlara çevirme"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "Ünite 3",
+  "n": 5,
+  "q": "Aşağıdakilerden hangisi insanları kırsal turizm amacıyla kırsal alanlara çeken mekâna bağlı özelliklerden biri değildir?",
+  "o": [
+   "İnsanların bedensel ve ruhsal yenilenmesine yardımcı olacak alanlar olması",
+   "Kırsal yerleşmelerin otantik yapısı ve yerel kimliği",
+   "Kitle turizmine hayır diyenlere doğrudan hitap eden alanların varlığı",
+   "Alışveriş imkanı sağlayan hipermarketlerin varlığı",
+   "Özel kutlamalar ve yerel etkinliklere ait yerlerin olması"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 3",
+  "n": 6,
+  "q": "Kentleri turizmde diğer turistik mekânlardan ayrıcalıklı ve avantajlı kılan en önemli iki özelliği aşağıdakilerden hangisidir?",
+  "o": [
+   "Kolay erişebilirlik ve çeşitli konaklama seçenekleri",
+   "Kalabalık olmaları ve hediyelik eşyaların otantik olması",
+   "Çok sayıda cadde olması ve yerel kültürü barındırması",
+   "Çok göç alması ve sokakların temizliği",
+   "Konukseverlik ve çok katlı binalar"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "Ünite 3",
+  "n": 7,
+  "q": "Aşağıdakilerden hangisi kültürel coğrafi görünümün oluşmasında rol oynayan faktörlerden biri değildir?",
+  "o": [
+   "İnançlar",
+   "Kültürel geçmiş (miras)",
+   "İnsanların kültürel birkiminin olmaması",
+   "Teknoloji",
+   "Doğal çevre"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 3",
+  "n": 8,
+  "q": "Turizm ve coğrafi görünüm arasında nasıl bir ilişki vardır?",
+  "o": [
+   "Turizm ve coğrafi görünüm arasındaki ilişki her zaman olumludur.",
+   "Coğrafi görünüm turizme engel olur.",
+   "Coğrafi görünümün turizme hiçbir katkısı yoktur.",
+   "Coğrafi görünüm üzerinde turizmin etkisi yoktur.",
+   "Coğrafi görünüm turizmin bir yerde başlamasında rol oynar."
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 3",
+  "n": 9,
+  "q": "Kıyı turizminin coğrafi görünümlerinde gözlenen hangi eğilim kentsel mekânlarda da görülmektedir?",
+  "o": [
+   "Konutların az katlı olması",
+   "Eğlence tesislerin azalması",
+   "İkinci konutların azalması",
+   "Standartlaşma ve sıradanlaşma",
+   "Mimari özelliklerin yerelleşmesi"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 3",
+  "n": 10,
+  "q": "Kültürel alanlar ve kaynaklar aşağıdaki hangi özelliğinden dolayı mutlaka korunmak zorundadırlar?",
+  "o": [
+   "İnsanlara konaklama olanağı verdiği için",
+   "İnsanın kültürel evrimini bize kanıtladığı için",
+   "Doğal mekanlara yakın oldukları için",
+   "Gençlere hitap ettiği için",
+   "Turizme kazandırılmaları kolay olduğu için"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "Ünite 4",
+  "n": 1,
+  "q": "Endüstriyel faaliyetlerin doğal kaynaklar üzerindeki olumsuz etkilerinin en aza indirilebilmesi için Birleşmiş Milletler nezdinde gerçekleştirilen çeşitli girişimler sonucu “Sürdürülebilirlik” ve “Sürdürülebilir Gelişme” kavramlarının ortaya çıktığı zaman aşağıdakilerden hangisidir?",
+  "o": [
+   "20. yüzyılın son çeyreği",
+   "19. yüzyılın son çeyreği",
+   "19. yüzyılın ilk çeyreği",
+   "18. yüzyılın son çeyreği",
+   "20. yüzyılın ilk çeyreği"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "Ünite 4",
+  "n": 2,
+  "q": "Aşağıdakilerden hangisinde, taşıma kapasitesinin hesaplanmasını zorlaştıran nedenler tam ve doğru olarak verilmiştir?",
+  "o": [
+   "Araştırıcıya göre değişiklik göstermesi",
+   "İklim koşullarına göre değişmesi",
+   "Yüzey şekillerine göre değişmesi",
+   "Bölgeye özgü ve kullanıma özgü olması",
+   "Hava şartlarına göre değişmesi"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 4",
+  "n": 3,
+  "q": "“Sürdürülebilir turizmin yapısı gereği, çeşitliliğe sahip olması, turizm faaliyetinin yılın değişik zamanlarında farklı turizm türlerinin uygulanabilmesine olanak tanımaktadır.” ifadesi aşağıdaki “Sürdürülebilir Turizm İlkesi”nin hangisinde verilmiştir?",
+  "o": [
+   "Önceliklerin halka verilmesi",
+   "Temiz enerji kullanımı",
+   "12 Ay boyunca turizm",
+   "Eylem durumunda dinlenme",
+   "Gerçek yaşamın sahnelenmesi"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 4",
+  "n": 4,
+  "q": "Aşağıdakilerden hangisi, turizm politikalarının başarıya ulaşma şansını arttıran faktörlerden biridir?",
+  "o": [
+   "Turist gönderen ülkenin ekonomik durumu",
+   "Turist gönderen ülkenin nüfus miktarı",
+   "Turist alan ülkenin nüfus artış hızı",
+   "Turist alan ülkenin coğrafi konumu",
+   "Turistlerin değişen taleplerinin karşılanabilmesi"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 4",
+  "n": 5,
+  "q": "İnsan faaliyetleri sonucu henüz bozulmamış alanlarda, küçük gruplar tarafından gerçekleştirilen turizm şekli aşağıdakilerden hangisidir?",
+  "o": [
+   "Deniz turizmi",
+   "Yat turizmi",
+   "Yaz turizmi",
+   "Ekoturizm",
+   "Tur turizmi"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 4",
+  "n": 6,
+  "q": "Aşağıdakilerden hangisi, son jeolojik devir olan Kuaterner’ de yaşanan buzul devrelerinden biri değildir?",
+  "o": [
+   "Riss",
+   "Mindel",
+   "Kruger",
+   "Würm",
+   "Günz"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 4",
+  "n": 7,
+  "q": "Aşağıdakilerden hangisi, küresel ısınmaya bağlı olarak gerçekleşen iklim değişikliğinin sonuçlarından biri değildir?",
+  "o": [
+   "Dağlık alanların yükselmesi",
+   "Deniz seviyesinin yükselmesi",
+   "İklim kuşaklarının yer değiştirmesi",
+   "Taşkınların ve sellerin daha sık meydana gelmesi",
+   "Salgın hastalıkların artması"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "Ünite 4",
+  "n": 8,
+  "q": "I- Son yıllarda kuraklığa bağlı su sıkıntıları II- Yine son yıllarda elektrik kesintileri ve voltaj problemleri III- Son yıllarda sıcaklığa bağlı turist ve personel hastalık ve şikâyetlerindeki artışlar Yukarıdakilerden hangisinde, iklim değişikliğine bağlı olarak konaklama tesislerinde karşılaşılan sorunlar aşağıdakilerden hangisinde verilmiştir?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I-II ve III"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 4",
+  "n": 9,
+  "q": "Aşağıdakilerden hangisi, planlamanın hangi boyutta yapılacağına karar verilirken belirleyici rol oynayan faktörlerden biridir?",
+  "o": [
+   "Ekonomik durum",
+   "Sosyal durum",
+   "Kültürel durum",
+   "İklim",
+   "İhtiyaçlar"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 4",
+  "n": 10,
+  "q": "Sürdürülebilir turizm faaliyetleri planlanırken sürdürülebilirliğin sağlanabilmesi için ödün verilemeyecek ilke aşağıdakilerden hangisidir?",
+  "o": [
+   "Minimum yararlanma",
+   "Maksimum koruma",
+   "İklimi minimum koruma",
+   "Maksimum enerji tüketimi",
+   "Maksimum gelir sağlama"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "Ünite 5",
+  "n": 1,
+  "q": "Avrupa’da turizmin tarihsel gelişimde aşağıdakilerden hangisi önemli olmuştur?",
+  "o": [
+   "Posta arabaları ile seyahat edilmesi",
+   "Tren hatlarının gelişimi",
+   "Serbest dolaşım",
+   "Tur şirketlerinin organizasyonları",
+   "Tanıtımlar"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "Ünite 5",
+  "n": 2,
+  "q": "Turist sayıları dikkate alındığında dünya turizm sıralamasında ilk sırada hangi ülke yer almaktadır?",
+  "o": [
+   "ABD",
+   "Almanya",
+   "Japonya",
+   "Fransa",
+   "İspanya"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 5",
+  "n": 3,
+  "q": "Aşağıdakilerden hangisi Avrupa’da kıyı turizminde önemli ülkelerden biri değildir?",
+  "o": [
+   "Fransa",
+   "İspanya",
+   "İtalya",
+   "Romanya",
+   "Avusturya"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 5",
+  "n": 4,
+  "q": "Aşağıdakilerden hangisi kültürel turizmin Avrupa için sağladığı ekonomik, toplumsal, kültürel yararlardan biri değildir?",
+  "o": [
+   "Bölgeye özgü doğal ve kültürel mirasın, geleneklerin kültürel turizm kaynağı olarak kullanılmasını sağlanması",
+   "Kültürel turizme katılanların yüksek satın alma gücü nedeniyle bölge için yüksek katma değer sağlanması",
+   "Kitle taleplerinin bölgede aşırı kalabalık oluşturabilmesi",
+   "Talep çeşitliliği yaratarak turizm kaynaklarının aşırı kullanımının önlenmesi",
+   "Yeni iş olanaklarının yaratılması"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 5",
+  "n": 5,
+  "q": "UNESCO’nun “Dünya Miras Listesinde” yer alan aşağıdaki eserlerden hangisi Fransa’dadır?",
+  "o": [
+   "Versay Sarayı ve Bahçesi",
+   "Würzburg Rezidansı",
+   "Greenwich’teki Ortaçağ Anıtları",
+   "Burgos Katedrali",
+   "Durham Kalesi ve Katedrali"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "Ünite 5",
+  "n": 6,
+  "q": "UNESCO’nun “Dünya Miras Listesinde” yer alan aşağıdaki eserlerden hangisi İtalya’da bulunmamaktadır?",
+  "o": [
+   "Valcamonica Kaya Resimleri",
+   "Tarihi Roma Şehri",
+   "Bremen’deki Belediye Binası ve Roland Heykeli",
+   "Pompei",
+   "Herculaneum Antik Kentleri"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 5",
+  "n": 7,
+  "q": "Aşağıdakilerden hangisi Batı Avrupa ülkelerinin ortak özelliklerinden biri değildir?",
+  "o": [
+   "Sanayilerinin gelişmesi",
+   "Yüksek gelire sahip olması",
+   "Halkın büyük bir bölümünün kentlerde yaşaması",
+   "Ülke insanlarının turizme katılma oranlarının yüksek olması",
+   "Nüfus artışlarının yüksek olması"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 5",
+  "n": 8,
+  "q": "Aşağıdaki seçeneklerden hangisinde asıl Alp ülkeleri yer almaktadır?",
+  "o": [
+   "Fransa-Birleşik Krallık",
+   "Almanya-Hollanda",
+   "Romanya-Bulgaristan",
+   "İsviçre-Avusturya",
+   "İtalya-İspanya"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 5",
+  "n": 9,
+  "q": "Aşağıdakilerden hangisi Güney Avrupa turizm bölgesi içinde yer almaz?",
+  "o": [
+   "Estonya",
+   "Andorra",
+   "Malta",
+   "Monako",
+   "İspanya"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "Ünite 5",
+  "n": 10,
+  "q": "Aşağıdakilerden hangisi Kuzey Avrupa’nın turistik çekiciliklerindendir?",
+  "o": [
+   "Mazurian göller bölgesi",
+   "Yel değirmenleriyle ünlü olanı Öland",
+   "Ayrı bir dile ve bağımsız geleneklere sahip Basque",
+   "Mayorka adası",
+   "Rhein (Ren) vadisi"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "Ünite 6",
+  "n": 1,
+  "q": "Aşağıdakilerden hangisi turistik değerler açısından Kuzey Amerika, dünya turizminde önde gelmektedir?",
+  "o": [
+   "Alışveriş Merkezleri",
+   "Tarihi Şehirleri",
+   "Kıyı Şekilleri",
+   "İklimi",
+   "Ulusal Parkları"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 6",
+  "n": 2,
+  "q": "Dünyada turizm gelirleri en yüksek olan ülke aşağıdakilerden hangisidir?",
+  "o": [
+   "Kanada",
+   "Amerika Birleşik Devletleri",
+   "Fransa",
+   "Brezilya",
+   "İtalya"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "Ünite 6",
+  "n": 3,
+  "q": "Aşağıdakilerden hangisi ABD’de bulunan turistik değerlerden biridir?",
+  "o": [
+   "St.Lawrence havzasında Güney Ontario",
+   "Sierra Volcanica Transversal",
+   "Colorado Kanyonu",
+   "Saba Adası",
+   "Momotombo Yanardağı"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 6",
+  "n": 5,
+  "q": "Aşağıdakilerden hangisi Orta Amerika’da bulunmaktadır?",
+  "o": [
+   "Porto Riko",
+   "Meksika",
+   "Brezilya",
+   "Kosta Rika",
+   "Uruguay"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 6",
+  "n": 6,
+  "q": "Aşağıdakilerden hangisi Meksika’nın Dünya Miras Listesi’nde yer almaktadır?",
+  "o": [
+   "Yellowstone Milli Parkı",
+   "Hawaii Yanardağlar Milli Parkı",
+   "Chaco Kültürü",
+   "Pueblo de Taos",
+   "Tarihi Guanajuato Şehri"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 6",
+  "n": 7,
+  "q": "Aşağıdaki eşleştirmelerden hangisi yanlıştır?",
+  "o": [
+   "Meksika-Yucatan Yarımadası",
+   "Guatemala- Nikaragua Gölü",
+   "Brezilya-Corcovado Tepesi",
+   "ABD-Büyük Kanyon",
+   "Meksika- Doğu Sierra Madre dağları"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "Ünite 6",
+  "n": 8,
+  "q": "Aşağıdakilerden hangisi Karayipler’deki adalardan en büyüğüdür?",
+  "o": [
+   "Küba",
+   "Bahamalar",
+   "Dominik Cumhuriyeti",
+   "Grönland",
+   "Barbados"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "Ünite 6",
+  "n": 9,
+  "q": "Aşağıdakilerden hangisi Amazon’un özelliklerinden biri değildir?",
+  "o": [
+   "Dünyanın en çok su taşıyan nehri olması",
+   "Adını suladığı ovaya vermesi",
+   "Denize döküldüğü yerde muhtelif kanallar ve birçok adalar meydana getirmesi",
+   "Dünyanın en görkemli şelalesi olması",
+   "Üzerinde büyük tonajlı gemilerin seyretmesi"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 6",
+  "n": 10,
+  "q": "Aşağıdakilerden hangisi Güneydoğu Brezilya’da bulunmaktadır?",
+  "o": [
+   "Rengârenk binaların olduğu Salvador şehri",
+   "Iguaçu Şelalesi",
+   "Rio de Janerio",
+   "Bahia",
+   "Parana Nehri"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 7",
+  "n": 1,
+  "q": "Asya-pasifik bölgesinde en çok turist çeken ülkeler aşağıdakilerden hangisinde birlikte ve doğru olarak verilmiştir?",
+  "o": [
+   "Tayland, Avustralya, Vietnam",
+   "Japonya, Tuvalu, Fiji",
+   "Çin, Malezya, Tayland",
+   "Tayvan, Güney Kore, Hindistan",
+   "Kiribati, Çin, Japonya"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 7",
+  "n": 2,
+  "q": "Asya-pasifik bölgesinde en çok turist çeken ve turizm geliri en yüksek olan alan, aşağıdakilerden hangisidir?",
+  "o": [
+   "Doğu Asya",
+   "Pasifik adaları",
+   "Kuzey Asya",
+   "Orta Asya",
+   "Güney Asya"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "Ünite 7",
+  "n": 3,
+  "q": "Bir kültür turisti, Hindu eserlerinin yoğun olduğu bir alanı görmek isterse hangi ülkeyi ziyaret etmelidir?",
+  "o": [
+   "Hindistan",
+   "Çin Halk Cumhuriyeti",
+   "Japonya",
+   "Kamboçya",
+   "Rusya"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "Ünite 7",
+  "n": 4,
+  "q": "Dışa kapalı yapısı nedeniyle Doğu Asya’daki hangi ülkede turizm istenen düzeyde gelişememiştir?",
+  "o": [
+   "Hindistan",
+   "Avustralya",
+   "Kuzey Kore",
+   "Güney Kore",
+   "Japonya"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 7",
+  "n": 5,
+  "q": "“Pasifik bölgesinde Avrupa ve Kuzey Amerika’dan yoğun bir biçimde turist kabul eden volkanik adalar aynı zamanda ABD’ye bağlı bir eyalettirler” cümlesinde tarif edilen adalar aşağıdakilerden hangisidir?",
+  "o": [
+   "Fiji",
+   "Tahiti",
+   "Haiti",
+   "Kiribati",
+   "Hawai"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 7",
+  "n": 6,
+  "q": "Güney Asya’da kültürel değerleri şekillendiren temel etmen dinlerdir. Aşağıda yer alan dinlerden hangisi, bu özelliğe sahip değildir?",
+  "o": [
+   "Yahudilik",
+   "Hinduizm",
+   "Budizm",
+   "İslam",
+   "Sihizm"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "Ünite 7",
+  "n": 7,
+  "q": "Enler, macera arayan birçok turist için çekim alanı oluşturmaktadır. Aşağıda sıralanan “enlerden” hangisi Asya kıtasında bulunmamaktadır?",
+  "o": [
+   "Dünyanın en büyük gölü (Hazar) burada bulunmaktadır.",
+   "Dünyanın en yüksek platonun (Pamir) bulunduğu kıtadır.",
+   "Dünyanın en derin okyanus çukurluğunun (Mariana) bulunduğu kıtadır.",
+   "Dünyanın en yüksek tepe (Everest) burada bulunmaktadır.",
+   "Dünyanın en çok turist çeken kıtasıdır."
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 7",
+  "n": 8,
+  "q": "Bazı Avrupalı turistler, neden özellikle yılbaşını Asya-Pasifik bölgesinde geçirmeye çalışmaktadırlar?",
+  "o": [
+   "Yılbaşı döneminde Pasifik adalarının doğası canlanmaktadır.",
+   "Tarih değiştirme çizgisi burada olduğundan yeni yılı ilk karşılayanlar arasında bulunmak istemektedirler.",
+   "Samoa adalarında yaşayan dünyanın en büyük canlılarını görmek istemektedirler.",
+   "Kiribati adalarındaki tarihi antik kentleri ziyaret etmek istemektedirler.",
+   "Pasifik ateş çemberindeki volkanların bu dönemde patlaması, ziyaretçi sayısını artırmaktadır."
+  ],
+  "a": 1
+ },
+ {
+  "exam": "Ünite 7",
+  "n": 9,
+  "q": "Sibirya’nın doğal güzelliklerini görmek isteyen bir turist kafilesi, hangi Asya ülkesine götürülmelidir?",
+  "o": [
+   "Hindistan",
+   "Avustralya",
+   "Kuzey Kore",
+   "Rusya Federasyonu",
+   "Japonya"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 7",
+  "n": 10,
+  "q": "Karşılamış olduğunuz bir turist grubu, hedeflerinin Budist törenlerini görmek olduğunu size ilettiğinde nereye gitmek istediğini beyan etmiş olur?",
+  "o": [
+   "Rusya Federasyonuna",
+   "Kiribati adalarına",
+   "Avustralya’ya",
+   "Çin’in Tibet bölgesine",
+   "Papua yeni Gine’ye"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 8",
+  "n": 1,
+  "q": "Afrika-Ortadoğu turizm bölgesinde en çok turist çeken ülkeler aşağıdakilerin hangisinde birlikte ve doğru olarak verilmiştir?",
+  "o": [
+   "Tunus, Cezayir, Mozambik",
+   "Mısır, Zimbabwe, Kenya",
+   "Güney Afrika Cumhuriyeti, İran, Ürdün",
+   "Birleşik Arap Emirlikleri, Ruanda, İsrail",
+   "Fas, Güney Afrika Cumhuriyeti, Suudi Arabistan"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "Ünite 8",
+  "n": 2,
+  "q": "Aşağıda sıralanan ülkelerden hangileri, Kuzey Afrika ülkelerindendir?",
+  "o": [
+   "Fas, Cezayir, Tunus, Libya, Mısır",
+   "Namibya, Botswana, Mozambik, Zimbabwe, Lesotho",
+   "Yemen, Umman, Ürdün, Suudi Arabistan, Irak",
+   "Angola, Tanzanya, Ruanda, Kamerun, Kenya",
+   "Nijerya, Gabon, Uganda, Somali, Togo"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "Ünite 8",
+  "n": 3,
+  "q": "Bir kültür turisti, İslam tarzı eserlerin yoğun olduğu bir alanı görmek isterse hangi ülkeyi ziyaret etmesi yerinde olur?",
+  "o": [
+   "Kenya",
+   "Namibya",
+   "Mozambik",
+   "Mısır",
+   "Ruanda"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 8",
+  "n": 4,
+  "q": "Turistlerin Afrika Ortadoğu bölgesinde en çok ziyaret ettikleri iklim kuşağı aşağıdakilerden hangisidir?",
+  "o": [
+   "Ekvatoral",
+   "Tropikal",
+   "Subtropikal",
+   "Ilıman",
+   "Subpolar"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 8",
+  "n": 5,
+  "q": "Afrika-Ortadoğu turizm bölgesinde en çok turist çeken göl aşağıdakilerden hangisidir?",
+  "o": [
+   "Tana",
+   "Viktorya",
+   "Tanganika",
+   "Nyasa",
+   "Mweru"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "Ünite 8",
+  "n": 6,
+  "q": "Afrika’da hangi nehirler, turizm açısından hayati öneme sahiptirler?",
+  "o": [
+   "Nil, Şatül Arab, Limpopo",
+   "Zambezi, Kongo, Ganj",
+   "Nil, Zambezi, Kongo",
+   "Nyasa, Zambezi, Limpopo",
+   "Nijer, Seyhun, Senegal"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "Ünite 8",
+  "n": 7,
+  "q": "Afrika’nın doğusundaki adalar, kumsallar, mercan kayalıkları, dağları, doğal bitki örtüleriyle dikkat çekmektedir. Sözü edilen adalar, aşağıdakilerin hangisinde seçenekte bir arada verilmiştir?",
+  "o": [
+   "Seyşel, Asor ve Mairutus adaları",
+   "Kanarya, Asor ve Mairutus adaları",
+   "Komor, Asor ve Mairutus adaları",
+   "Seyşel, Madagaskar ve Mairutus adaları",
+   "Madeira, Komor ve Asor adaları"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 8",
+  "n": 8,
+  "q": "Aşağıdakilerden hangisi Ortadoğu’da batı tarzı turizmin gelişememesinin nedenlerinden biridir?",
+  "o": [
+   "Turist gönderen zengin ülkelere olan coğrafi uzaklığın olması",
+   "Yeterince tarihi esere sahip olmaması",
+   "Kültürel anlamda turistik bir potansiyel yaratmaması",
+   "Dini yönetimlere dayalı tutucu yaşam biçiminin olması",
+   "Ortadoğu’da deniz turizmine uygun plajların bulunmaması"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "Ünite 8",
+  "n": 9,
+  "q": "Mısır turizmi, genelde anıt, mezar, tapınak, müze, piramit ve tarihi firavun yerleşmelerine odaklanmıştır. Bunlar ülkenin hangi yöresinde yoğunlaşmaktadır?",
+  "o": [
+   "Akdeniz sahilinde",
+   "Nil vadisinde",
+   "Kızıldeniz sahilinde",
+   "Sina yarımadasında",
+   "Nübye çölünde"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "Ünite 8",
+  "n": 10,
+  "q": "Bir turist rehberi, yaban hayvanı sürülerine yönelik safari yapmak isteyen maceracı turistleri Afrika’nın hangi ülkelerine götürmelidir?",
+  "o": [
+   "Libya, Mısır, Tunus",
+   "Ruanda, Tanzanya, Kenya",
+   "Lesoto, Sweziland, Namibya",
+   "Guyana, Surinam, Ekvador",
+   "Moritanya, Batı Sahra, Fas"
+  ],
+  "a": 1
+ }
+]

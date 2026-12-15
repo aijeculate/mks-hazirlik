@@ -1,0 +1,1822 @@
+[
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 1,
+  "q": "İsmi bilinen en eski Japon ressamı aşağıdakilerden hangisidir?",
+  "o": [
+   "İnshiraga",
+   "Kanaoka",
+   "Kabanari",
+   "Ahimi",
+   "Kintada"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 2,
+  "q": "Aşağıdakilerden hangisi Lidya Krallığı’nın başkentidir?",
+  "o": [
+   "Boğazköy",
+   "Göbekli Tepe",
+   "Kültepe",
+   "Gordion",
+   "Sardes"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 3,
+  "q": "Taş Devri'ne ait en eski anıtlar hangi dönemde görülmeye başlanmıştır?",
+  "o": [
+   "Paleolitik Dönem",
+   "Neolitik Dönem",
+   "Demir Devri",
+   "Tunç Devri",
+   "Mezolitik Dönem"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 4,
+  "q": "Aşağıdakilerden hangisi Yeni Asur sanatında, insan başlı, hayvan gövdeli, kanatlı ve tek parça taştan yapılmış, ağırlıkları kırk tona ulaşan anıtsal heykellerin adıdır?",
+  "o": [
+   "Grifon",
+   "Halaf",
+   "Lamaşşu",
+   "Aşurnasirpal",
+   "Sfenks"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 5,
+  "q": "Çin’in üzerleri kırmızı ve siyah boyalı eşkenar dörtgen ve dama kompozisyonlarıyla bezenmiş yayvan ağızlı, kısa boyunlu seramik kapları Gansu seramiklerinin hangi evresinde üretilmiştir?",
+  "o": [
+   "Banşan",
+   "Maçang",
+   "Ciacing",
+   "Longşan",
+   "Şindien"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 6,
+  "q": "Vitruvius’un, ideal oranlar sistemine göre tasarlandığını ve görünümünde oluşan optik yanılmalara çözümler getirildiğini aktardığı, kısa tarafında 8, uzun tarafında 17 sütun bulunan tapınak aşağıdakilerden hangisidir?",
+  "o": [
+   "Zeus Sozipolis Tapınağı",
+   "Priene Athena Tapınağı",
+   "Delos Artemis Tapınağı",
+   "Athena Nike Tapınağı",
+   "Athena Parthenon Tapınağı"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 7,
+  "q": "Ayasofya’nın karşısında Sultanahmet Meydanı’nın kuzeybatı köşesinde bulunan, Bizans İmparatorluğu’nda, başkent İstanbul’a ulaşan tüm Antik Roma yollarının başlangıç noktası ve dünya üzerindeki diğer şehirlerin bu şehre uzaklığının hesaplanmasında kullanılan sıfır noktasına verilen ad aşağıdakilerden hangisidir?",
+  "o": [
+   "Bovis",
+   "Milion",
+   "Obelisk",
+   "Çemberlitaş",
+   "Mese"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 8,
+  "q": "İki katlı olan ve bazilikalar ile Yunan haçı tiplerinin karışımından oluşan kiliselerin plan tipi aşağıdakilerden hangisi ile adlandırılır?",
+  "o": [
+   "Hellenistik Bazilika",
+   "Ada tipi",
+   "Mistra",
+   "Latin haçı",
+   "Dehlizli"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 9,
+  "q": "Aşağıdakilerden hangisi, olasılıkla 11. yüzyılın ilk yarısında Endülüs’te üretilmiş olan, üzerinde kufi yazılı bir iyi dilek kitabesinin yer aldığı, Horasan maden okuluna bağlanan, tunçtan yapılmış büyük boyutlu anıtsal fantastik hayvan heykelinin adıdır?",
+  "o": [
+   "Henderson Kutusu",
+   "Bobrinski Bakracı",
+   "Blacas İbriği",
+   "Pisa Grifonu",
+   "Artuklu Davulu"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 10,
+  "q": "Aşağıdakilerden hangisi Orta Bizans Dönemi’nde yoğun olarak uygulanan Kapalı Yunan Haçı Plan tipinin İstanbul’daki bilinen ilk örneğidir?",
+  "o": [
+   "On İki Havari Kilisesi",
+   "San Apollinare in Classe",
+   "Aya Sofya Kilisesi",
+   "Küçük Ayasofya",
+   "Nea Kilisesi"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 11,
+  "q": "Roma Mimarlığında en çok tercih edilen yapısal düzen aşağıdakilerden hangisidir?",
+  "o": [
+   "Korint Düzeni",
+   "İon Düzeni",
+   "Aeol Düzeni",
+   "Toskan Düzeni",
+   "Dor Düzeni"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 12,
+  "q": "Aşağıdaki Osmanlı mimarlarından hangisi Sultan Ahmet Camii’ni inşa etmiştir?",
+  "o": [
+   "Gazenfer Ağa",
+   "Sedefkar Mehmed Ağa",
+   "Mimar Sinan",
+   "Mehmed Tahir Ağa",
+   "Yakup Şah Bin Sultan Şah"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 13,
+  "q": "Aşağıdakilerden hangisi Fatımilerin son mimari eseridir?",
+  "o": [
+   "Salih Talai Camii",
+   "Tunus-Mehdiye Camii",
+   "El-Akmer Camii",
+   "El-Cuyuşi Camii",
+   "El-Hâkim Camii"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 14,
+  "q": "Şehzadelerin sünnet törenlerinin anlatıldığı Osmanlı minyatürlerine ne ad verilir?",
+  "o": [
+   "Cülusname",
+   "Süleymanname",
+   "Hünername",
+   "Surname",
+   "Selimname"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 15,
+  "q": "Hz. İbrahim’in, İsmail’i üzerinde kurban etmek istediğinde, Hz. Peygamberin de Miraç’a yükselirken ayağını bastığına inanılan kutsal taş hangi yapının içinde bulunur?",
+  "o": [
+   "Mescid-i Kıbleteyn",
+   "Kuseyr Amra",
+   "Kubbetü’s Sakhra",
+   "Kâbe",
+   "Sidi Ukbe Camii"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 16,
+  "q": "Jacques-Louis David, Jean Auguste Dominique Ingres, Vincenzo Camuccini, Benjamin West, Felice Giani, heykeltraş Bertel Thorvaldsen ve Antonio Canova hangi akımın sanatçılarındandır?",
+  "o": [
+   "Romantizm",
+   "Fovizm",
+   "Kübizm",
+   "Neoklasisizm",
+   "Empresyonizm"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 17,
+  "q": "Milano Santa Maria della Grazia Manastırı yemekhanesinin duvarında bulunan “La Cena-Son Akşam Yemeği” isimli fresko aşağıdaki sanatçılardan hangisinin eseridir?",
+  "o": [
+   "Antionio Bondone",
+   "Michelangelo",
+   "Raphello Sanzio",
+   "Albrecht Dürer",
+   "Leonardo Da Vinci"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 18,
+  "q": "Charlemagne’nin, mimar Otto von Metz’e yaptırdığı merkezi planlı yapı aşağıdakilerden hangisidir?",
+  "o": [
+   "Aachen Şapeli",
+   "Benedikten Manastırı",
+   "San Vitale Kilisesi",
+   "Saint Denis Manastırı",
+   "Köln Katedrali"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 19,
+  "q": "Aşağıdaki sanatçılardan hangisi hazır nesneler (ready-made) kullanarak sanatta devrim niteliğinde bir atılım gerçekleştirmiştir?",
+  "o": [
+   "Carlo Carrà",
+   "Van Gogh",
+   "Giorgio de Chirico",
+   "Marcel Duchamp",
+   "Salvador Dali"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2018 ÜÇ DERS",
+  "n": 20,
+  "q": "Aşağıdakilerden hangisi 1911-14 yılları arasında faaliyet gösteren Vassily Kandinsky ve Franz Marc tarafından kurulan ekspresyonist grubun adıdır?",
+  "o": [
+   "Arts and Crafts",
+   "Pre Raphaelite",
+   "Der Blaue Reiter",
+   "Barbizon",
+   "Die Brücke"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 1,
+  "q": "Buda’nın hayatından kesitlerin tasvir edildiği, Hint resim sanatı hakkında bilgi veren yegâne eserleri oluşturan günümüze gelebilmiş freskolar aşağıdaki mabetlerin hangisinde bulunmaktadır?",
+  "o": [
+   "Hallabid Mabedi",
+   "Bodh-Gaya Mabedi",
+   "Ajunta Mabedi",
+   "Siriringam Mabedi",
+   "İndra Mabedi"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 2,
+  "q": "Anadolu’ya MÖ üçüncü bin yılın başlarında Kafkasya’dan göç ettikleri varsayılan; başkenti Çorum ili sınırları içinde kalan, eski adı Hattuşa olan günümüzdeki adı ise Boğazköy olan uygarlık aşağıdakilerden hangisidir?",
+  "o": [
+   "Hitit",
+   "Urartu",
+   "Frig",
+   "Lidya",
+   "Sümer"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 3,
+  "q": "Mısır uygarlığında obeliks ya da kral heykelleriyle sınırlanan yolun sonundaki tapınağın sütunlarla çevrelenmiş açık avlusuna açılan, dünyevi yaşamla uhrevi yaşamı birleştirdiği ya da ayırdığı düşünülen büyük kapının adı nedir?",
+  "o": [
+   "Peristil",
+   "Mastaba",
+   "Nemes",
+   "Hipostile",
+   "Pilon"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 4,
+  "q": "MÖ 6. yüzyılda Hindistan’da ortaya çıkan, şiddeti dışlayan ve Tanrı’ya ulaşmak için yoğun çileciliği ibadetin en önemli parçası gören ve bir mezhebe bağlı olarak ortaya çıkan mimari üslup aşağıdakilerden hangisidir?",
+  "o": [
+   "Cayna üslubu",
+   "Eyalet üslubu",
+   "Yunan-Hint üslubu",
+   "Güney Hindistan üslubu",
+   "Kuzey Hindistan üslubu"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 5,
+  "q": "Anadolu’da anıtsal heykel sanatını aşağıdaki uygarlıklardan hangisi başlatmıştır?",
+  "o": [
+   "Frigler",
+   "Yunanlılar",
+   "Lidyalılar",
+   "Urartular",
+   "Hititler"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 6,
+  "q": "Eski Mısır uygarlığını sona erdiren olay aşağıdakilerden hangisidir?",
+  "o": [
+   "İskenderiye şehrinin kurulması",
+   "Philai’deki İsis Tapınağı’nın kapatılması",
+   "İskenderiye Feneri’nin yıkılması",
+   "Büyük İskender’in Mısır’ı alması",
+   "Romalıların Mısır’ı feth etmeleri"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 7,
+  "q": "Mezopotamya’nın lüks tüketim mallarını ve çivi yazısını Anadolu’ya getiren uygarlık aşağıdakilerden hangisidir?",
+  "o": [
+   "Hitit",
+   "Asur",
+   "Sümer",
+   "Akkad",
+   "Hatti"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 8,
+  "q": "Eski surları birleştirmek ve yenilemek suretiyle Çin Seddi’nin çekirdeğini oluşturmuş olan hanedanlık dönemi aşağıdakilerden hangisidir?",
+  "o": [
+   "Qin Hanedanlığı",
+   "Altı Hanedan Dönemi",
+   "Zhou Hanedanlığı",
+   "Han Hanedanlığı",
+   "Shang (Yin) Hanedanlığı"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 9,
+  "q": "Porselen, aşağıdaki Çin hanedanlıklarının hangisinin döneminde icat edilmiştir?",
+  "o": [
+   "Ming",
+   "Sui",
+   "Song",
+   "Yuan",
+   "Thang"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 10,
+  "q": "Roma mimarlığının en önemli yapılarından biri olan Pantheon, dünya mimarlık tarihi kapsamındaki ününü aşağıdakilerden hangisine borçludur?",
+  "o": [
+   "Mimari süslemelerine",
+   "Kusursuz kubbe tasarımına",
+   "Mimariye bağlı heykeltraşlık eserlerine",
+   "Tavan kasetlerine",
+   "Yapı malzemelerinin çeşitliliğine"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 11,
+  "q": "\"Byzas’ın şehri\" anlamına gelen Byzantion'u aşağıdaki kavimlerden hangisi kurmuştur?",
+  "o": [
+   "Hun",
+   "Peçenek",
+   "Trak",
+   "Avar",
+   "Grek"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 12,
+  "q": "Roma kentinde inşa edilmiş en erken tarihli tapınak aşağıdakilerden hangisidir?",
+  "o": [
+   "Sovana Tapınağı",
+   "Veii Tapınağı",
+   "Jüpiter Tapınağı",
+   "Fortuna Virilis Tapınağı",
+   "Volsinii Tapınağı"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 13,
+  "q": "Erken Hristiyan Dönemi yapılarının fresko ve mozaik tekniğinde yapılmış günümüze ulaşan en eski örnekleri aşağıdakilerin hangisindedir?",
+  "o": [
+   "Kapadokya Kiliseleri'nde",
+   "Sina Dağı’ndaki Katherina Manastırı Kilisesi'nde",
+   "İznik Ayasofya Kilisesi'nde",
+   "Kudüs Manastırı'nda",
+   "İstanbul Ayasofya Kilisesi'nde"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 14,
+  "q": "Anadolu'da ve Balkanlar’da toprak kayıplarının yaşandığı 610 yılı ile ikonoklazma akımının bittiği 842 yılı arasını kapsayan döneme ne ad verilir?",
+  "o": [
+   "I. Iustinianos Dönemi",
+   "Isavrian Dönemi",
+   "Karanlık Dönem",
+   "Laskaris Dönemi",
+   "Paleologos Dönemi"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 15,
+  "q": "Erken Bizans Dönemi’nde yoğun olarak hangi renk seramik astarı kullanılmıştır?",
+  "o": [
+   "Yeşil",
+   "Hardal rengi",
+   "Sarı",
+   "Kahverengi",
+   "Kırmızı"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 16,
+  "q": "Antik çağın mimarlık tarihçisi Vitruvius’a göre Yunan mimari tasarımında modül sistemi temel alan tasarımın mucidi olan mimar aşağıdakilerden hangisidir?",
+  "o": [
+   "Vitruvius",
+   "İktinos",
+   "Kallikrates",
+   "Hermogenes",
+   "Mnesikles"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 17,
+  "q": "Aşağıdakilerden hangisi Roma mimarlığına özgü yapı tiplerinden biri değildir?",
+  "o": [
+   "Kilise",
+   "Circus",
+   "Bazilika",
+   "Hamam",
+   "Amphitiyatro"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 18,
+  "q": "İstanbul Kara Surları (408-413)'nı aşağıdaki Bizans imparatorlarından hangisi yaptırmıştır?",
+  "o": [
+   "Basileus",
+   "II. Theodosios",
+   "Septimus Severus",
+   "Manuel Komnenos",
+   "Constantinus"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 19,
+  "q": "Klasik Dönem Yunan mimarisinde, sütun gövdelerine yukarıya doğru orantısız bir biçimde daralıyormuş hissi veren göz yanılmasının giderilmesi için yapılan, sütunların yarı yüksekliklerine ulaştıklarında hafifçe dışa doğru genişletilmesi tekniğine ne ad verilir?",
+  "o": [
+   "Katarsis",
+   "Peripteros",
+   "Palladion",
+   "Entasis",
+   "Kanon"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2018 BAHAR ARA",
+  "n": 20,
+  "q": "İznik Ayasofya Kilisesi’nin diakon mekânlarında yer alan havari ve aziz tasvirli freskolar aşağıdaki dönemlerden hangisine aittir?",
+  "o": [
+   "Komnenos",
+   "I. Iustinianos",
+   "Paleologos",
+   "Laskaris",
+   "Erken Bizans"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 1,
+  "q": "Hind-i Çin’in en eski evleri ailenin ------- için yapılmıştır. Evin konumu, kapı ve pencere yönleri titizlikle tespit edilir, mezhepsel kurallara bağlı olarak üç, yedi ya da dokuz sütunlu olarak belirlenmiş dini kaide ve kurallara uyularak inşa edilir. Yukarıdaki cümlede boş bırakılan yeri aşağıdakilerden hangisi doğru olarak tamamlar?",
+  "o": [
+   "atasının ruhu",
+   "ev ilahı",
+   "fohi",
+   "feng-shui",
+   "şehrin ileri geleni"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 2,
+  "q": "Yazdırdığı kanunlarda toplumda düzenin nasıl sağlandığı, suç çeşitleri ve cezaları ayrıntılı olarak belirten, neredeyse tüm Mezopotamya’ya kendi yasalarını kabul ettiren ve gücünü siyah bazalt taştan yapılmış bir stel ile simgeleyen Eski Babil Kralı’nın adı aşağıdakilerden hangisidir?",
+  "o": [
+   "Naram-Sin",
+   "Lagaş",
+   "Nebukadnezzar",
+   "Hammurabi",
+   "Aşurnasirpal"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 3,
+  "q": "Aşağıdakilerden hangisi Yeni Asur sanatında, insan başlı, hayvan gövdeli, kanatlı ve tek parça taştan yapılmış, ağırlıkları kırk tona ulaşan anıtsal heykellerin adıdır?",
+  "o": [
+   "Halaf",
+   "Grifon",
+   "Lamaşşu",
+   "Sfenks",
+   "Aşurnasirpal"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 4,
+  "q": "İran-Türk Devri İlk Dönemine ait Sengbest Aslan Cazib Türbesi ve Tus-Serhas yolu üzerinde yer alan dört eyvanlı avluya sahip Ribat-ı Mahi kervansarayını aşağıdaki devletlerden hangisi yaptırmıştır?",
+  "o": [
+   "Moğollar",
+   "İlhanlılar",
+   "Karakoyunlular",
+   "Safaviler",
+   "Gazneliler"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 5,
+  "q": "Antik Çağda İonya (İonia) olarak adlandırılan bölge aşağıdakilerden hangisidir?",
+  "o": [
+   "Güney İtalya ve Sicilya",
+   "Kuzeybatı Anadolu",
+   "Batı Anadolu kıyıları ve Ege adaları",
+   "Orta İtalya",
+   "Kuzey İtalya"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 6,
+  "q": "Roma mimarlığının en önemli yapılarından biri olan Pantheon, dünya mimarlık tarihi kapsamındaki ününü aşağıdakilerden hangisine borçludur?",
+  "o": [
+   "Tavan kasetlerine",
+   "Kusursuz kubbe tasarımına",
+   "Mimari süslemelerine",
+   "Mimariye bağlı heykeltraşlık eserlerine",
+   "Yapı malzemelerinin çeşitliliğine"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 7,
+  "q": "Aşağıdakilerden hangisi Efes-Yamaç evlerinin freskolarında işlenen konulardan biri değildir?",
+  "o": [
+   "Roma mitolojisi",
+   "Tevrat’dan sahneler",
+   "Günlük hayattan sahneler",
+   "Antik Yunan mitolojisi",
+   "Balık ve kuş tasvirleri"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 8,
+  "q": "Erken Bizans Dönemi’nde yoğun olarak hangi renk seramik astarı kullanılmıştır?",
+  "o": [
+   "Yeşil",
+   "Kahverengi",
+   "Hardal rengi",
+   "Kırmızı",
+   "Sarı"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 9,
+  "q": "Sanayi Nefise’den mezun olduktan sonra Avrupa’ya gönderilen, I. Dünya Savaşı’nın çıkmasıyla Osmanlı'ya dönen sanatçıların eserlerinde hangi sanat akımının etkileri görülür?",
+  "o": [
+   "Neoklasik",
+   "Ekspresyonizm",
+   "Kübizm",
+   "Barok",
+   "Empresyonizm"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 10,
+  "q": "670’de Ukbe b. Nafi’nin yapımını başlattığı, Halife Hişam tarafından 726'da inşaatı bitirilen, at nalı biçimli kemerleriyle Mağrip ve Endülüs camilerine de örnek olan cami aşağıdakilerden hangisidir?",
+  "o": [
+   "Kayravan Camii",
+   "Emeviye Camii",
+   "Samarra Camii",
+   "Tolunoğlu Camii",
+   "Mehdiye Camii"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 11,
+  "q": "Aşağıdakilerden hangisi genellikle yoğun dekorasyonu olan ve cami yapılarının kıble duvarında yer alan içbükey nişin adıdır?",
+  "o": [
+   "Kavsara",
+   "Tromp",
+   "Mihrap",
+   "Eksadra",
+   "Yarım kubbe"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 12,
+  "q": "Merkezi kubbesi sekiz destek üzerinde yükselen ve Mimar Sinan’ın ustalık eseri olarak kabul edilen yapı aşağıdakilerden hangisidir?",
+  "o": [
+   "Bursa Yeşil Camii",
+   "Edirne Selimiye Camii",
+   "Edirne Üç Şerefeli Camii",
+   "İznik Hacı Özbek Camii",
+   "İstanbul Şehzade Camii"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 13,
+  "q": "Sultan Abdülmecid tarafından, Karabed ve Nikolas Balyan adlı iki mimara inşa ettirilen Osmanlı saray yapısı aşağıdakilerden hangisidir?",
+  "o": [
+   "Dolmabahçe Sarayı",
+   "Yıldız Sarayı",
+   "Beylerbeyi Sarayı",
+   "Çırağan Sarayı",
+   "İshakpaşa Sarayı"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 14,
+  "q": "Hicret sırasında Hz. Muhammed’in Medine yakınlarında kıldığı ilk cuma namazı ve okunan ilk cuma hutbesinin ardından burada inşa edilen mescit ya da cami aşağıdakilerden hangisidir?",
+  "o": [
+   "Mescid-i Nebevi",
+   "Mescid-i Kıbleteyn",
+   "Kûfe Camii",
+   "Kuba Mescidi",
+   "Amr Camii"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 15,
+  "q": "“Başak Toplayan Kadınlar” adlı eser aşağıdaki realist sanatçılardan hangisine aittir?",
+  "o": [
+   "Honore Daumier",
+   "Gustave Courbet",
+   "Constantin Meunier",
+   "Wilhelm Leibl",
+   "Jean François Millet"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 16,
+  "q": "Rönesans Dönemi mimarlarından Donate Bramante tarafından inşa edilen, Antik Çağ yansımalı yapı elemanlarına sahip, kubbesi Floransa Katedrali'nde olduğu gibi aydınlık fenerli olan sütunlarla çevrili daire planlı yapı aşağıdakilerden hangisidir?",
+  "o": [
+   "Roma Santa Croce Kilisesi",
+   "Roma Vatikan Kilisesi",
+   "Roma Tempietto di San Pietro in Montorio",
+   "Roma Panteon",
+   "Roma Basilika"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 17,
+  "q": "Aşağıdakilerden hangisi Vladimir Tatlin’in öncülüğünü yaptığı akımdır?",
+  "o": [
+   "Konstrüktivizm",
+   "Kübizm",
+   "Dadaizm",
+   "Metafizik",
+   "Gerçeküstücülük"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 18,
+  "q": "Gotik stilin en ünlü yapılarından biri olan ve ayrıca ilk kez uçan payanda kullanılan katedral aşağıdakilerden hangisidir?",
+  "o": [
+   "Lyon Katedrali",
+   "Milano Katedrali",
+   "Amiens Notre Dame",
+   "Chartres Katedrali",
+   "Paris Notre Dame Katedrali"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 19,
+  "q": "Paul Cézanne’nın eşyayı parçalayarak görme düşüncesi aşağıdaki akımlardan hangisinin temelini oluşturmuştur?",
+  "o": [
+   "Pop Sanat",
+   "Minimalizm",
+   "Konstrüktivizm",
+   "Gelecekçilik",
+   "Kübizm"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2019 ÜÇ DERS",
+  "n": 20,
+  "q": "Aşağıdakilerden hangisi Alman Rönesansı’nın, Venedik atölyelerinde çalışmış İtalyan Rönesans üslubuna en fazla yaklaşan en önemli gravür sanatçısıdır?",
+  "o": [
+   "Matthias Grünewald",
+   "Albrecht Dürer",
+   "Lucas Cranach",
+   "Hans Holbein",
+   "Albert Altdorfer"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 1,
+  "q": "Anadolu’ya MÖ üçüncü bin yılın başlarında Kafkasya’dan göç ettikleri varsayılan; başkenti Çorum ili sınırları içinde kalan, eski adı Hattuşa olan günümüzdeki adı ise Boğazköy olan uygarlık aşağıdakilerden hangisidir?",
+  "o": [
+   "Frig",
+   "Lidya",
+   "Hitit",
+   "Sümer",
+   "Urartu"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 2,
+  "q": "Kemer sıraları ile oluşturulmuş, üstü örtülü mimari birimlere ne ad verilir?",
+  "o": [
+   "Kerpiç",
+   "Saçak",
+   "Litik",
+   "Revak",
+   "Kubbe"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 3,
+  "q": "Aşağıdakilerden hangisi Arkaik Dönem Yunan tapınaklarında kullanılmaya başlanmıştır?",
+  "o": [
+   "Ahşap",
+   "Kamış",
+   "Kerpiç",
+   "Saz",
+   "Kiremit"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 4,
+  "q": "Hind-i Çin sanatında da görülen bir eşyayı, bir objeyi, bir yeri, bir işleyişi, bir kavramı yazı-resimle temsil eden grafik sembole ne ad verilir?",
+  "o": [
+   "Asuka",
+   "Pitogram",
+   "Yayoi",
+   "Nara",
+   "Kohun"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 5,
+  "q": "Hayvan biçiminde tasvir edilen Eski Mısır tanrılarından Anubis’in başı, aşağıdaki hayvanlardan hangisinin başından oluşur?",
+  "o": [
+   "İnek",
+   "Aslan",
+   "Çakal",
+   "Timsah",
+   "Kedi"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 6,
+  "q": "Antik Çağ'ın en önemli mimarlık tarihçisi Vitruvius’a göre, Yunan mimari tasarımında modül sistemi temel alan, geometrik ve matematiksel tasarım anlayışının mucidi olan mimar aşağıdakilerden hangisidir?",
+  "o": [
+   "Vitruvius",
+   "Mnesikles",
+   "İktinos",
+   "Hermogenes",
+   "Kallikrates"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 7,
+  "q": "Anadolu'da ve Balkanlar’da toprak kayıplarının yaşandığı 610 yılı ile ikonoklazma akımının bittiği 842 yılı arasını kapsayan döneme ne ad verilir?",
+  "o": [
+   "Karanlık Dönem",
+   "Isavrian Dönemi",
+   "Paleologos Dönemi",
+   "I. Iustinianos Dönemi",
+   "Laskaris Dönemi"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 8,
+  "q": "Üzerlerine Son Akşam Yemeği, Pantakrator İsa, Meryem vb. tasvirlerin işlendiği, özellikle Makedonya Sülalesi zamanında gerçekleştirilmiş maden eserlerde aşağıdaki tekniklerden hangisi uygulanmıştır?",
+  "o": [
+   "Chamlevé",
+   "Mine",
+   "Sgrafitto",
+   "Savatlama",
+   "Lüster"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 9,
+  "q": "Osmanlı mimarisinin ilk dönemlerinde görülen, çok işlevli ters T planlı camilere ne ad verilir?",
+  "o": [
+   "Merkezi planlı camiler",
+   "Tek mekânlı camiler",
+   "Mihrap önü vurgulu camiler",
+   "Ulu Cami plan tipi",
+   "Zaviyeli camiler"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 10,
+  "q": "Anadolu Türk mimarisinin en kıymetli eserleri arasında yer alan ve 1985 yılında Dünya Kültür Mirası Listesi’ne girmiş bulunan Sivas Divriği Ulu Camii ve Şifahanesini aşağıdaki beyliklerden hangisi yaptırmıştır?",
+  "o": [
+   "Saltuklular",
+   "Artuklular",
+   "Danişmentliler",
+   "Mengücekliler",
+   "Dilmaçoğulları"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 11,
+  "q": "Merkezi kubbesi sekiz destek üzerinde yükselen ve Mimar Sinan’ın ustalık eseri olarak kabul edilen yapı aşağıdakilerden hangisidir?",
+  "o": [
+   "Edirne Selimiye Camii",
+   "Bursa Yeşil Camii",
+   "İznik Hacı Özbek Camii",
+   "Edirne Üç Şerefeli Camii",
+   "İstanbul Şehzade Camii"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 12,
+  "q": "Göktürk mezar külliyeleri aşağıdaki bölgelerin hangisinde bulunur?",
+  "o": [
+   "Altun ve Yış bölgesinde",
+   "Katanda bölgesinde",
+   "Pazırık bölgesinde",
+   "Orhun ve Yenisey Irmakları arasındaki bölgede",
+   "Noin ve Ula bölgesinde"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 13,
+  "q": "Abbasi döneminde yönetim merkezinin Şam’dan Bağdat’a geçmesi, İslam sanatını hangi sanatın etki alanına sokmuştur?",
+  "o": [
+   "Endülüs sanatı",
+   "Bizans sanatı",
+   "Geç Helenistik sanat",
+   "Kuzey Afrika sanatı",
+   "Sasani sanatı"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 14,
+  "q": "Hz. Peygamber, aşağıdakilerin hangisinde namaz kılarken kıble yönünü Kâbe yönüne çevirmiştir?",
+  "o": [
+   "Benî Selime Mescidi",
+   "Mescid-ül Aksa",
+   "Mescid-i Nebi",
+   "Kuba Mescidi",
+   "Mescidü’l Haram"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 15,
+  "q": "Pablo Picasso ile birlikte Kübizm akımını başlatan, ölüdoğa ustası olarak anılan sanatçı aşağıdakilerden hangisidir?",
+  "o": [
+   "Auguste Renoir",
+   "Georges Braque",
+   "Paul Cézanne",
+   "Edgar Degas",
+   "Georges Seurat"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 16,
+  "q": "William Morris önderliğinde XIX. yüzyılın sonunda Endüstri Devrimi'nin sanatsal karmaşasına karşı İngiltere'de ortaya çıkmış, hareketli sanatlar ve el sanatları anlamına gelen sanat akımı aşağıdakilerden hangisidir?",
+  "o": [
+   "Gotik",
+   "Barok",
+   "Romantizm",
+   "Art Nouveau",
+   "Arts and Crafts"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 17,
+  "q": "Paris’in gururu ve ekonomik özgürlüğün sembolü olarak yerel tüccarlar tarafından Meryem Ana’ya ithaf edilerek yaptırılan Gotik yapı aşağıdakilerden hangisidir?",
+  "o": [
+   "Saint-Eustache",
+   "Saint Clotilde Bazilika",
+   "Notre Dame Katedrali",
+   "Saint Nicolas des Champs",
+   "Saint-Germain-L’Auxerrois"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 18,
+  "q": "Gotik stilin en ünlü yapılarından biri olan ve ayrıca ilk kez uçan payanda kullanılan katedral aşağıdakilerden hangisidir?",
+  "o": [
+   "Chartres Katedrali",
+   "Amiens Notre Dame",
+   "Lyon Katedrali",
+   "Paris Notre Dame Katedrali",
+   "Milano Katedrali"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 19,
+  "q": "Almanya’da kurulan, sanat ve zanaatın birleştiği uygulamalı sanatlar, mimarlık ve endüstri tasarımı okulunun adı ve kurucusu aşağıdakilerin hangisinde doğru olarak verilmiştir?",
+  "o": [
+   "De Stijl-Piet Mondrian",
+   "Minimalizm-Richard Wolheim",
+   "Bauhaus-Walter Gropius",
+   "Metafizik-Giorgio de Chirico",
+   "De Stijl-Doesburg"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2019 YAZ OKULU",
+  "n": 20,
+  "q": "Charlemagne’nın Frank Kralığı’nın başkentinde mimar Otto von Metz’e yaptırdığı, Roma ve Bizans mimarisinin özelliklerinin yeni bir estetik anlayışla sentezlendiği yapı aşağıdakilerden hangisidir?",
+  "o": [
+   "Sant Gall Manastırı",
+   "Aachen Şapeli",
+   "Reichenau Manastırı",
+   "Saint Denis Kilisesi",
+   "Benedikt Manastırı"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 1,
+  "q": "Altın, gümüş karışımı elektron adı verilen madenden basılan parayı icat eden aşağıdaki Anadolu Uygarlıklarından hangisidir?",
+  "o": [
+   "Likya",
+   "Frig",
+   "Hitit",
+   "Lidya",
+   "Urartu"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 2,
+  "q": "Giza’daki firavun Kefren’e ait olduğu düşünülen insan başlı ve aslan vücuduna sahip anıtsal sfenksin başında iki kulağı açıkta bırakan ------- adı verilen kral/firavun başlığı bulunmaktadır. Yukarıdaki cümlede boş bırakılan yeri aşağıdakilerden hangisi doğru olarak tamamlar?",
+  "o": [
+   "nemes",
+   "pilon",
+   "lamaşşu",
+   "peristil",
+   "hipostil"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 3,
+  "q": "Japonya’da da resim, Çin’de olduğu gibi ------- sanatından gelişmiştir. Yukarıdaki cümlede boş bırakılan yeri aşağıdakilerden hangisi doğru olarak tamamlar?",
+  "o": [
+   "seramik",
+   "yazı",
+   "heykel",
+   "mimari",
+   "minyatür"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 4,
+  "q": "Eski İran coğrafyasından günümüze gelebilen en erken tarihli eserler aşağıdaki uygarlıklardan hangisine aittir?",
+  "o": [
+   "Med",
+   "Pers",
+   "Elam",
+   "Selefkos",
+   "Sasani"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 5,
+  "q": "Aşağıdakilerden hangisi Klasik Dönem Antik Yunan heykeltıraşlığının, stilistik ve anatomik gelişim açısından incelendiği evrelerden biri değildir?",
+  "o": [
+   "Olgun",
+   "Erken",
+   "Geç",
+   "Zengin",
+   "İleri"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 6,
+  "q": "Etrüsk merkezlerinde bulunmuş pişmiş topraktan yapılmış serbest heykeller, ------- Dönem Antik Yunan heykellerinden esinlenmiştir. Yukarıdaki cümlede boş bırakılan yeri aşağıdakilerden hangisi doğru olarak tamamlar?",
+  "o": [
+   "Arkaik",
+   "Geç Helenistik",
+   "Klasik",
+   "Helenistik",
+   "Geç klasik"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 7,
+  "q": "Bizans imparatorlarının IV.-IX. yüzyıllar arasında kesintisiz olarak yaşadıkları saray aşağıdakilerden hangisidir?",
+  "o": [
+   "Rhegion Sarayı",
+   "Büyük Saray",
+   "Magnaura Sarayı",
+   "Blakhernai Sarayı",
+   "Mangana Sarayı"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 8,
+  "q": "İsa’nın sağında Meryem, solunda Vaftizci Yahya ile birlikte tasvir edildiği sahnenin adı aşağıdakilerden hangisidir?",
+  "o": [
+   "Eloisa Meryem",
+   "Koimesis",
+   "Deesis",
+   "Pantakrator",
+   "Anatasis"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 9,
+  "q": "Türk Yakut da denilen Yakutu Müstasemi’nin oluşturduğu altı çeşit yazı aşağıdakilerden hangisiyle anılır?",
+  "o": [
+   "Aklam-ı Sitte",
+   "Reyhani",
+   "Nesih",
+   "Muhakkak",
+   "Sülüs"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 10,
+  "q": "XIII. sonları ile XIV. yüzyılın başlarında başta Rey olmak üzere Kaşan'da hem sır altı hem de sır üstü tekniği olan ------- tekniği geliştirilmiştir. Yukarıdaki cümlede boş bırakılan yeri aşağıdakilerden hangisi doğru olarak tamamlar?",
+  "o": [
+   "slip boyama",
+   "lüster",
+   "püskürtme boyama",
+   "minai",
+   "sgrafitto"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 11,
+  "q": "762-765 yılları arasında, Abbasi halifesi Mansur tarafından kurulan kent aşağıdakilerden hangisidir?",
+  "o": [
+   "Kayravan",
+   "Fustat",
+   "Şam",
+   "Kudüs",
+   "Bağdat"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 12,
+  "q": "II. Gıyaseddin Keyhüsrev tarafından Antalya-Alanya yolunda inşa ettirilen sahın düzenlenmesi bulunmayan han aşağıdakilerden hangisidir?",
+  "o": [
+   "Kayseri Sultan Han",
+   "Şarapsa Han",
+   "Alara Han",
+   "Karatay Han",
+   "Aksaray Sultan Hanı"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 13,
+  "q": "Anadolu’da en erken tarihli kapalı avlulu medreseleri inşa eden Türk devleti ya da beyliği aşağıdakilerden hangisidir?",
+  "o": [
+   "Selçuklular",
+   "Saltuklular",
+   "Artuklular",
+   "Danişmendliler",
+   "Mengücekoğulları"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 14,
+  "q": "956'da yazılmış olan “Kitâbü Suveri’l-Kevâkibi’s-Sâbite” adlı el yazması eser aşağıdakilerden hangisine aittir?",
+  "o": [
+   "Beydeba",
+   "Feridüddin Attar",
+   "Abdurrahman es-Sufi",
+   "Harîrî",
+   "Nizami"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 15,
+  "q": "I. Otto, II. Otto ve III. Otto devirlerini kapsayan dönem Avrupa’da hangi sanat akımı olarak bilinmektedir?",
+  "o": [
+   "Erken Romanesk",
+   "Barok",
+   "Gotik",
+   "Klasisizm",
+   "Realizm"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 16,
+  "q": "Aşağıdaki akımlardan hangisinin sanatçıları perspektif kurgusundan uzaklaşmış, oran ve ölçüde deformasyona gitmiş, eserlerinde beklenmedik yerlerden gelen ışığa yer vermişlerdir?",
+  "o": [
+   "Gotik",
+   "Maniyerist",
+   "Rokoko",
+   "Rönesans",
+   "Barok"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 17,
+  "q": "Resimlerinde zengin hayal gücü hissedilen, Lorenzo Medici Villası’na yaptığı mitolojik \"İlkbahar\" ve \"Venüs’ün Doğuşu\" tabloları en tanınmış eserleri arasında bulunan ressam aşağıdakilerden hangisidir?",
+  "o": [
+   "Pietro Della Francesca",
+   "Andrea Mantagne",
+   "Pietro di Cosimo",
+   "Filippo Lippi",
+   "Sandro Boticelli"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 18,
+  "q": "Romantizm akımının en iyi örneklerinden kabul edilen “Saman Arabası” adlı tablo aşağıdaki sanatçılardan hangisine aittir?",
+  "o": [
+   "Kasimir Ya - 2 ite",
+   "Dada",
+   "Constable",
+   "Cario",
+   "Vladimir"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 19,
+  "q": "William Morris önderliğinde XIX. yüzyılın sonunda Endüstri Devrimi'nin sanatsal karmaşasına karşı İngiltere'de ortaya çıkmış, hareketli sanatlar ve el sanatları anlamına gelen sanat akımı aşağıdakilerden hangisidir?",
+  "o": [
+   "Romantizm",
+   "Gotik",
+   "Barok",
+   "Art Nouveau",
+   "Arts and Crafts"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2021 YAZ OKULU",
+  "n": 20,
+  "q": "Antik Roma’nın üçüz kahramanlarından Horaceları babalarının karşısında şehirleri için ölene kadar savaşmaya and içerken gösteren “Horacelar’ın Yemini” adlı tablo aşağıdaki sanat akımlarından hangisinin ürünüdür?",
+  "o": [
+   "Realizm",
+   "Oryantalizm",
+   "Ön-Raffaelloculuk",
+   "Neoklasisizm",
+   "Romantizm"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 1,
+  "q": "Adını Kuzey Irak’ta Musul yakınlarında kurulmuş bir yerleşimden alan, kerpiç duvarlı çok mekanlı yapıların ve ham bakırdan dövülmek suretiyle takıların yapıldığı, MÖ altıncı binin başlarına tarihlenen Mezopotamya kültür devresi aşağıdakilerden hangisidir?",
+  "o": [
+   "Hassuna kültürü",
+   "Uruk kültürü",
+   "Obeyd kültürü",
+   "Halaf kültürü",
+   "Samarra kültürü"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 2,
+  "q": "956'da yazılmış olan “Kitâbü Suveri’l-Kevâkibi’s-Sâbite” adlı el yazması eser aşağıdakilerden hangisine aittir?",
+  "o": [
+   "Feridüddin Attar",
+   "Harîrî",
+   "Nizami",
+   "Beydeba",
+   "Abdurrahman es-Sufi"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 3,
+  "q": "Fatımi Döneminde Kahire'de inşa edilen ilk cami aşağıdakilerden hangisidir?",
+  "o": [
+   "Kutubiye Camii",
+   "Tinmel Camii",
+   "Kayravan Camii",
+   "el-Ezher Camii",
+   "Kurtuba Camii"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 4,
+  "q": "Georges Seurat tarafından empresyonizm ve renk üzerine yapılmış bilimsel çalışmaların etkisiyle gerçekleşen teknik aşağıdakilerden hangisidir?",
+  "o": [
+   "Dadaizm",
+   "Sürrealizm",
+   "Puantizm",
+   "Fovizm",
+   "Ekspresyonizm"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 5,
+  "q": "Aşağıdakilerden hangisi Efes-Yamaç evlerinin freskolarında işlenen konulardan biri değildir?",
+  "o": [
+   "Tevrat’dan sahneler",
+   "Balık ve kuş tasvirleri",
+   "Antik Yunan mitolojisi",
+   "Günlük hayattan sahneler",
+   "Roma mitolojisi"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 6,
+  "q": "Ağırlıklı olarak din, felsefe ve hukuk alanlarında eğitim verilen, 1158 yılında Avrupa’da kurulan ilk üniversite aşağıdakilerden hangisidir?",
+  "o": [
+   "Napoli",
+   "Bologna",
+   "Padova",
+   "Paris",
+   "Oxford"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 7,
+  "q": "Aşağıdakilerden hangisi genellikle yoğun dekorasyonu olan ve cami yapılarının kıble duvarında yer alan içbükey nişin adıdır?",
+  "o": [
+   "Yarım kubbe",
+   "Kavsara",
+   "Eksadra",
+   "Tromp",
+   "Mihrap"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 8,
+  "q": "\"Mezopotamya\" terimi kültürel olarak aşağıdaki uygarlıklardan hangisini kapsamaz?",
+  "o": [
+   "Babil",
+   "Akkad",
+   "Sümer",
+   "Frig",
+   "Asur"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 9,
+  "q": "Vitruvius’a göre, plan tasarımında değişmeyen eş bir birimi (modül) temel alan geometrik ve matematiksel tasarım anlayışının mucidi aşağıdakilerden hangisidir?",
+  "o": [
+   "Alexandros",
+   "Hermogenes",
+   "II. Eumenes",
+   "Lysippos",
+   "Hippodamos"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 10,
+  "q": "Kudüs'te Hacerü-l Muallak adıyla anılan kutsal kayayı içerisine alacak biçimde inşa edilmiş olan merkezî planlı yapı aşağıdakilerden hangisidir?",
+  "o": [
+   "Kubbetü's Sultan",
+   "Kubbe-i Hadra",
+   "Kubbe-i Mina",
+   "Kubbetü’s Süleybiye",
+   "Kubbetü’s Sakhra"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 11,
+  "q": "Köln Katedrali’nde bulunan 970 tarihli ------- anıtsal ölçülerde yapılmış bağımsız ahşap heykellerin bilinen ilk örneğidir. Yukarıdaki cümlede boş bırakılan yeri aşağıdakilerden hangisi doğru olarak tamamlar?",
+  "o": [
+   "Mathilda Haçı",
+   "Beninghausen Haçı",
+   "Gero Haçı",
+   "Grek Haçı",
+   "Gerresheim Haçı"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 12,
+  "q": "Bir dinîn törenlerine ve tapınma biçimine ilişkin kuralların tümüne ne ad verilir?",
+  "o": [
+   "İnsula",
+   "Diakon",
+   "Altar",
+   "Litürji",
+   "Katholikon"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 13,
+  "q": "İtalya’da Rönesans fikrinin doğmasına katkıda bulunan, dinî konuları altın yaldız zeminden kurtarmış, perspektifi mekân içine sokmuş, figürlerde ifadeye önem vermiş, acı, keder, mutluluk gibi duyguları belirgin figürler betimlemiş Gotik dönemin önemli sanatçısı aşağıdakilerden hangisidir?",
+  "o": [
+   "Cimabue",
+   "Duccio",
+   "Giotto",
+   "Simone Martini",
+   "A. Lorenzetti"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 14,
+  "q": "MÖ 6. yüzyılda Hindistan’da ortaya çıkan, şiddeti dışlayan ve Tanrı’ya ulaşmak için yoğun çileciliği ibadetin en önemli parçası gören ve bir mezhebe bağlı olarak ortaya çıkan mimari üslup aşağıdakilerden hangisidir?",
+  "o": [
+   "Cayna üslubu",
+   "Eyalet üslubu",
+   "Kuzey Hindistan üslubu",
+   "Güney Hindistan üslubu",
+   "Yunan-Hint üslubu"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 15,
+  "q": "II. Mahmud zamanında inşa edilen Ampir üsluplu Osmanlı cami aşağıdakilerden hangisidir?",
+  "o": [
+   "Laleli Camii",
+   "Dolmabahçe Camii",
+   "Nusretiye Camii",
+   "Ortaköy Camii",
+   "Nur-u Osmaniye Camii"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 16,
+  "q": "Kuzey ve Doğu Hindistan üslubunda içinde ilah heykeli olan, yüksek, piramit şeklindeki mabetlere ne ad verilir?",
+  "o": [
+   "Kisra",
+   "Kailasa",
+   "Siriringam",
+   "Sikra",
+   "İndra"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 17,
+  "q": "Mihrap önünde bulunan kubbesi, dört eyvanlı revaklı avlusu ile Büyük Selçukluların eyvanlı cami tipinin en gelişmiş örneği olan 1135 tarihli yapı aşağıdakilerden hangisidir?",
+  "o": [
+   "Edirne Üç Şerefeli Camii",
+   "Muğak Atari Camii",
+   "Gülpayegân Camii",
+   "Isfahan Mescidi Cuması",
+   "Zevvare Mescidi Cuması"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 18,
+  "q": "William Morris önderliğinde XIX. yüzyılın sonunda Endüstri Devrimi'nin sanatsal karmaşasına karşı İngiltere'de ortaya çıkmış, hareketli sanatlar ve el sanatları anlamına gelen sanat akımı aşağıdakilerden hangisidir?",
+  "o": [
+   "Barok",
+   "Arts and Crafts",
+   "Art Nouveau",
+   "Romantizm",
+   "Gotik"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 19,
+  "q": "Roma kentinde inşa edilmiş en erken tarihli tapınak aşağıdakilerden hangisidir?",
+  "o": [
+   "Sovana Tapınağı",
+   "Jupiter Tapınağı",
+   "Veii Tapınağı",
+   "Fortuna Virilis Tapınağı",
+   "Volsinii Tapınağı"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2022 YAZ OKULU",
+  "n": 20,
+  "q": "Doğayı gözlemleyerek ışığın anlık değişen etkilerini yakalamayı amaçlayan akım aşağıdakilerden hangisidir?",
+  "o": [
+   "Empresyonizm",
+   "Sembolizm",
+   "Süprematizm",
+   "Ekspresyonizm",
+   "Fovizm"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 1,
+  "q": "İslam dünyasının ilk düzenli medresesi aşağıdakilerden hangisidir?",
+  "o": [
+   "Buruciye Medresesi",
+   "Sahabiye Medresesi",
+   "Yakutiye Medresesi",
+   "Nizamiye Medresesi",
+   "Kasımiye Medresesi"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 2,
+  "q": "Giza’daki firavun Kefren’e ait olduğu düşünülen insan başlı ve aslan vücuduna sahip anıtsal sfenksin başında iki kulağı açıkta bırakan ------- adı verilen kral/firavun başlığı bulunmaktadır. Yukarıdaki cümlede boş bırakılan yeri aşağıdakilerden hangisi doğru olarak tamamlar?",
+  "o": [
+   "hipostil",
+   "lamaşşu",
+   "nemes",
+   "peristil",
+   "pilon"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 3,
+  "q": "Saltukluların Erzincan Tercan’da bulunan 13. yüzyıla tarihlendirilen, ortadaki dilimli gövdeli kümbeti çevreleyen on bir nişli çevre duvarı ile tasarımı açısından Anadolu’daki tek örnek olan yapı aşağıdakilerden hangisidir?",
+  "o": [
+   "Sitti Melik Kümbeti",
+   "Mama Hatun Kümbeti",
+   "Emîr Saltuk Kümbeti",
+   "Döner Kümbet",
+   "Kırkkızlar Kümbeti"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 4,
+  "q": "Üç yandan duvarla sınırlanmış, bir yönden büyük bir kemerle dışarıya ya da avluya açılan üzeri tonoz örtülü mekânlara ne ad verilir?",
+  "o": [
+   "Sundurma",
+   "Revak",
+   "Kervansaray",
+   "Şadırvan",
+   "Eyvan"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 5,
+  "q": "Buda’nın hayatından kesitlerin tasvir edildiği, günümüze gelebilen ve Hint resim sanatı hakkında bilgi veren yegâne eser aşağıdakilerden hangisidir?",
+  "o": [
+   "Tac Mahal",
+   "Odhaipur Sarayı",
+   "Gwalior Sarayı",
+   "Kaylassa Mabedi",
+   "Ajunta Mabedi"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 6,
+  "q": "Kilisenin doğusunda bulunan ve ibadet yönünü gösteren genellikle dışa taşkın içten yarım daire olan bölüm aşağıdakilerden hangisidir?",
+  "o": [
+   "Apsis",
+   "Diakonikon",
+   "Naos",
+   "Prothesis",
+   "Nef"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 7,
+  "q": "Georges Seurat'ın empresyonizm ve renk üzerine yapılmış bilimsel çalışmaların etkisiyle geliştirdiği teknik aşağıdakilerden hangisidir?",
+  "o": [
+   "Dadaizm",
+   "Fovizm",
+   "Sürrealizm",
+   "Puantizm",
+   "Ekspresyonizm"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 8,
+  "q": "Orta Çağ Avrupa sanatının en önemli üsluplarından olan ------- üslup, 12. yüzyılın 2. yarısında Fransa’da ortaya çıkmış ve buradan yayılarak 15. yüzyıla kadar tüm Avrupa’da etkisini göstermiştir. Yukarıdaki cümlede boş bırakılan yeri aşağıdakilerden hangisi doğru olarak tamamlar?",
+  "o": [
+   "Neobarok",
+   "Gotik",
+   "Karolenj",
+   "Neoklasik",
+   "Romanesk"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 9,
+  "q": "İstanbul'da fetihten sonra inşa edilen ilk külliye aşağıdakilerden hangisidir?",
+  "o": [
+   "Fatih Külliyesi",
+   "Rüstem Paşa Külliyesi",
+   "Şehzade Külliyesi",
+   "Yeni Cami Külliyesi",
+   "Süleymaniye Külliyesi"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 10,
+  "q": "İsa’nın sağında Meryem, solunda Vaftizci Yahya ile birlikte tasvir edildiği sahnenin adı aşağıdakilerden hangisidir?",
+  "o": [
+   "Eloisa Meryem",
+   "Pantakrator",
+   "Deesis",
+   "Anastasis",
+   "Koimesis"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 11,
+  "q": "Tipik bir Roma hamamında beden hareketlerinin gerçekleştiği ve aynı zamanda genç erkeklerin spor alanı olan açık avluya ne ad verilir?",
+  "o": [
+   "Apodyterium",
+   "Frigidarium",
+   "Palaestra",
+   "Calidarium",
+   "Tepidarium"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 12,
+  "q": "Dünya mimarlık tarihinin en ünlü anıtlarından biri olan, Roma’da inşa edilen, ününü kusursuz kubbe tasarımına borçlu olan Pantheon aşağıdaki imparatorlardan hangisinin zamanında inşa edilmiştir?",
+  "o": [
+   "Augustus",
+   "Hadrianus",
+   "Nero",
+   "Cladius",
+   "Konstantin"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 13,
+  "q": "Aşağıdakilerden hangisi sanatsal bir olaya seyircinin aktif olarak dahil olması ile gerçekleşir?",
+  "o": [
+   "Pop Sanat",
+   "Kinetik Sanat",
+   "Süreç Sanatı",
+   "İlişkisel Sanat",
+   "Vücut Sanatı"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 14,
+  "q": "970-72 yılında tamamlanan, harimi mihrap duvarına paralel beş sahından oluşan, mihrap ekseni, paralel sahınları dikine kesen bir sahınla vurgulanmış ve mihrap önü bir kubbe ile örtülmüş, orta sahının iki ucunda, Kayravan Camii’nde olduğu gibi iki kubbe yükselen Kahire’deki ilk Fatımi yapısı aşağıdakilerden hangisidir?",
+  "o": [
+   "El-Akmer Camii",
+   "El-Hâkim Camii",
+   "El-Ezher Camii",
+   "Salih Talai Camii",
+   "El-Cuyuşi Camii"
+  ],
+  "a": 2
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 15,
+  "q": "Köln Katedrali’nde bulunan 970 tarihli ------- anıtsal ölçülerde yapılmış bağımsız ahşap heykellerin bilinen ilk örneğidir. Yukarıdaki cümlede boş bırakılan yeri aşağıdakilerden hangisi doğru olarak tamamlar?",
+  "o": [
+   "Gero Haçı",
+   "Grek Haçı",
+   "Gerresheim Haçı",
+   "Mathilda Haçı",
+   "Beninghausen Haçı"
+  ],
+  "a": 0
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 16,
+  "q": "2007'den itibaren İtalya Torino’da ortaya çıkan, sanatçı, yazar ve şairlerin birbirinden ilham alarak karşılıklı etkileşimlerle yaratıcı olacakları konusunda ilkeler benimseyen Immagine&Poesia anlayışının öncüsü aşağıdakilerden hangisidir?",
+  "o": [
+   "Bruce Wands",
+   "Billy Childish",
+   "Charles Thomson",
+   "Takashi Murakami",
+   "Aeronwy Thomas"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 17,
+  "q": "Türk Yakut da denilen Yakutu Müstasemi’nin oluşturduğu altı çeşit yazı aşağıdakilerden hangisiyle anılır?",
+  "o": [
+   "Sülüs",
+   "Aklam-ı Sitte",
+   "Reyhani",
+   "Nesih",
+   "Muhakkak"
+  ],
+  "a": 1
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 18,
+  "q": "Tuşba’da özgün ve görkemli bir örneği bulunan, yüksek kayalıklar üzerine kurulmuş, çevresi surlarla kuşatılmış, içinde saray, tapınak, depo mekânları ve atölyelerin bulunduğu yönetim birimine ne ad verilir?",
+  "o": [
+   "Ortostad",
+   "Ryhton",
+   "Tümülüs",
+   "Lamaşşu",
+   "Sitadel"
+  ],
+  "a": 4
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 19,
+  "q": "Abbasi halifesi el-Mutasım tarafından Dicle Nehri kıyısında inşa ettirilen saray aşağıdakilerden hangisidir?",
+  "o": [
+   "Tak-ı Kisra",
+   "Kasrü'l Hayri el-Garbi",
+   "Rusafa Sarayı",
+   "Cevsakü’l-Hakani",
+   "Kasr Mışatta"
+  ],
+  "a": 3
+ },
+ {
+  "exam": "2024 YAZ OKULU",
+  "n": 20,
+  "q": "İtalya’da Rönesans fikrinin doğmasına katkıda bulunan, yaptığı freskler ve tempera resimlerinde yeni bir anlayış görülen, resimlediği eserlerde, İncil konuları ve alegorik konuları şeritler hâlinde işleyen, dinî konuları altın yaldız zeminden kurtarmış, perspektifi mekân içine sokmuş, figürlerde ifadeye önem vermiş, acı, keder, mutluluk gibi duyguları belirgin figürler betimlemiş, Fransız heykeltıraşların heykellerde vermeye çalıştığı doğal ifadelerin resimlerinde bulunduğu sanatçı aşağıdakilerden hangisidir?",
+  "o": [
+   "Giotto",
+   "Duccio",
+   "A.Lorenzetti",
+   "Simone Martini",
+   "Cimabue"
+  ],
+  "a": 0
+ }
+]
